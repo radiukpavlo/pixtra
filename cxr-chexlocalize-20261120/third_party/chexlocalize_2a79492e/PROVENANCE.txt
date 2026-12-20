@@ -1,0 +1,14 @@
+Verbatim copies of two files of the public repository rajpurkarlab/cheXlocalize at commit
+2a79492e9ecdf1c3cad74d968134cadc16be4a70 (tree fca83e0dc40dea1a16f41d24fce2c6664db946bb), MIT License,
+Copyright (c) 2022 Rajpurkar Lab / Harvard Medical AI (LICENSE.md, kept with the copy).
+
+- heatmap_to_segmentation.py  sha256 15ad7c3dc030075716889ba21a7b73e4c4db861e6b13e05a80bd0e35c05d108a
+- LICENSE.md                  sha256 3a163e0a3bab910e98dd58b5d93aa353cf0934aedb806b611c68687c0bb977dc
+
+Fetched 2026-11-20 18:54:56Z-18:56:39Z for NEW LANE 2's CheXlocalize protocol record
+(__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/evidence/new_lane2_20261120T185736Z_CHEXLOCALIZE_PROTOCOL_RECORD/public_source_2a79492e/,
+SHA256SUMS_V2 c6b099ffdf6d9f078330278cc7cfa70fb2f2d2415e41092fea0d9b7d1d122d3b).
+
+Used ONLY by pilot/tests/test_chexlocalize_cv2_equivalence.py: its lines 30-88 (cam_to_segmentation) are exec'd by
+pilot/tests/cv2ref_runner_chexlocalize.py in the separate host reference venv (PROTOCOL_RECORD_V2 MEDIUM-1; LOW-C2).
+No pipeline code imports or runs this file. No dataset file is involved.

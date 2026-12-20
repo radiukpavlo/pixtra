@@ -1,0 +1,444 @@
+{
+  "backend": {
+    "app": "cxr-train",
+    "client_version": "1.6.1",
+    "cloud_provider": "CLOUD_PROVIDER_OCI",
+    "environment": "cxr",
+    "gpu_type": "L40S",
+    "image_id": "REDACTED-MODAL-ID",
+    "name": "modal",
+    "region": "eu-west",
+    "task_id": "REDACTED-MODAL-ID",
+    "uv_pip_freeze_sha256": "8b39acf1442cc683644331b40b978cc6edf941429960309808ec99a2a1c2b629"
+  },
+  "cells": {
+    "cnxt_gap": {
+      "backbone": "convnext_tiny",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.9899102639999882,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.2839274990000007,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 7.786034189000006,
+          "wall_seconds": 9.059871951999995
+        },
+        {
+          "checkpoint_seconds": 1.260995476000005,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.2924926479999925,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.197227595000001,
+          "wall_seconds": 6.750715718999999
+        },
+        {
+          "checkpoint_seconds": 0.9831095479999874,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.28348455900000147,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.2386942890000086,
+          "wall_seconds": 6.505288395999997
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 9749089280,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "peak_memory_bytes": 2606981632,
+          "seconds": 1.9174069009999997,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "peak_memory_bytes": 4909482496,
+          "seconds": 1.8906811849999983,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "peak_memory_bytes": 9519465472,
+          "seconds": 1.9319086290000023,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.2685888430000034
+    },
+    "cnxt_grid": {
+      "backbone": "convnext_tiny",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.978226755999998,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 1.9020348020000029,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 7.995086522000001,
+          "wall_seconds": 10.875348080000002
+        },
+        {
+          "checkpoint_seconds": 1.2511299120000032,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.273424753999997,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.2249405069999995,
+          "wall_seconds": 6.749495173
+        },
+        {
+          "checkpoint_seconds": 1.3007294869999981,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.2955438329999964,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.266727863999996,
+          "wall_seconds": 6.863001183999991
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 9746645504,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "peak_memory_bytes": 2607136768,
+          "seconds": 5.370630792,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "peak_memory_bytes": 4909637632,
+          "seconds": 4.518686339000002,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "peak_memory_bytes": 9519620608,
+          "seconds": 4.499136731,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.26417187700000255
+    },
+    "detector": {
+      "backbone": "detector",
+      "error": "RuntimeError: non-finite detector loss in the synthetic qualification",
+      "microbatch": 8,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "peak_memory_bytes": 1592550400,
+          "seconds": 3.1324153919999986,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "peak_memory_bytes": 2486601216,
+          "seconds": 2.404992096000001,
+          "total_memory_bytes": 47695921152
+        }
+      ]
+    },
+    "rn50_gap": {
+      "backbone": "resnet50",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.8291240170000123,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.2734420449999959,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 6.092960058000003,
+          "wall_seconds": 7.195526120000011
+        },
+        {
+          "checkpoint_seconds": 1.0833170189999919,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.27463900400000796,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4396999869999973,
+          "wall_seconds": 4.797656009999997
+        },
+        {
+          "checkpoint_seconds": 0.8389499310000019,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.2743930299999988,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4599967839999977,
+          "wall_seconds": 4.573339744999998
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 7703009280,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "peak_memory_bytes": 2072283648,
+          "seconds": 1.1286398559999995,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "peak_memory_bytes": 3883454976,
+          "seconds": 1.1291485469999998,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "peak_memory_bytes": 7507858432,
+          "seconds": 1.249633125999999,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.21760255299999187
+    },
+    "rn50_grid": {
+      "backbone": "resnet50",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.855904135000003,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.27373204299999543,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 6.121691317,
+          "wall_seconds": 7.251327494999998
+        },
+        {
+          "checkpoint_seconds": 1.105218647000001,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.2659196740000027,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4703158410000015,
+          "wall_seconds": 4.841454162000005
+        },
+        {
+          "checkpoint_seconds": 1.064819705000005,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.26934927700000344,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.475426091999992,
+          "wall_seconds": 4.809595074000001
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 7700524544,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "peak_memory_bytes": 2072614912,
+          "seconds": 1.2328392159999986,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "peak_memory_bytes": 3883786240,
+          "seconds": 1.1608817099999982,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "peak_memory_bytes": 7508189696,
+          "seconds": 1.2817103619999983,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.22552561299998786
+    }
+  },
+  "configs_sha256": {
+    "detector": "b8fdec7c7fa2127508a85e8e64b4321b7492d1e5f312b86c7a185a63ec8c8dfa",
+    "finetune": "4e70ba9b5ab659e76ac16970eed942cd1d21444f82aac910ec9fa572bf4ad40d",
+    "models": "35f0cce360a95fc07c82cf20418441a2d26e1bc772199ef79a76f23f671f8ea4"
+  },
+  "deterministic_algorithms": true,
+  "device": "cuda",
+  "failures": [
+    "detector: RuntimeError: non-finite detector loss in the synthetic qualification"
+  ],
+  "finished_utc": "2026-10-19T20:10:22.840951Z",
+  "ieee_fp32": true,
+  "kind": "training_step",
+  "microbatch_by_backbone": {
+    "convnext_tiny": 16,
+    "detector": 8,
+    "resnet50": 16
+  },
+  "numeric_environment": {
+    "cudnn": 91002,
+    "device": "cuda",
+    "flags": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_allow_tf32": false,
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "cudnn_fp32_precision": "none",
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "float32_matmul_precision": "highest",
+      "fp32_precision": "none"
+    },
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA L40S",
+    "gpu_total_memory_bytes": 47695921152,
+    "gpu_uuid": "cf6295d3-15f1-bb28-ab9d-5de54362bdfa",
+    "num_threads": 4,
+    "nvidia_driver": "610.57.04",
+    "torch": "2.14.0+cu126",
+    "torch_cuda": "12.6",
+    "torchvision": "0.29.0+cu126"
+  },
+  "passed": false,
+  "phases": [
+    {
+      "phase": "probe:cnxt_grid",
+      "utc": "2026-10-19T20:08:08.251764Z"
+    },
+    {
+      "phase": "probe:cnxt_gap",
+      "utc": "2026-10-19T20:08:25.292609Z"
+    },
+    {
+      "phase": "probe:rn50_grid",
+      "utc": "2026-10-19T20:08:33.365918Z"
+    },
+    {
+      "phase": "probe:rn50_gap",
+      "utc": "2026-10-19T20:08:39.262160Z"
+    },
+    {
+      "phase": "synthetic-data",
+      "utc": "2026-10-19T20:08:44.986663Z"
+    },
+    {
+      "phase": "fit:cnxt_grid",
+      "utc": "2026-10-19T20:08:45.365681Z"
+    },
+    {
+      "phase": "fit:cnxt_gap",
+      "utc": "2026-10-19T20:09:10.985907Z"
+    },
+    {
+      "phase": "fit:rn50_grid",
+      "utc": "2026-10-19T20:09:34.231907Z"
+    },
+    {
+      "phase": "fit:rn50_gap",
+      "utc": "2026-10-19T20:09:52.052895Z"
+    },
+    {
+      "phase": "probe:detector",
+      "utc": "2026-10-19T20:10:09.507797Z"
+    },
+    {
+      "phase": "fit:detector",
+      "utc": "2026-10-19T20:10:16.289278Z"
+    },
+    {
+      "phase": "done",
+      "utc": "2026-10-19T20:10:22.827594Z"
+    }
+  ],
+  "recipe": {
+    "canvas": 512,
+    "detector": {
+      "effective_batch": 8,
+      "epochs": 30,
+      "microbatch_candidates": [
+        4,
+        8
+      ],
+      "seed": 17
+    },
+    "effective_batch": 32,
+    "max_epochs": 40,
+    "microbatch_candidates": [
+      4,
+      8,
+      16
+    ]
+  },
+  "schema": "cxr_audit.training_step_qualification_report/1",
+  "settings": {
+    "cells": [
+      "cnxt_grid",
+      "cnxt_gap",
+      "rn50_grid",
+      "rn50_gap"
+    ],
+    "detector": true,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "memory_fraction": 0.9,
+    "n_heads": 16,
+    "probe_images": 100,
+    "seed": 17,
+    "train_rows": 256,
+    "validation_rows": 64,
+    "workers": 6
+  },
+  "stage": "S04",
+  "started_utc": "2026-10-19T20:08:08.251585Z"
+}

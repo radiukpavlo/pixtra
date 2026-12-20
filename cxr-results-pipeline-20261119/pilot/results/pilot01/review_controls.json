@@ -1,0 +1,1038 @@
+{
+  "note": "post hoc controls (review of 2026-09-30); intervals conditional on the five fitted fold bundles",
+  "geometry_baselines": {
+    "per_target": {
+      "box_union_fraction": {
+        "ridge": {
+          "mae": 0.010860411532181941,
+          "rho_vs_mean": -0.02530801873183508,
+          "ci": [
+            -0.059470075801651666,
+            0.008584014268384876
+          ]
+        },
+        "median": {
+          "mae": 0.005615690714436467,
+          "rho_vs_mean": 0.4698347568903931,
+          "ci": [
+            0.42184957059467276,
+            0.5282032609597332
+          ]
+        },
+        "ols_pca": {
+          "mae": 0.012239608889876694,
+          "rho_vs_mean": -0.1555150653127011,
+          "ci": [
+            -0.21054803287159732,
+            -0.10553888578523445
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.15179086396016378,
+          "rho_vs_mean": -13.330247940182913,
+          "ci": [
+            -14.839875549770271,
+            -12.04512902000522
+          ]
+        },
+        "zero": {
+          "mae": 0.005615690714436467,
+          "rho_vs_mean": 0.4698347568903931,
+          "ci": [
+            0.42184957059467276,
+            0.5282032609597332
+          ]
+        },
+        "mae_mean": 0.010592340383346242,
+        "ridge_vs_median": {
+          "rho": -0.9339404686698065,
+          "ci": [
+            -1.223254155437698,
+            -0.7340074433171134
+          ]
+        }
+      },
+      "box_centroid_x": {
+        "ridge": {
+          "mae": 0.1708329294235741,
+          "rho_vs_mean": -0.00908306963317762,
+          "ci": [
+            -0.07516241681531238,
+            0.05958085011234113
+          ]
+        },
+        "median": {
+          "mae": 0.1694946146943353,
+          "rho_vs_mean": -0.0011778563954703003,
+          "ci": [
+            -0.015345944786207317,
+            0.012995244779565521
+          ]
+        },
+        "ols_pca": {
+          "mae": 1.1404078675017544,
+          "rho_vs_mean": -5.736208735958703,
+          "ci": [
+            -6.925504290755913,
+            -4.661378304445618
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.21539080417534237,
+          "rho_vs_mean": -0.2722793818579823,
+          "ci": [
+            -0.420789979360153,
+            -0.14324165346210524
+          ]
+        },
+        "mae_mean": 0.16929520924939842,
+        "ridge_vs_median": {
+          "rho": -0.007895912986098708,
+          "ci": [
+            -0.07556215015252214,
+            0.060381317759508085
+          ]
+        }
+      },
+      "box_centroid_y": {
+        "ridge": {
+          "mae": 0.08917630059987115,
+          "rho_vs_mean": -0.010800436776384092,
+          "ci": [
+            -0.10122562569808216,
+            0.0708311536845509
+          ]
+        },
+        "median": {
+          "mae": 0.08760514241317242,
+          "rho_vs_mean": 0.007008413452621154,
+          "ci": [
+            -0.016936949137756525,
+            0.03307575682924454
+          ]
+        },
+        "ols_pca": {
+          "mae": 0.5096137374145728,
+          "rho_vs_mean": -4.776397819833312,
+          "ci": [
+            -5.903649665498276,
+            -3.8223124035339966
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.1090609692462862,
+          "rho_vs_mean": -0.23619027261556047,
+          "ci": [
+            -0.38690445865326495,
+            -0.09800156877340048
+          ]
+        },
+        "mae_mean": 0.08822344881871011,
+        "ridge_vs_median": {
+          "rho": -0.017934542920878593,
+          "ci": [
+            -0.10118830351738116,
+            0.05893940339338026
+          ]
+        }
+      },
+      "box_band_top_fraction": {
+        "ridge": {
+          "mae": 0.0012743449495844345,
+          "rho_vs_mean": -0.18476833032262996,
+          "ci": [
+            -0.25383168120874416,
+            -0.13348834042450694
+          ]
+        },
+        "median": {
+          "mae": 0.0005407533648757844,
+          "rho_vs_mean": 0.49725742513504734,
+          "ci": [
+            0.40196661521074917,
+            0.61437791877246
+          ]
+        },
+        "ols_pca": {
+          "mae": 0.0019494251297051109,
+          "rho_vs_mean": -0.8123955815596631,
+          "ci": [
+            -1.0241178947941623,
+            -0.6476612811640818
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.041931055401844365,
+          "rho_vs_mean": -37.98362567632029,
+          "ci": [
+            -47.047268933652326,
+            -30.802397400886438
+          ]
+        },
+        "zero": {
+          "mae": 0.0005407533648757844,
+          "rho_vs_mean": 0.49725742513504734,
+          "ci": [
+            0.40196661521074917,
+            0.61437791877246
+          ]
+        },
+        "mae_mean": 0.0010756068650462757,
+        "ridge_vs_median": {
+          "rho": -1.3566103002931147,
+          "ci": [
+            -2.210168929208324,
+            -0.9170234606984075
+          ]
+        }
+      },
+      "box_band_middle_fraction": {
+        "ridge": {
+          "mae": 0.006857635463370575,
+          "rho_vs_mean": -0.016038479460309896,
+          "ci": [
+            -0.05006684284852369,
+            0.017355537933778732
+          ]
+        },
+        "median": {
+          "mae": 0.003570301995355079,
+          "rho_vs_mean": 0.4710182205002026,
+          "ci": [
+            0.42445347115983223,
+            0.5269968336199029
+          ]
+        },
+        "ols_pca": {
+          "mae": 0.007530228601220073,
+          "rho_vs_mean": -0.11569097815701879,
+          "ci": [
+            -0.165106615163491,
+            -0.0706011512003663
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.0967009761860174,
+          "rho_vs_mean": -13.327374695136866,
+          "ci": [
+            -14.801681241006614,
+            -12.101726788456599
+          ]
+        },
+        "zero": {
+          "mae": 0.003570301995355079,
+          "rho_vs_mean": 0.4710182205002026,
+          "ci": [
+            0.42445347115983223,
+            0.5269968336199029
+          ]
+        },
+        "mae_mean": 0.006749385581354313,
+        "ridge_vs_median": {
+          "rho": -0.9207438116697912,
+          "ci": [
+            -1.1927287917332596,
+            -0.7320098075067208
+          ]
+        }
+      },
+      "box_band_bottom_fraction": {
+        "ridge": {
+          "mae": 0.003125169988147816,
+          "rho_vs_mean": -0.07649541373763924,
+          "ci": [
+            -0.1153722219775603,
+            -0.04202465315358157
+          ]
+        },
+        "median": {
+          "mae": 0.001504635354205605,
+          "rho_vs_mean": 0.48171361420573355,
+          "ci": [
+            0.42685118740156713,
+            0.5465403540557758
+          ]
+        },
+        "ols_pca": {
+          "mae": 0.003788380760793464,
+          "rho_vs_mean": -0.3049448605843903,
+          "ci": [
+            -0.3782549402402313,
+            -0.24402938193564655
+          ]
+        },
+        "pinv_raw": {
+          "mae": 0.06464662599656165,
+          "rho_vs_mean": -21.268163544011184,
+          "ci": [
+            -23.96346936204456,
+            -18.877120075931742
+          ]
+        },
+        "zero": {
+          "mae": 0.001504635354205605,
+          "rho_vs_mean": 0.48171361420573355,
+          "ci": [
+            0.42685118740156713,
+            0.5465403540557758
+          ]
+        },
+        "mae_mean": 0.0029030964259263202,
+        "ridge_vs_median": {
+          "rho": -1.0770281513143076,
+          "ci": [
+            -1.4441188149091837,
+            -0.8337016763068442
+          ]
+        }
+      }
+    },
+    "family_aggregate": {
+      "median": {
+        "families": [
+          "union_area",
+          "centroid",
+          "bands"
+        ],
+        "rho_vs_mean": 0.31869326289976546,
+        "ci": [
+          0.28486064995626303,
+          0.36192121106270003
+        ]
+      },
+      "zero": {
+        "families": [
+          "union_area",
+          "bands"
+        ],
+        "rho_vs_mean": 0.47658225508536045,
+        "ci": [
+          0.42665431080148786,
+          0.5402317343143174
+        ]
+      },
+      "ols_pca": {
+        "families": [
+          "union_area",
+          "centroid",
+          "bands"
+        ],
+        "rho_vs_mean": -1.9409429388807997,
+        "ci": [
+          -2.2321325109238983,
+          -1.6776994055251202
+        ]
+      },
+      "pinv_raw": {
+        "families": [
+          "union_area",
+          "centroid",
+          "bands"
+        ],
+        "rho_vs_mean": -12.592512468636377,
+        "ci": [
+          -14.354890068205334,
+          -11.220953806571819
+        ]
+      }
+    },
+    "ridge_lambda_zero_note": "ols_pca is ridge with lambda = 0 in the ridge's PCA design"
+  },
+  "extent_positive_only": {
+    "n_images": 216,
+    "n_patients": 210,
+    "box_union_fraction": {
+      "mae_ridge": {
+        "mae": 0.06774039422624228,
+        "ci": [
+          0.05797625523797666,
+          0.07855030757330077
+        ]
+      },
+      "mae_mean": {
+        "mae": 0.0795796565407208,
+        "ci": [
+          0.06809497654945641,
+          0.09191795270216147
+        ]
+      },
+      "mae_median": {
+        "mae": 0.08530099079668291,
+        "ci": [
+          0.0737739208016565,
+          0.09761329593158859
+        ]
+      },
+      "mae_zero": {
+        "mae": 0.08530099079668291,
+        "ci": [
+          0.0737739208016565,
+          0.09761329593158859
+        ]
+      },
+      "spearman_ridge": {
+        "rho": 0.49263149120613486,
+        "ci": [
+          0.381619036795853,
+          0.5882969338649944
+        ]
+      }
+    },
+    "box_band_top_fraction": {
+      "mae_ridge": {
+        "mae": 0.008657901071785155,
+        "ci": [
+          0.005901024026060669,
+          0.011928001605976216
+        ]
+      },
+      "mae_mean": {
+        "mae": 0.008540634261137233,
+        "ci": [
+          0.005627822818762852,
+          0.011913431345319555
+        ]
+      },
+      "mae_median": {
+        "mae": 0.008276343987762362,
+        "ci": [
+          0.005336506853723836,
+          0.011713370261406739
+        ]
+      },
+      "mae_zero": {
+        "mae": 0.008276343987762362,
+        "ci": [
+          0.005336506853723836,
+          0.011713370261406739
+        ]
+      },
+      "spearman_ridge": {
+        "rho": 0.37651708962541375,
+        "ci": [
+          0.25636875958377237,
+          0.4826346191595916
+        ]
+      }
+    },
+    "box_band_middle_fraction": {
+      "mae_ridge": {
+        "mae": 0.04347637312449801,
+        "ci": [
+          0.03749788144160784,
+          0.049716862980162486
+        ]
+      },
+      "mae_mean": {
+        "mae": 0.050885325730679595,
+        "ci": [
+          0.04377605733095941,
+          0.0580073950278864
+        ]
+      },
+      "mae_median": {
+        "mae": 0.054242359559047895,
+        "ci": [
+          0.04715471770185998,
+          0.061405327943852096
+        ]
+      },
+      "mae_zero": {
+        "mae": 0.054242359559047895,
+        "ci": [
+          0.04715471770185998,
+          0.061405327943852096
+        ]
+      },
+      "spearman_ridge": {
+        "rho": 0.500567856239727,
+        "ci": [
+          0.39131505861205723,
+          0.5981840131080335
+        ]
+      }
+    },
+    "box_band_bottom_fraction": {
+      "mae_ridge": {
+        "mae": 0.02060802494612297,
+        "ci": [
+          0.01709037963193645,
+          0.02450309542000635
+        ]
+      },
+      "mae_mean": {
+        "mae": 0.022224159049935136,
+        "ci": [
+          0.01821729703787023,
+          0.026572593540310274
+        ]
+      },
+      "mae_median": {
+        "mae": 0.022782287249872673,
+        "ci": [
+          0.018577348440626713,
+          0.027252883437296267
+        ]
+      },
+      "mae_zero": {
+        "mae": 0.022782287249872673,
+        "ci": [
+          0.018577348440626713,
+          0.027252883437296267
+        ]
+      },
+      "spearman_ridge": {
+        "rho": 0.2689938464223434,
+        "ci": [
+          0.12910789025507866,
+          0.39096988779960967
+        ]
+      }
+    }
+  },
+  "block_a_by_negative_tier": {
+    "per_finding": {
+      "opacity_core": {
+        "n_pos": 224,
+        "n_neg_E2N": 939,
+        "n_neg_E2L": 84,
+        "auroc_all": 0.8647928012847368,
+        "auroc_E2N": 0.8675214894264415,
+        "auroc_E2L": 0.8342899659863946,
+        "auroc_E2N_ci": [
+          0.8352915830169063,
+          0.8975532508574561
+        ],
+        "auroc_E2L_ci": [
+          0.7786968495188779,
+          0.8805738304093568
+        ]
+      },
+      "alveolar_pattern": {
+        "n_pos": 96,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8942346855653307,
+        "auroc_E2N": 0.8942346855653307,
+        "auroc_E2L": null
+      },
+      "consolidation": {
+        "n_pos": 32,
+        "n_neg_E2N": 943,
+        "n_neg_E2L": 171,
+        "auroc_all": 0.8635828096947935,
+        "auroc_E2N": 0.8791423647932132,
+        "auroc_E2L": 0.7777777777777778
+      },
+      "infiltrates": {
+        "n_pos": 106,
+        "n_neg_E2N": 980,
+        "n_neg_E2L": 115,
+        "auroc_all": 0.8160506590850349,
+        "auroc_E2N": 0.8343473238351945,
+        "auroc_E2L": 0.6601312551271534
+      },
+      "interstitial_pattern": {
+        "n_pos": 151,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8851643976617273,
+        "auroc_E2N": 0.8851643976617273,
+        "auroc_E2L": null
+      },
+      "pleural_effusion": {
+        "n_pos": 144,
+        "n_neg_E2N": 996,
+        "n_neg_E2L": 38,
+        "auroc_all": 0.9561506017623039,
+        "auroc_E2N": 0.9580753569834896,
+        "auroc_E2L": 0.9057017543859649
+      },
+      "atelectasis": {
+        "n_pos": 181,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8027467690629337,
+        "auroc_E2N": 0.8027467690629337,
+        "auroc_E2L": null
+      },
+      "cardiomegaly": {
+        "n_pos": 349,
+        "n_neg_E2N": 1010,
+        "n_neg_E2L": 50,
+        "auroc_all": 0.9105152186841109,
+        "auroc_E2N": 0.9123975148231156,
+        "auroc_E2L": 0.8724928366762178
+      },
+      "pneumothorax": {
+        "n_pos": 5,
+        "n_neg_E2N": 1022,
+        "n_neg_E2L": 12,
+        "auroc_all": 0.5251450676982592,
+        "auroc_E2N": 0.5295499021526419,
+        "auroc_E2L": 0.15
+      },
+      "cavitation": {
+        "n_pos": 12,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.7403877484522646,
+        "auroc_E2N": 0.7403877484522646,
+        "auroc_E2L": null
+      },
+      "nodule": {
+        "n_pos": 169,
+        "n_neg_E2N": 988,
+        "n_neg_E2L": 40,
+        "auroc_all": 0.7918633297262451,
+        "auroc_E2N": 0.7921986919962628,
+        "auroc_E2L": 0.7835798816568047
+      },
+      "pleural_thickening": {
+        "n_pos": 167,
+        "n_neg_E2N": 1017,
+        "n_neg_E2L": 7,
+        "auroc_all": 0.8026291167664671,
+        "auroc_E2N": 0.8016886580820659,
+        "auroc_E2L": 0.9392643284858854
+      },
+      "fracture": {
+        "n_pos": 104,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.7544082261824198,
+        "auroc_E2N": 0.7544082261824198,
+        "auroc_E2L": null
+      },
+      "support_devices_any": {
+        "n_pos": 187,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.9769264143940701,
+        "auroc_E2N": 0.9769264143940701,
+        "auroc_E2L": null
+      },
+      "device_electrical": {
+        "n_pos": 83,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.9926862876726849,
+        "auroc_E2N": 0.9926862876726849,
+        "auroc_E2L": null
+      },
+      "device_central_venous_catheter": {
+        "n_pos": 66,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.9599958529577298,
+        "auroc_E2N": 0.9599958529577298,
+        "auroc_E2L": null
+      },
+      "device_endotracheal_tube": {
+        "n_pos": 45,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.9821874660584338,
+        "auroc_E2N": 0.9821874660584338,
+        "auroc_E2L": null
+      },
+      "device_nsg_tube": {
+        "n_pos": 36,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.985473009666558,
+        "auroc_E2N": 0.985473009666558,
+        "auroc_E2L": null
+      },
+      "aux_aortic_elongation": {
+        "n_pos": 374,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8998672249491639,
+        "auroc_E2N": 0.8998672249491639,
+        "auroc_E2L": null
+      },
+      "aux_scoliosis": {
+        "n_pos": 286,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.6743603415157667,
+        "auroc_E2N": 0.6743603415157667,
+        "auroc_E2L": null
+      },
+      "aux_vertebral_degenerative_changes": {
+        "n_pos": 213,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.7530461360538598,
+        "auroc_E2N": 0.7530461360538598,
+        "auroc_E2L": null
+      },
+      "aux_hyperinflated_lung": {
+        "n_pos": 184,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.7493199880997917,
+        "auroc_E2N": 0.7493199880997917,
+        "auroc_E2L": null
+      },
+      "aux_vascular_hilar_enlargement": {
+        "n_pos": 192,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8071643857934181,
+        "auroc_E2N": 0.8071643857934181,
+        "auroc_E2L": null
+      },
+      "aux_aortic_atheromatosis": {
+        "n_pos": 169,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8897835002053365,
+        "auroc_E2N": 0.8897835002053365,
+        "auroc_E2L": null
+      },
+      "aux_hemidiaphragm_elevation": {
+        "n_pos": 114,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.7862495927012056,
+        "auroc_E2N": 0.7862495927012056,
+        "auroc_E2L": null
+      },
+      "aux_hypoexpansion": {
+        "n_pos": 71,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8412154254952983,
+        "auroc_E2N": 0.8412154254952983,
+        "auroc_E2L": null
+      },
+      "aux_hiatal_hernia": {
+        "n_pos": 61,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8664968030383154,
+        "auroc_E2N": 0.8664968030383154,
+        "auroc_E2L": null
+      },
+      "aux_bronchiectasis": {
+        "n_pos": 36,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.9138155751058977,
+        "auroc_E2N": 0.9138155751058977,
+        "auroc_E2L": null
+      },
+      "aux_goiter": {
+        "n_pos": 29,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.787609127987326,
+        "auroc_E2N": 0.787609127987326,
+        "auroc_E2L": null
+      },
+      "aux_osteopenia": {
+        "n_pos": 15,
+        "n_neg_E2N": 1023,
+        "n_neg_E2L": 0,
+        "auroc_all": 0.8721407624633432,
+        "auroc_E2N": 0.8721407624633432,
+        "auroc_E2L": null
+      }
+    },
+    "summary": {
+      "all": {
+        "n_findings": 30,
+        "n_ge_075": 26,
+        "median": 0.8641878054897651
+      },
+      "E2N": {
+        "n_findings": 30,
+        "n_ge_075": 26,
+        "median": 0.8670091462323785
+      },
+      "E2L": {
+        "n_findings": 8,
+        "n_ge_075": 6,
+        "median": 0.8089349238215997
+      }
+    }
+  },
+  "gradcam_controls": {
+    "n_images": 216,
+    "n_patients": 210,
+    "hit_centre": {
+      "patient_weighted": 0.08095238095238096,
+      "ci": [
+        0.04750000000000001,
+        0.11904761904761904
+      ],
+      "image_level": 0.0787037037037037,
+      "count": 17,
+      "n": 216
+    },
+    "err_centre": {
+      "patient_weighted": 0.21459267746305494,
+      "ci": [
+        0.20265712413929166,
+        0.2262084855080796
+      ],
+      "image_level": 0.21425310947484036,
+      "count": null,
+      "n": 216
+    },
+    "tv_uniform": {
+      "patient_weighted": 0.46467617148325685,
+      "ci": [
+        0.446980429264374,
+        0.4832625120258713
+      ],
+      "image_level": 0.46265316224934205,
+      "count": null,
+      "n": 216
+    },
+    "hit_mean_point": {
+      "patient_weighted": 0.07380952380952381,
+      "ci": [
+        0.0380952380952381,
+        0.10952380952380952
+      ],
+      "image_level": 0.07407407407407407,
+      "count": 16,
+      "n": 216
+    },
+    "hit_gradcam_argmax": {
+      "patient_weighted": 0.0380952380952381,
+      "ci": [
+        0.014285714285714285,
+        0.06666666666666667
+      ],
+      "image_level": 0.041666666666666664,
+      "count": 9,
+      "n": 216
+    },
+    "hit_transition_centroid": {
+      "patient_weighted": 0.17936507936507937,
+      "ci": [
+        0.12857142857142856,
+        0.23095238095238096
+      ],
+      "image_level": 0.18518518518518517,
+      "count": 40,
+      "n": 216
+    },
+    "err_centroid_gradcam": {
+      "patient_weighted": 0.3985229075181882,
+      "ci": [
+        0.3770536247699759,
+        0.41956979420007795
+      ],
+      "image_level": 0.3970156375740674,
+      "count": null,
+      "n": 216
+    },
+    "err_centroid_transition": {
+      "patient_weighted": 0.2081332889961938,
+      "ci": [
+        0.19368198835911066,
+        0.22250297092531435
+      ],
+      "image_level": 0.20869624869291176,
+      "count": null,
+      "n": 216
+    },
+    "err_centroid_mean": {
+      "patient_weighted": 0.2032273087817327,
+      "ci": [
+        0.1912779648328495,
+        0.21466144255526473
+      ],
+      "image_level": 0.20324591526261898,
+      "count": null,
+      "n": 216
+    },
+    "tv_bands_gradcam": {
+      "patient_weighted": 0.774727882371082,
+      "ci": [
+        0.74834277200517,
+        0.800621739479563
+      ],
+      "image_level": 0.7732757637457005,
+      "count": null,
+      "n": 216
+    },
+    "tv_bands_transition": {
+      "patient_weighted": 0.3145478840211494,
+      "ci": [
+        0.2849959434631107,
+        0.346056704636098
+      ],
+      "image_level": 0.31240659364229,
+      "count": null,
+      "n": 195
+    },
+    "audit": "core logit (head 0) of the best checkpoint in eval mode; layer-4 map; channel weights = spatial mean of the gradient; ReLU of the weighted sum; bilinear upsampling to the 512 canvas; letterbox crop (s07.cam_to_native). With a linear head on global average pooling the weights equal head weights / 256, so this Grad-CAM equals the classical class-activation map; no implementation fault was found."
+  },
+  "rule_accounting": {
+    "original:primary_shared_geometry": {
+      "n_images": 3185,
+      "n_patients": 3123,
+      "accepted": 2902,
+      "faithful": 2825,
+      "accepted_model_negative": 2825,
+      "accepted_model_positive": 77,
+      "model_negative": 2947,
+      "model_positive": 238,
+      "accepted_consequents": {
+        "0": 2902,
+        "1": 0
+      },
+      "faithful_model_positive": 0,
+      "coverage_image": 0.9111459968602825,
+      "coverage_image_ci": [
+        0.9009388852397117,
+        0.9213031272570096
+      ],
+      "fid_cov_image": 0.9734665747760165,
+      "fid_cov_image_ci": [
+        0.9672299350702042,
+        0.9794574080036886
+      ],
+      "faithful_coverage_all_image": 0.8869701726844584,
+      "faithful_coverage_all_image_ci": [
+        0.8755056554787773,
+        0.8983915848500906
+      ],
+      "coverage_patient": 0.9133845661223183,
+      "coverage_patient_ci": [
+        0.9031380083253282,
+        0.9231508165225745
+      ],
+      "images_with_empty_rulebook": 0,
+      "fid_cov_patient": 0.9732236611830591,
+      "fid_cov_patient_ci": [
+        0.9670403841962885,
+        0.9792695136383017
+      ]
+    },
+    "original:internal_rich": {
+      "n_images": 3185,
+      "n_patients": 3123,
+      "accepted": 1400,
+      "faithful": 1368,
+      "accepted_model_negative": 1368,
+      "accepted_model_positive": 32,
+      "model_negative": 2947,
+      "model_positive": 238,
+      "accepted_consequents": {
+        "0": 1400,
+        "1": 0
+      },
+      "faithful_model_positive": 0,
+      "coverage_image": 0.43956043956043955,
+      "coverage_image_ci": [
+        0.42195264071082617,
+        0.45756567701618306
+      ],
+      "fid_cov_image": 0.9771428571428571,
+      "fid_cov_image_ci": [
+        0.969085874999159,
+        0.9845397048489107
+      ],
+      "faithful_coverage_all_image": 0.4295133437990581,
+      "faithful_coverage_all_image_ci": [
+        0.4122766005494175,
+        0.4473684210526316
+      ],
+      "coverage_patient": 0.4423631123919308,
+      "coverage_patient_ci": [
+        0.4249079410822927,
+        0.4606147934678194
+      ],
+      "images_with_empty_rulebook": 0,
+      "fid_cov_patient": 0.9773218142548596,
+      "fid_cov_patient_ci": [
+        0.9692976841335232,
+        0.9848495748855461
+      ]
+    },
+    "gate_replay:primary_shared_geometry": {
+      "n_images": 3185,
+      "n_patients": 3123,
+      "accepted": 0,
+      "faithful": 0,
+      "accepted_model_negative": 0,
+      "accepted_model_positive": 0,
+      "model_negative": 2947,
+      "model_positive": 238,
+      "accepted_consequents": {
+        "0": 0,
+        "1": 0
+      },
+      "faithful_model_positive": 0,
+      "coverage_image": 0.0,
+      "coverage_image_ci": [
+        0.0,
+        0.0
+      ],
+      "fid_cov_image": NaN,
+      "fid_cov_image_ci": [
+        NaN,
+        NaN
+      ],
+      "faithful_coverage_all_image": 0.0,
+      "faithful_coverage_all_image_ci": [
+        0.0,
+        0.0
+      ],
+      "coverage_patient": 0.0,
+      "coverage_patient_ci": [
+        0.0,
+        0.0
+      ],
+      "images_with_empty_rulebook": 3185
+    },
+    "gate_replay:internal_rich": {
+      "n_images": 3185,
+      "n_patients": 3123,
+      "accepted": 1400,
+      "faithful": 1368,
+      "accepted_model_negative": 1368,
+      "accepted_model_positive": 32,
+      "model_negative": 2947,
+      "model_positive": 238,
+      "accepted_consequents": {
+        "0": 1400,
+        "1": 0
+      },
+      "faithful_model_positive": 0,
+      "coverage_image": 0.43956043956043955,
+      "coverage_image_ci": [
+        0.42195264071082617,
+        0.45756567701618306
+      ],
+      "fid_cov_image": 0.9771428571428571,
+      "fid_cov_image_ci": [
+        0.969085874999159,
+        0.9845397048489107
+      ],
+      "faithful_coverage_all_image": 0.4295133437990581,
+      "faithful_coverage_all_image_ci": [
+        0.4122766005494175,
+        0.4473684210526316
+      ],
+      "coverage_patient": 0.4423631123919308,
+      "coverage_patient_ci": [
+        0.4249079410822927,
+        0.4606147934678194
+      ],
+      "images_with_empty_rulebook": 0,
+      "fid_cov_patient": 0.9773218142548596,
+      "fid_cov_patient_ci": [
+        0.9692976841335232,
+        0.9848495748855461
+      ]
+    }
+  }
+}

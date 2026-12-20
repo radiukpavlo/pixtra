@@ -1,0 +1,36 @@
+\begin{table}[!ht]
+\begin{adjustwidth}{-\extralength}{0cm}
+\caption{Deviations from the registered plan and added analyses. Line numbers refer to the amendment log at the tagged commit 9be43b01; later rows are cited by date and commit, with their line at that commit; dates are in 2026. Abbreviations: GPU, graphics processing unit; OSF, Open Science Framework.}
+\label{tab:deviations}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabularx}{\fulllength}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{What} & \textbf{Why (decided)} & \textbf{Effect on inference} \\
+\midrule
+Submission date fixed, evidence narrowed (line 125); departs from the precedence rule (D45) and the deferral rule & Date set by the study lead (10--11~Nov) & The analyses below move to follow-up work with their registered definitions \\
+Fine-tunes at seeds other than 17 and the full-train fit of the version-3.0.0 reference not run (line 126) & Narrowed scope (10--11~Nov) & No five-seed summaries, seed spread, rulebook seed stability, or pretraining contrast \\
+Cross-fitted encoders only for the primary cell at seed 17; other cells and reference folds not run (line 128) & Narrowed scope (10--11~Nov) & No optimism estimate, comparator or reference rulebooks, or outputs reading another cell's out-of-fold reconstruction \\
+MIMIC-CXR not analyzed (line 129) & Narrowed scope (10~Nov) & No MIMIC-CXR transport; follow-up work \\
+Freeze list, full-train transition, nonlinear comparator, target eligibility, and laterality diagnostic adapted (lines 131--136) & Narrowed scope (11~Nov) & Not exercised (Section~\ref{S-sec:s_failures}) \\
+Cohort stages S01--S03 registered as pending (line 137) & Run after the protocol tag (17~Nov) & Must precede any registered fine-tune or product transfer \\
+Cross-hardware tolerances set by a derivation rule (line 138) & Fix tolerances before any measurement (17~Nov) & Cross-hardware check not made at the manuscript freeze \\
+Registered cloud fine-tunes and detector not run before the manuscript freeze & Study lead's decision (17~Nov) & No registered audit estimand obtained, H1 and H2 included; follow-up work \\
+Protocol registered on OSF (aydj7) after the protocol tag & Registration of the frozen protocol (18~Nov) & Precedes any read of the selection half and any result; no frozen value changed \\
+After the tag: documentation-only commit cdc2fce0 (about 08:21 UTC; signing-key paragraph, a row recording the tag, four text fixes; disclosed in the registration); the OSF sanitizer removed the placeholder \texttt{<run\_id>} from one registered answer, which left a doubled path separator & Record the tag; one required review; sanitizer behavior, recorded only (18~Nov) & None; the tag still names commit 9be43b01; the exact text is in the specification files attached to the registration \\
+Preliminary experiment on the workstation: fixed learning rate, in-fold selection, pilot label coding without masking, pilot heads; selection half read after the registration (amendment log line 142, 18 November 2026, commit 018cd61a; selection half first read on 20 November 2026) & No registered fine-tune before the freeze; reuse of the pilot cohort, folds, and canvases (18~Nov) & Every number preliminary, single seed, development-stage, and not comparable with the registered recipe; tiers from the selection half only; no test of H1 or H2 \\
+Preliminary fits resumed from the previous epoch's checkpoint: ConvNeXt grid fold index 3 at epochs 2 (about 18:21 UTC) and 5 (about 19:31 UTC); ConvNeXt GAP fold index 0 at epoch 12 (19 Nov, about 08:41 UTC) & A GPU fault (CUDA unknown error), then two host power losses (18--19~Nov) & Completed fits not retrained; identity with an uninterrupted fit not claimed \\
+Exploratory ISIC 2017 study (amendment log line 143, 19 November 2026, commit 897e5d4b), without hypothesis test, success criterion, or multiplicity adjustment; seeds 2 and 3 and a 96 node-hour cap added before any ISIC fit (amendment log line 144, 19 November 2026, commit 0b877f68) & A second modality with expert-annotated features; not registered (19~Nov) & Estimates with intervals only; reads no chest radiograph partition, changes no frozen value, and tests or supports neither H1 nor H2 \\
+ISIC 2017: public ImageNet weights, not CheXpert-pretrained backbones & CheXpert-derived weights stay local (19~Nov) & Not comparable in size with the chest radiograph estimates \\
+ISIC 2017: rotation and reflection augmentation; test-time augmentation & Dermoscopy has no fixed orientation (19~Nov) & Test-time augmentation for predictions only; maps, transitions, and rules use the unaugmented image \\
+ISIC 2017: validation split reused for calibration, thresholds, and decoders & Small official validation split (19~Nov) & Full-train rules on validation qualified, not certified; certification only on the fold gate roles \\
+ISIC 2017: near-duplicate image groups instead of patients & No patient or lesion identifiers (19~Nov) & Undetected images of one lesion may leak across folds; clean-subset sensitivity \\
+ISIC 2017: superpixel-derived pattern regions as feature targets & Patterns annotated per superpixel (19~Nov) & Superpixel resolution error; no sub-superpixel localization claimed \\
+ISIC 2017: one primary seed; seeds 2 and 3 a sensitivity, run if projected within the cap (amendment log line 144, 19 November 2026, commit 0b877f68) & Compute cap; seed 1 not delayed (19~Nov) & Seed variability outside the primary intervals; per-seed range only, no pooling or seed selection; unfinished fits reported as not run \\
+Post hoc additions: attribution benchmark with deletion and insertion, concept-bottleneck baseline, $2\times2$ and $8\times8$ grids, HAM10000, CheXlocalize, ISIC case figure; each declared by a dated row and a reviewed plan before its results (amendment log lines 145--160, 20--22 November 2026, at commit 226a3379) & Stronger comparison and external evidence (20~Nov) & Exploratory, post hoc; no multiplicity adjustment; out of fold on training images; no test split re-read \\
+{}[PENDING: cells, seeds, or additions not finished by 24 Nov 2026, 06:00 UTC] & Cut-off of the study lead (24~Nov) & Reported as not run \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

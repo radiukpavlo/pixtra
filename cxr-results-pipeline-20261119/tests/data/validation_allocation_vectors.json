@@ -1,0 +1,3635 @@
+{
+ "V15": {
+  "combinations": {
+   "recompute/1|remove/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "fbf7b920f2aa7d6c3d41a744ca68c4add56df9084099e77accc87e29660bd8f1",
+    "select_digest": "fd42142d6fab3c77caac1e666080c19ad53aaeee4df6e4ddcfe3276b7188e709",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|indeterminate/1|exclude/1|skipped/1": {
+    "allocation_digest": "91d65d08eaea7e97912ac5d16d5351e19ce7e189a4ff1496974e273f84f1a307",
+    "select_digest": "101783d19f06ee4ea6e490ade1cba4ac179176283ea25f6496c7f4ced9a8939a",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "0e8455f8ef86066386bcb709432a184be789a8cb31da6fd306a4fe014c437372",
+    "select_digest": "7a8ef33d31447a0f221f9df20dade28f650c373acf964d8bc08e62643b9fb696",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|indeterminate/1|refuse/1|skipped/1": {
+    "allocation_digest": "95e162d09f375cb909b0f9e5f918e193badb09373445daf7e47b480db6fc03b8",
+    "select_digest": "48ba8cb52d02a802f4b09258af9db46af7a72da217a36116a4a1b20c5aea3ea0",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "5cba87aee64a512717c40230d49805f381f316bf99142bef3e78495000e209a4",
+    "select_digest": "fd4604b378f452a9fb88440ac1f585437817934e1afdf0ceda2e287992a56c1a",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|negative/1|exclude/1|skipped/1": {
+    "allocation_digest": "93ab66f251726362788536565b590ba37faae885a5c1af00567b4568b66f42fd",
+    "select_digest": "6b9fae468d66debd990916ab0f80baacd52f02a6596b5077e00d507cbd9856fb",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "e9f979494d2e71c502d31ddc716481b6dea11dd86b9c540109d05a2cf81f7fe8",
+    "select_digest": "9ca7bbb6f257f9653707cd863b9bf8ad9a03b9c7be8e2383c002a51655e99034",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|remove/1|negative/1|refuse/1|skipped/1": {
+    "allocation_digest": "7e53e8d971133f1902e1596d4b155083c1d838be3bb92f22965d107eef50e259",
+    "select_digest": "61c44bd41dcee425a9a47cf90fff42da75623c6675bee0022e020f4a3c7b22ec",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "c4e1d6502e563d3f34fb8601d157099a7012800148dd97f68331b904ffa3d827",
+    "select_digest": "ef4b1deb4cda7747006957d0902ceee074aab3b2a677c736a227f961e15536a9",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|indeterminate/1|exclude/1|skipped/1": {
+    "allocation_digest": "f06740488d6bcfa63247436d7f13899fbe4ec3bd24e1cd9dced8045fccc52417",
+    "select_digest": "f14bedd8c5943012d5f2252d6257f464992f9c7fe6f6e870b2bd2e67a366ba10",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "7e42d743b0c7c1ce13fec00a059525883a54671fe1da81c8aabcfe805527060b",
+    "select_digest": "acf8bb6e8b24e730d4d71720ce397d6ddeed9b7155cec0552ca50120cb826ede",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|indeterminate/1|refuse/1|skipped/1": {
+    "allocation_digest": "2c68fba7807f62565ad8817232dad69dc8d66803eee50f4f94b64b14b17fed86",
+    "select_digest": "6bd69a7ce09641edfbd8f79c7b82ace0e2f106c1f1620232348f27e89c7843b1",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "9bb039499a378851f449e527452726f624f4e1d2a04818f0c386872d105a6035",
+    "select_digest": "1596257fc6127a7b7bdf51f9c4c5489a89d0531631d696f68d3b092dd41efd23",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|negative/1|exclude/1|skipped/1": {
+    "allocation_digest": "84d3930f6015355a0c30ca46d178b1cf78c7f15e874e2bfd766b2655b75a294a",
+    "select_digest": "f963abbff6d70f66226655c9081600124e2a82d0a889d80b75ef268f810b442a",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "3da7d8f45a0f86c626a12c1d1d303aadebc7aac2dae5200f90f5e7d00190a083",
+    "select_digest": "5b53e831deb29d24231553f8e633688eb85c9063fb2529794b3098753e2402e1",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "recompute/1|src_mask/1|negative/1|refuse/1|skipped/1": {
+    "allocation_digest": "459b95f9730145f5a4397ba73b7b2a06d8333f986d7e2df964159e407c836682",
+    "select_digest": "86582b40ee73b39990e89b836b6bd31cc3ef1bc79cafc94bed77d8b71c866b2e",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|remove/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "d3d1755ac92ca8c6f5c0d5522a3c961928bf199b1524ff103f0138ffd95bafac",
+    "select_digest": "a9d1113bb02894ebe065b0915f8e20405a66e26ef80cbb7dc043313d5a1ae4af",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|remove/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "4bf9f555317368c066ad6e9b406b1e49e37829e091f525a0d4428efc7002e6be",
+    "select_digest": "045e94a2242eccc3fcb07b6727478aa3099641a9aeb47f387e15c39bd77d38ae",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|remove/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "62504b484fb69b5137ed352dd986e2686232fc92ba579f1c86b0561382327f77",
+    "select_digest": "381a455e20624f01052156416edabc8199e8b28cd350a4f8211d0b57f4287cca",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|remove/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "61db08c14e73f69f042d92c131879f9cfec8ba4ddb05b5ca06818e94462d96e3",
+    "select_digest": "8d3696a32cccb7ae9a64da62309303b19edf6e5b3a37106f1fcd8f3fc8ee3dc5",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|src_mask/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "11eda52ece90ba2127713616c8244372cd57845e2297a0bf92d2d94bbcf21792",
+    "select_digest": "d2c9c478de88a540272ff7a2b6237c171de7c922867cdee180c00d356149542e",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|src_mask/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "800ea658116afcf2a74adbc37230568cc80ed6b8b0c7b0d93427f4c1b4aa1921",
+    "select_digest": "3b7f678c0d08a569c7514dfb6fa0abb4f071f14d0be16e36e376596eb19ee574",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|src_mask/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "952cefb1b734669037bf67a3e7cce3ac98f812d593fff616e2d923c60e627930",
+    "select_digest": "3ba733e8e606bb1e90503dd6b62424d34ef06bdaa17a8e8fc32acc59ccb8ba73",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reproduce/1|src_mask/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "8180aea17d76a07a7c0a5a76f710d27a9dbdaa817f8c33bf36247391d013ce6e",
+    "select_digest": "ab7265202a1b101442f04607d503c593bde557e503a469d2cab5f99a4a4cb78b",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|remove/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "6abbf5aa3455f0a67e31d6ce7cdcd08513cd3cb7ed0b46bf4e8b9f0c10b04e0e",
+    "select_digest": "e19505d894e909e4f857b0a46c1616874b1db82d68c651c406e392589ec66556",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|remove/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "b641a0e41d5565b733b85dfcc4daf66152e51ccf452fb43100d9d01d21dc2575",
+    "select_digest": "2a32c809936074eba2a6dc9a2a619ccdbb4d04b61d4a430895981570dffa9e36",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "indeterminate",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|remove/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "92b4f93fb33ecdb4989459a83bbde553233c10c0ab86fbe88e7f6a2cf112584a",
+    "select_digest": "1c4d6f15f6ed4961648e6bb9709a5e74d2fd8e59afbe3f463cd6ae33cae9c6c8",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|remove/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "46455328de06439d1a74f135179aa2c844b981d25ca7589f9372f339957ef02a",
+    "select_digest": "6316b9e62963a0fd249a1cd3668b85d200958099306456f9409cf3486d8adc57",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "negative",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "negative",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|src_mask/1|indeterminate/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "8b868727f92ce5f7c5fd2a02e01b329160e94f506c8c9caed3cbd1e4e1b01403",
+    "select_digest": "354a836c61263d0134dfa0d26a78cf4da902f976490eb40dd5da853d169fd816",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|src_mask/1|indeterminate/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "fe5c70257132ab0e61dc1e63131c5c1cea80d389bbe13b33f75239c7cfe73966",
+    "select_digest": "99b2643e3e5da46267beadf791b12fc6ecdd60b688328d91acedc0531650876c",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "indeterminate",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|src_mask/1|negative/1|exclude/1|ihdr_digest/1": {
+    "allocation_digest": "e31b13a24a3d452570ea259d21b1cab64dc199c033f868e317ff4490e292b99d",
+    "select_digest": "19e30aa4fb4834d4f3a6cff750781d43608a5c7b5d075ac2c94e5afa64d0696d",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   },
+   "reuse/1|src_mask/1|negative/1|refuse/1|ihdr_digest/1": {
+    "allocation_digest": "fb40f3750e459c03c74a8b67aeaeb21272a43f7ab4a9216a4a3d67aef13ee1e7",
+    "select_digest": "d0ad2ca9894129c664839d67983a28151d14917028555c88a064f7b241746d45",
+    "strata": {
+     "padchest_gr/A1": "positive",
+     "padchest_gr/A2": "negative",
+     "padchest_gr/A3": "negative",
+     "padchest_gr/A4": "negative",
+     "padchest_gr/A5": "positive",
+     "padchest_gr/A6": "indeterminate",
+     "padchest_gr/A7": "positive",
+     "padchest_gr/A8": "indeterminate",
+     "padchest_gr/A9": "negative",
+     "padchest_gr/B10": "positive"
+    }
+   }
+  },
+  "default_header": "cxr_validation_allocation/3\tsalt=validation-v3|\tsplits_yaml_sha256=1111111111111111111111111111111111111111111111111111111111111111\tbinding_sha256=2222222222222222222222222222222222222222222222222222222222222222\tregistry_sha256=3333333333333333333333333333333333333333333333333333333333333333\tkernel_sha256=4444444444444444444444444444444444444444444444444444444444444444\tconfirmatory=reuse/1\twhitelist=empty_unfrozen/1\tqc_failed=remove/1\tzero_eligible=indeterminate/1\tid_frame=refuse/1\tframe_source=ihdr_digest/1\timage_receipts_sha256=5555555555555555555555555555555555555555555555555555555555555555\n",
+  "frozen_whitelist": "frozen:6666666666666666666666666666666666666666666666666666666666666666",
+  "hashes": {
+   "binding_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+   "kernel_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+   "registry_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+   "splits_yaml_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "image_receipts_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "studies": [
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A1",
+    "present": [
+     "consolidation"
+    ]
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A2",
+    "present": []
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": true,
+    "patient": "padchest_gr/A3",
+    "present": []
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A4",
+    "present": [],
+    "qc": {
+     "decode_ok": false
+    }
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A5",
+    "present": [
+     "infiltrates"
+    ],
+    "qc": {
+     "span_pos": false
+    }
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": true,
+    "patient": "padchest_gr/A6",
+    "present": [
+     "consolidation"
+    ]
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A7",
+    "present": []
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A7",
+    "present": [
+     "alveolar_pattern"
+    ]
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A8",
+    "present": [],
+    "qc": {
+     "finite": false,
+     "ptp_pos": false,
+     "span_pos": false
+    }
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/A9",
+    "present": []
+   },
+   {
+    "e2l_labels": [],
+    "normal_only": false,
+    "patient": "padchest_gr/B10",
+    "present": [
+     "consolidation"
+    ]
+   }
+  ]
+ },
+ "V26": {
+  "blobs": {
+   "src/cxr_audit/data/validation_allocation.py": "0000000000000000000000000000000000000000000000000000000000000000",
+   "src/cxr_audit/data/validation_record_scan.py": "1111111111111111111111111111111111111111111111111111111111111111",
+   "tests/data/validation_allocation_vectors.json": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "image_receipts_sha256": "8e6df178e968a64e9101453294150f24c1161b4d6bd5c0072247a71d3ec8f28a",
+  "images_hex": {
+   "a.png": "89504e470d0a1a0a0000000d4948445200000003000000021000000000e88fe58572657374",
+   "b.png": "89504e470d0a1a0a0000000d4948445200000003000000021000000000e870e58572657374",
+   "c.png": "89504e470d0a1a0a0000000d494844520000000000000002100000000003b85e86",
+   "d.png": "89504e470d0a1a0a00000000000000000000",
+   "e.png": ""
+  },
+  "kernel_sha256": "2295881a4084de27521f7706c26ca5e882417668612908db8b6b6cda10187c03",
+  "lines": {
+   "a.png": "padchest_gr/a.png\tsha256=e2feb1896b4e8e6023d1f103bfa8cd31263d14b25e362c719932bd049eba361a\tbytes=37\tIHDR\t3\t2\n",
+   "b.png": "padchest_gr/b.png\tsha256=997e54beda8d983f04fcfccf8b17559bda8cdc3db978f544acd2b22afe627737\tbytes=37\tUNREADABLE_HEADER\n",
+   "c.png": "padchest_gr/c.png\tsha256=8e115b882832e273ecb15252040448da050d44bdc02255afd2c1d0e98871988c\tbytes=33\tUNREADABLE_HEADER\n",
+   "d.png": "padchest_gr/d.png\tsha256=1e7950104fe7397c5da8668cdabd99e1c753c6c4e0ae30d90a579f7d2a1b16e3\tbytes=18\tUNREADABLE_HEADER\n",
+   "e.png": "padchest_gr/e.png\tsha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\tbytes=0\tUNREADABLE_HEADER\n"
+  }
+ },
+ "classify": [
+  {
+   "expect": {
+    "frame_ok": false
+   },
+   "frame": [
+    9,
+    6
+   ],
+   "id": "V22",
+   "image": {
+    "fill": "ramp",
+    "h": 6,
+    "kind": "png",
+    "mode": "I;16",
+    "w": 8
+   },
+   "variants": [
+    {
+     "expect": {
+      "code": 20
+     },
+     "policy": {
+      "id_frame": "refuse/1"
+     }
+    },
+    {
+     "expect": {
+      "disposition": "excluded"
+     },
+     "policy": {
+      "id_frame": "exclude/1"
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "frame_ok": true
+   },
+   "frame": [
+    8,
+    6
+   ],
+   "id": "V22match",
+   "image": {
+    "fill": "ramp",
+    "h": 6,
+    "kind": "png",
+    "mode": "I;16",
+    "w": 8
+   }
+  }
+ ],
+ "default_policy": {
+  "confirmatory": "reuse/1",
+  "frame_source": "ihdr_digest/1",
+  "id_frame": "refuse/1",
+  "qc_failed": "remove/1",
+  "whitelist": "empty_unfrozen/1",
+  "zero_eligible": "indeterminate/1"
+ },
+ "full": [
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative",
+     "padchest_gr/P2": "negative"
+    }
+   },
+   "id": "V1",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "kind": "junk64"
+    },
+    "S3.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "pleural effusion"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S3",
+     "S3.png",
+     "P2",
+     "validation",
+     "Normal"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": false,
+       "sentence_en": "no pleural effusion.",
+       "sentence_es": "SENTINEL_ES"
+      },
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "pleural effusion"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": false,
+       "labels": [
+        "SENTINEL_NEG_LABEL"
+       ],
+       "sentence_en": "SENTINEL_NEGATIVE_TEXT"
+      }
+     ]
+    },
+    {
+     "ImageID": "S3.png",
+     "StudyID": "S3",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V3",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "fill": "spike",
+     "h": 100,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 100
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "cardiomegaly"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "indeterminate"
+    }
+   },
+   "id": "V3const",
+   "images": {
+    "S1.png": {
+     "fill": "const",
+     "h": 6,
+     "kind": "png",
+     "mode": "L",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "positive"
+    }
+   },
+   "id": "V5",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "Normal"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "alveolar pattern"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 13
+   },
+   "id": "V8",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "Normal"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "pneumonia"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 15
+   },
+   "id": "V9",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": "yes",
+       "labels": [
+        "consolidation"
+       ],
+       "sentence_en": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 12
+   },
+   "id": "V13",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "PT1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 15
+   },
+   "id": "V20",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "Consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 13
+   },
+   "id": "V21",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "OTHER.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": []
+    }
+   ],
+   "variants": [
+    {
+     "expect": {
+      "strata": {
+       "padchest_gr/P1": "negative"
+      }
+     },
+     "policy": {
+      "id_frame": "exclude/1"
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 20,
+    "lines": {
+     "S1.png": "IHDR"
+    }
+   },
+   "id": "V23rgb",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "RGB",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 20,
+    "lines": {
+     "S1.png": "UNREADABLE_HEADER"
+    }
+   },
+   "id": "V23jpeg",
+   "images": {
+    "S1.png": {
+     "h": 6,
+     "kind": "jpeg",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 10
+   },
+   "id": "V25",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "policy": {
+    "qc_failed": "drop/1"
+   },
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "lines": {
+     "S2.png": "UNREADABLE_HEADER",
+     "S3.png": "UNREADABLE_HEADER"
+    },
+    "strata": {
+     "padchest_gr/P1": "negative",
+     "padchest_gr/P2": "indeterminate"
+    }
+   },
+   "id": "V27",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "kind": "truncated_before_ihdr"
+    },
+    "S3.png": {
+     "kind": "truncated_before_ihdr"
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ],
+    [
+     "S3",
+     "S3.png",
+     "P2",
+     "validation",
+     "consolidation"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S3.png",
+     "StudyID": "S3",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "lines": {
+     "S2.png": "IHDR",
+     "S3.png": "IHDR"
+    },
+    "strata": {
+     "padchest_gr/P1": "negative",
+     "padchest_gr/P2": "indeterminate"
+    }
+   },
+   "id": "V28",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "kind": "truncated_after_ihdr"
+    },
+    "S3.png": {
+     "kind": "truncated_after_ihdr"
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ],
+    [
+     "S3",
+     "S3.png",
+     "P2",
+     "validation",
+     "consolidation"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S3.png",
+     "StudyID": "S3",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "lines": {
+     "S2.png": "UNREADABLE_HEADER",
+     "S3.png": "UNREADABLE_HEADER"
+    },
+    "strata": {
+     "padchest_gr/P1": "negative",
+     "padchest_gr/P2": "indeterminate"
+    }
+   },
+   "id": "V29",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "kind": "junk64"
+    },
+    "S3.png": {
+     "kind": "junk64"
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ],
+    [
+     "S3",
+     "S3.png",
+     "P2",
+     "validation",
+     "consolidation"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S3.png",
+     "StudyID": "S3",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 13
+   },
+   "id": "V30missing",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    }
+   ],
+   "variants": [
+    {
+     "expect": {
+      "code": 13
+     },
+     "policy": {
+      "id_frame": "exclude/1"
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 13
+   },
+   "id": "V30duplicate",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    },
+    "S2.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ],
+    [
+     "S2",
+     "S2.png",
+     "P1",
+     "validation",
+     "cardiomegaly"
+    ]
+   ],
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": []
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": []
+    },
+    {
+     "ImageID": "S2.png",
+     "StudyID": "S2",
+     "findings": []
+    }
+   ],
+   "variants": [
+    {
+     "expect": {
+      "code": 13
+     },
+     "policy": {
+      "id_frame": "exclude/1"
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 10
+   },
+   "id": "V31",
+   "images": {
+    "S1.png": {
+     "fill": "ramp",
+     "h": 6,
+     "kind": "png",
+     "mode": "I;16",
+     "w": 8
+    }
+   },
+   "master": [
+    [
+     "T1",
+     "T1.png",
+     "PT1",
+     "train",
+     "pleural effusion"
+    ],
+    [
+     "X1",
+     "X1.png",
+     "PX1",
+     "test",
+     "SENTINEL_TEST_GROUP"
+    ],
+    [
+     "S1",
+     "S1.png",
+     "P1",
+     "validation",
+     "consolidation"
+    ]
+   ],
+   "policy": {
+    "frame_source": "skipped/1"
+   },
+   "records": [
+    {
+     "ImageID": "T1.png",
+     "StudyID": "T1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TRAIN_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "X1.png",
+     "StudyID": "X1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "SENTINEL_TEST_LABEL"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    },
+    {
+     "ImageID": "S1.png",
+     "StudyID": "S1",
+     "findings": [
+      {
+       "abnormal": true,
+       "boxes": [
+        [
+         0.1,
+         0.1,
+         0.2,
+         0.2
+        ]
+       ],
+       "extra_boxes": [],
+       "labels": [
+        "consolidation"
+       ],
+       "locations": [
+        "SENTINEL_LOCATION"
+       ],
+       "progression": null,
+       "sentence_en": "SENTINEL_POSITIVE_TEXT",
+       "sentence_es": "x"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "expect": {
+      "code": 10
+     },
+     "policy": {
+      "confirmatory": "reproduce/1",
+      "frame_source": "skipped/1"
+     }
+    },
+    {
+     "expect": {
+      "image_receipts_sha256": "none",
+      "strata": {
+       "padchest_gr/P1": "positive"
+      }
+     },
+     "policy": {
+      "confirmatory": "recompute/1",
+      "frame_source": "skipped/1"
+     }
+    }
+   ]
+  }
+ ],
+ "note": "Synthetic contract vectors of G3 design R5 2.7 (V1-V31). Synthetic only; no real data. Hash-bound into kernel_sha256.",
+ "reduced": [
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V1",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [],
+     "qc": {
+      "decode_ok": false
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V2",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [],
+     "qc": {
+      "finite": false,
+      "ptp_pos": false,
+      "span_pos": false
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V3",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [],
+     "qc": {
+      "span_pos": false
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "indeterminate"
+    }
+   },
+   "id": "V4",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [],
+     "qc": {
+      "decode_ok": false
+     }
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "positive"
+    }
+   },
+   "id": "V5",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "consolidation"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": true,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "alveolar_pattern"
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "indeterminate"
+    }
+   },
+   "id": "V6",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": true,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "alveolar_pattern"
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V7",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": true,
+     "patient": "padchest_gr/P1",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V10",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "positive",
+     "padchest_gr/P2": "negative",
+     "padchest_gr/P3": "negative"
+    },
+    "subroles_subset": {
+     "padchest_gr/P1": "validation_select"
+    }
+   },
+   "id": "V11",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "infiltrates"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P2",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P3",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/Q1": "negative",
+     "padchest_gr/Q2": "negative",
+     "padchest_gr/Q3": "negative",
+     "padchest_gr/Q4": "negative",
+     "padchest_gr/Q5": "negative"
+    },
+    "subroles": {
+     "padchest_gr/Q1": "validation_select",
+     "padchest_gr/Q2": "validation_select",
+     "padchest_gr/Q3": "validation_gate",
+     "padchest_gr/Q4": "validation_gate",
+     "padchest_gr/Q5": "validation_select"
+    }
+   },
+   "id": "V12",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/Q1",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/Q2",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/Q3",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/Q4",
+     "present": []
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/Q5",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "code": 18
+   },
+   "id": "V14",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "P1",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "positive",
+     "padchest_gr/P2": "positive",
+     "padchest_gr/P3": "negative"
+    }
+   },
+   "id": "V16a",
+   "studies": [
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "consolidation"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P2",
+     "present": [
+      "consolidation"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P2",
+     "present": [
+      "infiltrates"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P3",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "indeterminate",
+     "padchest_gr/P2": "positive",
+     "padchest_gr/P3": "negative"
+    }
+   },
+   "id": "V16b",
+   "studies": [
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "consolidation"
+     ]
+    },
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P2",
+     "present": [
+      "consolidation"
+     ]
+    },
+    {
+     "e2l_labels": [],
+     "normal_only": false,
+     "patient": "padchest_gr/P2",
+     "present": [
+      "infiltrates"
+     ]
+    },
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P3",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V17",
+   "studies": [
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "indeterminate"
+    }
+   },
+   "id": "V18",
+   "studies": [
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "consolidation"
+     ]
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "negative"
+    }
+   },
+   "id": "V19",
+   "studies": [
+    {
+     "e2l_labels": [
+      "alveolar pattern",
+      "consolidation",
+      "infiltrates"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [
+      "consolidation"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": []
+    },
+    {
+     "e2l_labels": [
+      "infiltrates"
+     ],
+     "normal_only": true,
+     "patient": "padchest_gr/P1",
+     "present": []
+    }
+   ]
+  },
+  {
+   "expect": {
+    "strata": {
+     "padchest_gr/P1": "positive"
+    }
+   },
+   "id": "V24",
+   "studies": [
+    {
+     "e2l_labels": [
+      "pleural effusion"
+     ],
+     "normal_only": false,
+     "patient": "padchest_gr/P1",
+     "present": [
+      "consolidation"
+     ]
+    }
+   ]
+  }
+ ],
+ "schema": "cxr_validation_allocation_vectors/1"
+}

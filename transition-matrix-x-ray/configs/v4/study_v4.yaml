@@ -1,0 +1,125 @@
+# CXR-TRANS-AUDIT v4 overlay: cells, seeds, hypotheses and references to the v3 base configs.
+# Source of every value: docs/adr/0004-v4-semantic-ready-network-and-cloud-compute.md (decisions 1, 3, 6-8, 14-20, 22; annex).
+# The v3 files under configs/ remain the base and are not edited. Changing a value after the protocol-v4.0.0 tag
+# requires a dated row in protocol/amendments.md and a new protocol-v4.0.x tag. Floats carry a dot and a signed
+# exponent and dates are quoted, so PyYAML parses them as numbers and strings and the section hashes are stable.
+study_id: cxr-trans-audit
+specification_version: "4.0.0"
+adr: docs/adr/0004-v4-semantic-ready-network-and-cloud-compute.md
+freeze:
+  tag: protocol-v4.0.0                       # signed, annotated; covers SPECIFICATION.md, registry/ and configs/
+  external_preregistration: osf_embargoed    # decision 14 (supersedes D21 "none")
+base_configs:                                # v3 base, unchanged
+  study: configs/study_v3.yaml
+  cohorts: configs/cohorts.yaml
+  splits: configs/splits.yaml
+  classifier: configs/base_model/classifier.yaml
+  detector: configs/base_model/detector.yaml
+  transition: configs/transition.yaml
+  wedd: configs/wedd.yaml
+  rule_policy: configs/rule_policy.yaml
+  etm: configs/etm.yaml
+  bootstrap: configs/bootstrap.yaml
+  runtime_env: configs/runtime.env
+overlay:
+  models: configs/v4/models.yaml
+  pretraining: configs/v4/pretraining.yaml
+  finetune: configs/v4/finetune.yaml
+  rules: configs/v4/rules.yaml
+  cloud: configs/v4/cloud.yaml
+  audits: configs/v4/audits.yaml
+  gates: configs/v4/gates.yaml
+cells:                                       # decision 3 (D23): 2 x 2 factorial, backbone x bottleneck
+  - {id: cnxt_grid, backbone: convnext_tiny, bottleneck: grid, a_dim: 512, role: primary}
+  - {id: cnxt_gap, backbone: convnext_tiny, bottleneck: gap, a_dim: 768, role: isolates_bottleneck_effect}
+  - {id: rn50_grid, backbone: resnet50, bottleneck: grid, a_dim: 512, role: isolates_backbone_effect}
+  - {id: rn50_gap, backbone: resnet50, bottleneck: gap, a_dim: 2048, role: v3_comparator}
+reference_cells:                             # decision 22 (D40): the literal 3.0.0 encoder; outside the factorial, H1/H2 and the audits
+  - {id: rn50_gap_v3ref, backbone: resnet50, bottleneck: gap, a_dim: 2048, role: v3_reference, init: imagenet_only, seeds: [17], fits: [full, fold0, fold1, fold2, fold3, fold4], learning_rate: 1.0e-4, scope: [A, T, gates, core_rulebook], partitions_evaluated: [pooled_validation, test]}
+primary_cell: cnxt_grid
+per_cell_artifacts: [A, T, thresholds, rulebook]
+pooling_latents_across_cells: forbidden
+heads:
+  audited: Y_pcgr_core                       # v3 core union {alveolar pattern, consolidation, infiltrates}
+  auxiliary_policy: as_D14                   # configs/base_model/classifier.yaml heads
+seeds:
+  finetune: [17, 23, 42, 101, 202]
+  primary_bundle: 17
+  rulebook_stability_only: [23, 42, 101, 202]   # decision 19: rebuild rulebooks for stability analysis only
+  pretraining: {resnet50: [17], convnext_tiny: [17, 23, 42]}
+  pretraining_variance_sensitivity: {convnext_tiny: [23, 42]}
+  bootstrap: 20260906                        # v3
+  synthetic_controls: 20260924               # v3
+fitting_design:                              # decisions 7 and 19 (D27, D37)
+  primary_encoder: one_per_cell_and_seed_on_full_padchest_gr_train
+  full_train_transition_fitted_on: train_row_latents
+  crossfit:
+    folds: 5
+    fold_source: configs/transition.yaml nested_folds (outer 5, patient-grouped)
+    encoder: E_k trained without fold k
+    transition: T_k fitted on E_k latents of its own training rows, applied to fold k
+    out_of_fold_decision_threshold: E_k max-F1 point on validation_select
+    averaging: b_space_never_latent_space
+  rule_substrate: crossfitted_out_of_fold_train_rows      # semantic gate, WEDD, candidate ladder, list learner
+  certification_partition: pooled_validation              # validation_select U validation_gate (455 studies)
+  validation_and_test_bhat: full_train_seed17_encoder
+  ensemble_sensitivity: b_space_average_of_five_fold_encoders
+  gates_and_evaluation_rows: encoder_unseen_only          # amendment R1
+counts:                                      # decision 7
+  cells: 4
+  seeds: 5
+  fits_per_cell_and_seed: 6                  # 1 full-train + 5 cross-fit
+  finetunes: 120
+  lr_selection_runs_extra: 8                 # 4 cells x 3 rates = 12 runs; the 4 at the selected rate are the seed-17 full-train fits
+  total: 128
+  pretraining_sensitivity_finetunes: 4       # cnxt_grid and cnxt_gap, fine-tuning seed 17, from ConvNeXt-T pretraining seeds 23 and 42
+  v3_reference_finetunes: 6                  # decision 22: rn50_gap_v3ref seed 17, 1 full-train + 5 cross-fit
+  grand_total: 138
+hypotheses:                                  # decision 8 (D28): fixed sequence, alpha 0.05, no correction needed
+  alpha: 0.05
+  sequence: [H1, H2]
+  H1:
+    cell: cnxt_grid
+    seed: 17
+    estimand: v3_primary_rho                 # patient-weighted relative MAE reduction, six box-geometry targets, family-averaged (configs/bootstrap.yaml)
+    partition: test
+    interval: paired_patient_cluster_bootstrap_95
+    success: "lower bound > 0.10"
+  H2:
+    tested_only_if: H1
+    estimand: "delta_rho = rho(cnxt_grid) - rho(cnxt_gap)"
+    partition: test
+    interval: paired_patient_cluster_bootstrap_95
+    success: "lower bound > 0"
+  key_secondary: [backbone_contrasts, interaction, seed_variance, crossfit_optimism, superiority_over_mean_cnxt_grid]
+  key_secondary_multiplicity: benjamini_hochberg_within_prespecified_families
+  superiority_over_mean_cnxt_grid:          # D55 (amendment 2026-10-18): key secondary estimand 9, SPEC §3.3
+    cell: cnxt_grid
+    seed: 17
+    estimand: v3_primary_rho                 # H1's estimand, replicates and patient draws, judged against 0
+    partition: test
+    interval: paired_patient_cluster_bootstrap_95
+    criterion: "lower bound > 0"
+    in_fixed_sequence: false                 # never gates H2; reported whether or not H1 is accepted
+    bh_family: F6
+  bh_family_F6: [backbone_contrast_cnxt_grid_vs_rn50_grid, backbone_contrast_cnxt_gap_vs_rn50_gap, bottleneck_contrast_rn50, interaction, superiority_over_mean_cnxt_grid]   # SPEC §13.3; q 0.05
+  bootstrap_p_value: "min(1, 2 * min(#{theta* <= theta0}, #{theta* >= theta0}) / B_valid)"   # PI decision recorded 2026-10-22 (D55; A7-SCI-20261022-K12); HG-8 approved 2026-10-28; SPEC §13.3
+  descriptive_only: [pretraining_contrast_v3_reference]   # decision 22: rho(rn50_gap) - rho(rn50_gap_v3ref), seed 17; interval, no test
+rule_scope: configs/v4/rules.yaml scope       # decision 20 (D38)
+venue:                                       # decision 2 (D4 rev.)
+  journal: Journal of Imaging (MDPI, ISSN 2313-433X)
+  special_issue: "Artificial Intelligence in Medical Imaging: Innovations and Challenges"
+  url: https://www.mdpi.com/journal/jimaging/special_issues/G2EO0433XF
+dates:                                       # decisions 16, 27 and 28: the stored dates
+  submission_target: "2026-11-30"            # decision 27: scope takes precedence over this date
+  mimic_access_cutoff: "2026-11-06"          # decision 28: MIMIC optional; otherwise BLOCKED_DATA_ACCESS and a follow-up paper
+                                             # since D55 (2026-10-18) MIMIC is in the follow-up paper; the cut-off bounds a reversal
+  w2b_deferral_check: "2026-11-20"           # D55: W2b moves to the first revision if S19 for H1, H2 and the other key secondary estimands is not complete
+  special_issue_deadline: "2027-06-29"       # outer bound; the live Special Issue page on 2026-10-14
+authors: [Pavlo Radiuk, Oleksander Barmak, Iurii Krak]   # decision 17
+deferral:                                    # D55 (amendment 2026-10-18); SPEC §15 deferral rule
+  deferrable: [W2b]                          # the 4 pretraining-sensitivity fine-tunes and key secondary estimand 7
+  trigger: s19_for_H1_H2_and_key_secondary_except_7_not_complete_by_w2b_deferral_check
+  deferred_to: first_revision_of_this_paper
+  never_deferrable: [etm, grid_attribution_and_gradcam, detector, controls, seed_replication, v3_reference_cell]
+  otherwise: scope_wins_date_moves

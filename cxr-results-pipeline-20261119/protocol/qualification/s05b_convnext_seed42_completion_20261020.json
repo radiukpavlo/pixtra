@@ -1,0 +1,138 @@
+{
+  "verified_utc": "2026-10-20T12:15:39.183736+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "convnext_tiny_seed42",
+  "status": "completed_and_verified",
+  "fit_started_utc": "2026-10-19T07:22:04Z",
+  "fit_ended_utc": "2026-10-20T12:10:26Z",
+  "code_commit": "a10441fc6744f31b52fe74bf27f8289b1a6bd2dd",
+  "launch_tree_clean": true,
+  "identity": {
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "fit_id": "convnext_tiny_seed42",
+    "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+    "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+    "microbatch": 16,
+    "accumulation": 4,
+    "backbone": "convnext_tiny",
+    "seed": 42
+  },
+  "epochs_completed": 3,
+  "global_step": 8955,
+  "history": [
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.8076640419947506,
+        "Cardiomegaly": 0.8464795008912657,
+        "Consolidation": 0.9329044117647058,
+        "Edema": 0.9312499999999999,
+        "Pleural Effusion": 0.9407835144927537
+      },
+      "epoch": 1,
+      "mean_auroc": 0.8918162938286951,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7722834645669291,
+        "Cardiomegaly": 0.8308823529411765,
+        "Consolidation": 0.9262867647058823,
+        "Edema": 0.9328869047619047,
+        "Pleural Effusion": 0.9260643115942029
+      },
+      "epoch": 2,
+      "mean_auroc": 0.8776807597140192,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7743832020997374,
+        "Cardiomegaly": 0.8179590017825311,
+        "Consolidation": 0.9143382352941176,
+        "Edema": 0.9345238095238095,
+        "Pleural Effusion": 0.9320652173913044
+      },
+      "epoch": 3,
+      "mean_auroc": 0.8746538932183,
+      "purpose": "monitoring_only_no_selection"
+    }
+  ],
+  "final_mean_auroc": 0.8746538932183,
+  "sanity_floor": 0.8,
+  "sanity_floor_passed": true,
+  "training_seconds": 44021.13565574168,
+  "session_wall_seconds": 16184.743493785,
+  "resumes": 2,
+  "precision": "fp32",
+  "strict_fp32_verified": true,
+  "recipe_lock_verified": true,
+  "config_section_hashes_match": true,
+  "checkpoint": {
+    "file": "ckpt-0008955.pt",
+    "sha256": "fe6715527a3481aeae88a41f7cbed79bf626e513882aeae51749569a1224f4e9",
+    "save_reason": "epoch_end",
+    "cpu_deserialization_passed": true,
+    "identity_progress_and_scheduler_match": true,
+    "model_optimizer_rng_present": true,
+    "model_float_tensors_finite_fp32": true,
+    "optimizer_tensors_finite": true,
+    "all_loaded_tensors_on_cpu": true,
+    "strict_model_state_load_passed": true
+  },
+  "retained_verified_checkpoints": [
+    {
+      "file": "ckpt-0008955.pt",
+      "sha256": "fe6715527a3481aeae88a41f7cbed79bf626e513882aeae51749569a1224f4e9",
+      "bytes": 334208843
+    },
+    {
+      "file": "ckpt-0008912.pt",
+      "sha256": "08e5eda6433fe37c2e2f48d7cf2dd363bd3d083b7a02aad204ebd75c1934ca18",
+      "bytes": 334208715
+    }
+  ],
+  "trunk": {
+    "sha256": "7048457699970897b352dcdbb6d0ffdb25778039d4089178f8f24ccb6f0c7e9b",
+    "bytes": 111335319,
+    "sidecar_and_fit_record_match": true,
+    "payload_identity_matches": true,
+    "tensors_match_final_checkpoint": true,
+    "pre_head_norm_matches_final_checkpoint": true,
+    "pre_head_norm_tensor_count": 2
+  },
+  "archive": {
+    "path": "/archive/pretraining/v4-S05-20261017-f08bd92d/convnext_tiny_seed42/trunk.pt",
+    "sha256": "7048457699970897b352dcdbb6d0ffdb25778039d4089178f8f24ccb6f0c7e9b",
+    "trunk_matches": true,
+    "fit_record_matches": true
+  },
+  "fit_record_sha256": "5ac285a31367401ab735ff8edafa9ec3e5ed9d460370ec4394093bf470e0f5f1",
+  "source_freeze": "preserved through completion checks; no source or lock change",
+  "uploads": "blocked_until_HG-9",
+  "s05b": "both fits verified; seed42 backup pending",
+  "container": {
+    "name": "cxr-s05-convnext_tiny-s42",
+    "status": "exited",
+    "exit_code": 0,
+    "oom_killed": false,
+    "finished_utc": "2026-10-20T12:10:47.038483334Z",
+    "state_source": "docker inspect immediately before final CPU verification"
+  },
+  "image_id": "sha256:5734d71c34450556292213df1394977cf13bdefa31c8bc89afec5557c2455062",
+  "host_session_sha256": "3b4fb5180c92c12990c5991e6c17116f8574e3632ba656ddf2f86f1aee5f79db",
+  "protected_checkout_verification": {
+    "verified_utc": "2026-10-20T12:15:45.340619+00:00",
+    "checkouts": [
+      "transition-matrix-x-ray",
+      "cxr-stream1",
+      "cxr-stream2",
+      "cxr-stream3",
+      "cxr-s05b-run"
+    ],
+    "paths_per_checkout": 23,
+    "mismatches": 0,
+    "scope": "19 locked code files, recipe lock, uv.lock, Dockerfile, pretraining.yaml"
+  },
+  "acceptance_reference": "protocol/qualification/s05a_convnext_completion_20261018.json",
+  "next_stages": "No other stage launched; verified F: backup and first artifact-volume export pending"
+}

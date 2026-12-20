@@ -1,0 +1,62 @@
+{
+  "cohort": "padchest_gr",
+  "status": "partially_bound_on_mount",
+  "documented_on": "2026-09-24",
+  "observed_on_mount": "2026-09-26",
+  "observation_scope": "structure, field names, value formats and release-level counts; box format examples from the training split only",
+  "release_files_expected": {
+    "grounded_reports_json": "grounded_reports_20240819.json",
+    "master_table_zip": "master_table.csv.zip",
+    "image_archive_parts": "Padchest_GR_files/PadChest_GR.zip.001-037",
+    "prior_studies_never_read": "PadChest_GR_progression_prior_studies/*"
+  },
+  "release_files_observed": {
+    "source": "B2DROP share on b2drop.bsc.es (Nextcloud 32; public WebDAV; the link comes from the BIMCV access e-mail, is stored only in /cache/secrets and is never redistributed)",
+    "grounded_reports_20240819.json": {"bytes": 6287733},
+    "master_table.csv.zip": {"bytes": 590517, "members": {"master_table.csv": 2888674}},
+    "Padchest_GR_files/PadChest_GR.zip.001-037": {"parts": 37, "bytes_each_001_036": 1048576000, "bytes_037": 783131282, "bytes_total": 38531867282},
+    "PadChest_GR_progression_prior_studies": {"parts": 9, "downloaded": false},
+    "listing_matches_expected": true
+  },
+  "observed_structure": {
+    "grounded_reports_json": "list of 4555 study objects {StudyID: str, ImageID: str (*.png), PreviousStudyID, PreviousImageID, findings: list}; a positive finding has {sentence_en, sentence_es, abnormal: true, boxes, extra_boxes, labels, locations, progression}; a negative sentence has only {sentence_en, sentence_es, abnormal: false}",
+    "master_table_csv": "8787 rows, one per finding sentence; columns StudyID, ImageID, label, boxes_count, extra_boxes_count, locations, prior_study, progression_status, prior_imageID, sentence_en, sentence_es, study_is_benchmark, study_is_validation, split, PatientID, patient_is_benchmark, PatientBirth, PatientSex_DICOM, StudyDate_DICOM, StudyDate, PatientAge, label_group, Year",
+    "counts": {"studies": 4555, "images": 4555, "patients": 4459, "positive_findings": 7037, "negative_sentences": 3442,
+               "findings_with_extra_boxes": 5242, "official_boxes": 7733, "normal_studies": 1456,
+               "studies_per_split": {"train": 3185, "validation": 455, "test": 915}, "patients_spanning_splits": 0},
+    "count_discrepancies": ["negative sentences: 3442 in the release (3441 distinct per study, none empty) against 3422 in the paper; resolved 2026-09-27: SPECIFICATION.md 7.3 states both and construction uses the release (protocol/amendments.md)"]
+  },
+  "bindings": {
+    "study_id_key": {"expected": null, "bound": "StudyID", "source": "JSON study object and master_table"},
+    "patient_id_key": {"expected": null, "bound": "master_table.PatientID", "join": "StudyID", "note": "the JSON has no patient field"},
+    "image_id_key": {"expected": null, "bound": "ImageID", "note": "PNG file name; one image per study observed; equality with CheXmask Padchest.csv ImageID still to be checked"},
+    "split_key": {"expected": "train | validation | test", "bound": "master_table.split", "values_observed": ["train", "validation", "test"]},
+    "projection_key": {"expected": "PA | AP | AP-horizontal", "bound": "original PadChest table PADCHEST_chest_x_ray_images_labels_160K_01.02.19.csv, column Projection, joined by ImageID",
+                       "status": "bound_on_mount_2026-09-27",
+                       "note": "absent from the PadChest-GR release; taken from the separate original PadChest release (only its metadata table was fetched; acquire.sh padchest_meta; data/manifests/padchest_gr_projection.csv)",
+                       "observed": {"table_rows": 160861, "padchest_gr_images_with_a_row": 4555, "of": 4555,
+                                    "Projection": {"PA": 4257, "AP_horizontal": 242, "AP": 56},
+                                    "MethodProjection": {"Manual review of DICOM fields": 4539, "resnet-50.t7": 16}},
+                       "value_map": {"PA": "PA", "AP": "AP", "AP_horizontal": "AP_HORIZONTAL"},
+                       "method_rule": {"observed": "MethodProjection == 'Manual review of DICOM fields' (4539 images)",
+                                       "unknown_in_primary": "any other MethodProjection; here resnet-50.t7 (16 images); primary projection = UNKNOWN, classifier value kept and used only in sensitivity padchest_projection_classifier",
+                                       "decided": "PI, 2026-09-27 (protocol/amendments.md)"},
+                       "companion_columns": ["MethodProjection", "ViewPosition_DICOM"]},
+    "finding_sentence_en_key": {"expected": null, "bound": "findings[].sentence_en"},
+    "finding_labels_key": {"expected": "tokens of Tables A.1 and B.1", "bound": "findings[].labels (list of str)"},
+    "location_labels_key": {"expected": "tokens of Table E.1", "bound": "findings[].locations (list of str)"},
+    "progression_key": {"expected": "new | worsening | stable | improving | resolved", "bound": "findings[].progression", "used": false},
+    "assertion_polarity_key": {"expected": "positive | negative sentence", "bound": "findings[].abnormal (true: positive finding; false: negative sentence)"},
+    "box_official_flag_key": {"expected": null, "bound": "findings[].boxes = official set; findings[].extra_boxes = alternative set (sensitivity)", "basis": "boxes present on every positive finding, extra_boxes on 5242 findings, matching the documented 5242 double-boxed findings"},
+    "box_coordinates_key": {"expected": null, "bound": "findings[].boxes[] = [x1, y1, x2, y2]", "frame": "normalized to image width and height (all values in [0, 1]; x1 < x2 and y1 < y2 for all 7733 boxes)", "convention": "xyxy; pixel-edge versus center still to be settled with two landmark cases after extraction"},
+    "negative_category_key": {"expected": "Negative group label", "bound": "master_table.label_group == 'Normal'", "tier": "E2N_NORMAL_STUDY", "note": "the release names the category 'Normal' (the paper's Table A.1: 'Negative'); 1456 studies, each with only that group; SPECIFICATION.md aligned 2026-09-27 (protocol/amendments.md)"},
+    "qc_category_key": {"expected": null, "bound": null, "status": "none observed in the release files"},
+    "demographics": {"age": "master_table.PatientAge", "sex": "master_table.PatientSex_DICOM (M, F)", "study_date": "master_table.StudyDate", "year": "master_table.Year"}
+  },
+  "negative_sentence_whitelist": {"status": "to_be_written_at_M2", "policy": "exact complete sentences only; generic statements, multiclause statements and double negatives excluded", "entries": []},
+  "landmark_cases_for_box_frame": [],
+  "image_format": {"expected": "PNG at original DICOM resolution", "bit_depth": "16-bit greyscale PNG container (Pillow mode I;16) for all 4555 images, observed 2026-09-26; the stored bit depth of the source DICOMs is not recoverable from the PNG",
+                   "observed": {"files": 4555, "path": "restricted/padchest_gr/images/PadChest_GR/<ImageID>", "width_px": {"min": 1380, "median": 2741, "max": 4280}, "height_px": {"min": 1328, "median": 2579, "max": 3924},
+                                "every_json_ImageID_has_one_png": true, "png_without_json_entry": 0,
+                                "extraction": "7-Zip extracted the 37-part archive from PadChest_GR.zip.001 with every CRC passing (2026-09-26T21:23Z to 21:31Z); staged and promoted (images/.extraction_complete)"}}
+}

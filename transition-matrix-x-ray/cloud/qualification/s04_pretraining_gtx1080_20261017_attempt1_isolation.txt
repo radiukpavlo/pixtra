@@ -1,0 +1,14 @@
+GPU 3D-engine use by process over 20 s (non-zero only):
+
+  Pid Process  MeanPct MaxPct
+  --- -------  ------- ------
+ 1504 csrss       0,23   2,14
+24468 chrome      0,27   1,84
+ 1736 dwm         0,05   0,27
+ 8988 explorer    0,01   0,02
+19464 ChatGPT        0   0,01
+
+
+
+Running containers: none
+ISOLATED: no other program above 5 % and no running container. Start the GPU job now.

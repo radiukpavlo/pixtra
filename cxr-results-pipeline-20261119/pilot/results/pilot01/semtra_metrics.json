@@ -1,0 +1,3390 @@
+{
+  "pooled": {
+    "primary_shared_geometry": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 2902,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 283
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.9111459968602825,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.08885400313971742
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.9111459968602825,
+      "coverage": 0.9111459968602825,
+      "abstention": 0.08885400313971747,
+      "faithful_coverage": 0.8869701726844584,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 2902,
+      "n_faithful": 2825,
+      "fid_cov": 0.9734665747760165,
+      "fid_cov_wilson": [
+        0.9669637862805378,
+        0.9787175383495874
+      ],
+      "n_accepted_y_observed": 2902,
+      "acc_cov": 0.9472777394900069,
+      "acc_cov_wilson": [
+        0.9385395049721774,
+        0.9548333912213471
+      ],
+      "audit_tax": {
+        "n": 2902,
+        "rule_reference_accuracy": 0.9472777394900069,
+        "base_reference_accuracy": 0.9345279117849759,
+        "audit_tax": 0.01274982770503108,
+        "coverage": 0.9111459968602825
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 108,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.03390894819466248
+        },
+        "MATCH_NONE": {
+          "n": 175,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.054945054945054944
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2825,
+          "coverage": 0.9586019681031558,
+          "n_faithful": 2825,
+          "n_accepted_as_class": 2902
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 77,
+          "coverage": 0.3235294117647059,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 2902,
+        "reference_available_outputs": 2902
+      },
+      "coverage_patient_weighted_ci": [
+        0.9031380083253282,
+        0.9223503041946846
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9671136410044425,
+        0.9791819117585754
+      ],
+      "accepted_consequents": {
+        "0": 2902,
+        "1": 0
+      }
+    },
+    "internal_rich": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 1400,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 1785
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.43956043956043955,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.5604395604395604
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.43956043956043955,
+      "coverage": 0.43956043956043955,
+      "abstention": 0.5604395604395604,
+      "faithful_coverage": 0.4295133437990581,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 1400,
+      "n_faithful": 1368,
+      "fid_cov": 0.9771428571428571,
+      "fid_cov_wilson": [
+        0.9679112270184359,
+        0.9837631885987249
+      ],
+      "n_accepted_y_observed": 1400,
+      "acc_cov": 0.9585714285714285,
+      "acc_cov_wilson": [
+        0.9468169397223273,
+        0.9678162561253033
+      ],
+      "audit_tax": {
+        "n": 1400,
+        "rule_reference_accuracy": 0.9585714285714285,
+        "base_reference_accuracy": 0.9528571428571428,
+        "audit_tax": 0.005714285714285672,
+        "coverage": 0.43956043956043955
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 948,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.2976452119309262
+        },
+        "MATCH_NONE": {
+          "n": 837,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.2627943485086342
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 1368,
+          "coverage": 0.46420088225313877,
+          "n_faithful": 1368,
+          "n_accepted_as_class": 1400
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 32,
+          "coverage": 0.13445378151260504,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 1400,
+        "reference_available_outputs": 1400
+      },
+      "coverage_patient_weighted_ci": [
+        0.4250720461095101,
+        0.4599743836055075
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9691091954022989,
+        0.9843772069209039
+      ],
+      "accepted_consequents": {
+        "0": 1400,
+        "1": 0
+      }
+    },
+    "label_companion_shared_geometry": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 2668,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 517
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.8376766091051805,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.16232339089481945
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.8376766091051805,
+      "coverage": 0.8376766091051805,
+      "abstention": 0.1623233908948195,
+      "faithful_coverage": 0.8122448979591836,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 2668,
+      "n_faithful": 2587,
+      "fid_cov": 0.969640179910045,
+      "fid_cov_wilson": [
+        0.9624242503078807,
+        0.9755056525574136
+      ],
+      "n_accepted_y_observed": 2668,
+      "acc_cov": 0.9437781109445277,
+      "acc_cov_wilson": [
+        0.9343824456579126,
+        0.951897686020067
+      ],
+      "audit_tax": {
+        "n": 2668,
+        "rule_reference_accuracy": 0.9437781109445277,
+        "base_reference_accuracy": 0.9299100449775113,
+        "audit_tax": 0.013868065967016396,
+        "coverage": 0.8376766091051805
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 354,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.11114599686028258
+        },
+        "MATCH_NONE": {
+          "n": 163,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.05117739403453689
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2587,
+          "coverage": 0.8778418730912793,
+          "n_faithful": 2587,
+          "n_accepted_as_class": 2668
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 81,
+          "coverage": 0.3403361344537815,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 2668,
+        "reference_available_outputs": 2668
+      },
+      "coverage_patient_weighted_ci": [
+        0.8261287223823247,
+        0.85094460454691
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9624669809460339,
+        0.9760001547987616
+      ],
+      "accepted_consequents": {
+        "0": 2668,
+        "1": 0
+      }
+    },
+    "label_companion_internal_rich": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 1362,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 1823
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.42762951334379906,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.5723704866562009
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.42762951334379906,
+      "coverage": 0.42762951334379906,
+      "abstention": 0.5723704866562009,
+      "faithful_coverage": 0.4175824175824176,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 1362,
+      "n_faithful": 1330,
+      "fid_cov": 0.9765051395007343,
+      "fid_cov_wilson": [
+        0.9670210430773133,
+        0.9833088737368519
+      ],
+      "n_accepted_y_observed": 1362,
+      "acc_cov": 0.959618208516887,
+      "acc_cov_wilson": [
+        0.9478060471054593,
+        0.9688449974641361
+      ],
+      "audit_tax": {
+        "n": 1362,
+        "rule_reference_accuracy": 0.959618208516887,
+        "base_reference_accuracy": 0.9537444933920705,
+        "audit_tax": 0.005873715124816492,
+        "coverage": 0.42762951334379906
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 986,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.30957613814756674
+        },
+        "MATCH_NONE": {
+          "n": 837,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.2627943485086342
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 1330,
+          "coverage": 0.4513064133016627,
+          "n_faithful": 1330,
+          "n_accepted_as_class": 1362
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 32,
+          "coverage": 0.13445378151260504,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 1362,
+        "reference_available_outputs": 1362
+      },
+      "coverage_patient_weighted_ci": [
+        0.4129042587255844,
+        0.4484470060838937
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9682511422859998,
+        0.9839315508622111
+      ],
+      "accepted_consequents": {
+        "0": 1362,
+        "1": 0
+      }
+    },
+    "primary_entropy_only_v1": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 2718,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 467
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.853375196232339,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.1466248037676609
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.853375196232339,
+      "coverage": 0.853375196232339,
+      "abstention": 0.14662480376766096,
+      "faithful_coverage": 0.829199372056515,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 2718,
+      "n_faithful": 2641,
+      "fid_cov": 0.9716703458425313,
+      "fid_cov_wilson": [
+        0.9647362134242249,
+        0.9772730985559922
+      ],
+      "n_accepted_y_observed": 2718,
+      "acc_cov": 0.9451802796173657,
+      "acc_cov_wilson": [
+        0.9359774235746011,
+        0.95312652923044
+      ],
+      "audit_tax": {
+        "n": 2718,
+        "rule_reference_accuracy": 0.9451802796173657,
+        "base_reference_accuracy": 0.9315673289183223,
+        "audit_tax": 0.013612950699043447,
+        "coverage": 0.853375196232339
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 292,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.09167974882260596
+        },
+        "MATCH_NONE": {
+          "n": 175,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.054945054945054944
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2641,
+          "coverage": 0.8961655921275874,
+          "n_faithful": 2641,
+          "n_accepted_as_class": 2718
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 77,
+          "coverage": 0.3235294117647059,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 2718,
+        "reference_available_outputs": 2718
+      },
+      "coverage_patient_weighted_ci": [
+        0.8425112071725905,
+        0.8668481161276551
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9648990899209668,
+        0.9777080605224382
+      ],
+      "accepted_consequents": {
+        "0": 2718,
+        "1": 0
+      }
+    },
+    "primary_three_quantile_v1": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 2983,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 202
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.9365777080062795,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.06342229199372057
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.9365777080062795,
+      "coverage": 0.9365777080062795,
+      "abstention": 0.06342229199372051,
+      "faithful_coverage": 0.9124018838304553,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 2983,
+      "n_faithful": 2906,
+      "fid_cov": 0.9741870600067046,
+      "fid_cov_wilson": [
+        0.9678576049815841,
+        0.9792967850139216
+      ],
+      "n_accepted_y_observed": 2983,
+      "acc_cov": 0.9483741200134094,
+      "acc_cov_wilson": [
+        0.9398411870538949,
+        0.9557537204179954
+      ],
+      "audit_tax": {
+        "n": 2983,
+        "rule_reference_accuracy": 0.9483741200134094,
+        "base_reference_accuracy": 0.9359704994971505,
+        "audit_tax": 0.012403620516258873,
+        "coverage": 0.9365777080062795
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 25,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.007849293563579277
+        },
+        "MATCH_NONE": {
+          "n": 177,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.05557299843014129
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2906,
+          "coverage": 0.9860875466576179,
+          "n_faithful": 2906,
+          "n_accepted_as_class": 2983
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 77,
+          "coverage": 0.3235294117647059,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 2983,
+        "reference_available_outputs": 2983
+      },
+      "coverage_patient_weighted_ci": [
+        0.9303554274735831,
+        0.9473262888248479
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9680940655276918,
+        0.9797483002466072
+      ],
+      "accepted_consequents": {
+        "0": 2983,
+        "1": 0
+      }
+    },
+    "primary_wedd_uniform_mm_v1": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 2901,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 284
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.9108320251177394,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.0891679748822606
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.9108320251177394,
+      "coverage": 0.9108320251177394,
+      "abstention": 0.08916797488226058,
+      "faithful_coverage": 0.8866562009419152,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 2901,
+      "n_faithful": 2824,
+      "fid_cov": 0.9734574284729404,
+      "fid_cov_wilson": [
+        0.9669524407378417,
+        0.9787101845325635
+      ],
+      "n_accepted_y_observed": 2901,
+      "acc_cov": 0.9472595656670114,
+      "acc_cov_wilson": [
+        0.9385184246840644,
+        0.9548177648232897
+      ],
+      "audit_tax": {
+        "n": 2901,
+        "rule_reference_accuracy": 0.9472595656670114,
+        "base_reference_accuracy": 0.9345053429851775,
+        "audit_tax": 0.012754222681833904,
+        "coverage": 0.9108320251177394
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 109,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.03422291993720565
+        },
+        "MATCH_NONE": {
+          "n": 175,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.054945054945054944
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2824,
+          "coverage": 0.9582626399728538,
+          "n_faithful": 2824,
+          "n_accepted_as_class": 2901
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 77,
+          "coverage": 0.3235294117647059,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 2901,
+        "reference_available_outputs": 2901
+      },
+      "coverage_patient_weighted_ci": [
+        0.9028178033941723,
+        0.9220300992635286
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9671022991948863,
+        0.9791599757394768
+      ],
+      "accepted_consequents": {
+        "0": 2901,
+        "1": 0
+      }
+    },
+    "measured_oracle_model": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 3018,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 167
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.9475667189952904,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.05243328100470958
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.9475667189952904,
+      "coverage": 0.9475667189952904,
+      "abstention": 0.052433281004709564,
+      "faithful_coverage": 0.8970172684458398,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 3018,
+      "n_faithful": 2857,
+      "fid_cov": 0.9466534128561962,
+      "fid_cov_wilson": [
+        0.9380531481283672,
+        0.9541180781536616
+      ],
+      "n_accepted_y_observed": 3018,
+      "acc_cov": 0.9811133200795229,
+      "acc_cov_wilson": [
+        0.9756098899978743,
+        0.9853935377183761
+      ],
+      "audit_tax": {
+        "n": 3018,
+        "rule_reference_accuracy": 0.9811133200795229,
+        "base_reference_accuracy": 0.9330682571239232,
+        "audit_tax": 0.04804506295559974,
+        "coverage": 0.9475667189952904
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 8,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.002511773940345369
+        },
+        "MATCH_NONE": {
+          "n": 159,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.049921507064364205
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2857,
+          "coverage": 0.9694604682728198,
+          "n_faithful": 2857,
+          "n_accepted_as_class": 3018
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 161,
+          "coverage": 0.6764705882352942,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 3018,
+        "reference_available_outputs": 3018
+      },
+      "coverage_patient_weighted_ci": [
+        0.9409542106948446,
+        0.9562928274095421
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9393115727544755,
+        0.9556994654233198
+      ],
+      "accepted_consequents": {
+        "0": 3018,
+        "1": 0
+      }
+    }
+  },
+  "eligibility_summary": {
+    "opacity_core": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.6845278465149329
+    },
+    "alveolar_pattern": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5585780013764159
+    },
+    "consolidation": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": 0.012704599554767992
+    },
+    "infiltrates": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.39671850475014947
+    },
+    "interstitial_pattern": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5720687128400086
+    },
+    "pleural_effusion": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5344522069471204
+    },
+    "atelectasis": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5218992876691457
+    },
+    "cardiomegaly": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.6861103377570961
+    },
+    "pneumothorax": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -1.1004071169134133
+    },
+    "cavitation": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -1.0763467216356633
+    },
+    "nodule": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5360849618427661
+    },
+    "pleural_thickening": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5272651891751072
+    },
+    "fracture": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.38291997889629026
+    },
+    "support_devices_any": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5277809492668634
+    },
+    "device_electrical": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.28168109029748845
+    },
+    "device_central_venous_catheter": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.2360164200403454
+    },
+    "device_endotracheal_tube": {
+      "eligible_in_folds": 3,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": 0.07316153764571198
+    },
+    "device_nsg_tube": {
+      "eligible_in_folds": 1,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.1196381891468683
+    },
+    "aux_aortic_elongation": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.7257209080110187
+    },
+    "aux_scoliosis": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.6448259910326254
+    },
+    "aux_vertebral_degenerative_changes": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.605149065068155
+    },
+    "aux_hyperinflated_lung": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5410030175854781
+    },
+    "aux_vascular_hilar_enlargement": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.5686223626060708
+    },
+    "aux_aortic_atheromatosis": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.6253948847847057
+    },
+    "aux_hemidiaphragm_elevation": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.37337303663403465
+    },
+    "aux_hypoexpansion": {
+      "eligible_in_folds": 1,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": 0.034528492692709634
+    },
+    "aux_hiatal_hernia": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.07133900040194785
+    },
+    "aux_bronchiectasis": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.23868720931663612
+    },
+    "aux_goiter": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.502131109837012
+    },
+    "aux_osteopenia": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.7808578843719596
+    },
+    "core_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.1147435243720345
+    },
+    "core_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.020747967449328386
+    },
+    "core_bilateral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.16203159615899132
+    },
+    "core_zone_upper": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.3961053171414115
+    },
+    "core_zone_middle": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.15881178879373503
+    },
+    "core_zone_lower": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.19352745603820187
+    },
+    "core_zone_hilar": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.03192684633062659
+    },
+    "core_zone_count": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20",
+        "VARIABILITY_LT_3_VALUES"
+      ],
+      "oof_improvement_median": -0.29210801078573434
+    },
+    "core_lobe_rul": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.0790405409132584
+    },
+    "core_lobe_rml": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.11126393509464227
+    },
+    "core_lobe_rll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.13472779252056655
+    },
+    "core_lobe_lul": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.010857011606504319
+    },
+    "core_lobe_lll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.09979882627492787
+    },
+    "core_focal": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION"
+      ],
+      "oof_improvement_median": NaN
+    },
+    "core_multifocal": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION"
+      ],
+      "oof_improvement_median": NaN
+    },
+    "core_diffuse": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION"
+      ],
+      "oof_improvement_median": NaN
+    },
+    "core_central": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION"
+      ],
+      "oof_improvement_median": NaN
+    },
+    "core_peripheral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION"
+      ],
+      "oof_improvement_median": NaN
+    },
+    "box_n": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.2378037072837479
+    },
+    "box_union_fraction": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.13654199005219236
+    },
+    "box_centroid_x": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.020519027205023632
+    },
+    "box_centroid_y": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.04027285034632422
+    },
+    "box_span_width": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.1744861247414451
+    },
+    "box_span_height": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.21436916432219066
+    },
+    "box_band_top_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.25023825607481864
+    },
+    "box_band_middle_fraction": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.13018309222262048
+    },
+    "box_band_bottom_fraction": {
+      "eligible_in_folds": 1,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.0004095176452154625
+    },
+    "box_band_count": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.2513344611899717
+    },
+    "mask_lung_area_fraction": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.4764989756545146
+    },
+    "mask_opacity_lung_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": 0.00896141513194404
+    },
+    "mask_opacity_lung_fraction_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.14479329389043283
+    },
+    "mask_opacity_lung_fraction_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.11479115053701983
+    },
+    "mask_zone_frac_ru": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.3912369572664214
+    },
+    "mask_zone_frac_rm": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.18357045808824957
+    },
+    "mask_zone_frac_rl": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.16738427212900686
+    },
+    "mask_zone_frac_lu": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.5844942089291756
+    },
+    "mask_zone_frac_lm": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.23617504229439534
+    },
+    "mask_zone_frac_ll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.17846788704981598
+    },
+    "mask_zone_count": {
+      "eligible_in_folds": 3,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": 0.0838492479866001
+    },
+    "mask_box_side_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.19040668212689926
+    },
+    "mask_box_side_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.11109268374103176
+    },
+    "mask_box_bilateral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE"
+      ],
+      "oof_improvement_median": -0.6181655579733116
+    }
+  },
+  "eligible_rules": {
+    "primary_shared_geometry": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_span_height (-inf, 0.0436]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1706,
+        "confidence": 0.9982415005861665,
+        "gate": {
+          "validation_matched_n_patients": 206,
+          "validation_faithful_n": 206,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9816935180408316,
+          "validation_wilson_upper": 0.9999999999999999
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1454,
+        "confidence": 0.9773039889958735,
+        "gate": {
+          "validation_matched_n_patients": 207,
+          "validation_faithful_n": 192,
+          "validation_fidelity": 0.927536231884058,
+          "validation_wilson_lower": 0.8838959942896396,
+          "validation_wilson_upper": 0.9555973432121239
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1475,
+        "confidence": 0.9803389830508474,
+        "gate": {
+          "validation_matched_n_patients": 213,
+          "validation_faithful_n": 208,
+          "validation_fidelity": 0.9765258215962441,
+          "validation_wilson_lower": 0.9462353259172509,
+          "validation_wilson_upper": 0.9899325132371926
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_span_width (-inf, 0.03833]"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 1635,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 193,
+          "validation_faithful_n": 193,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9804845030964104,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_span_height (-inf, 0.02918]"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 1628,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 186,
+          "validation_faithful_n": 186,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9797649106579085,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_union_fraction (-inf, 0.007948]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1585,
+        "confidence": 0.9993690851735015,
+        "gate": {
+          "validation_matched_n_patients": 186,
+          "validation_faithful_n": 186,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9797649106579085,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_n (-inf, 0.1756]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1504,
+        "confidence": 0.9993351063829787,
+        "gate": {
+          "validation_matched_n_patients": 176,
+          "validation_faithful_n": 176,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9786397480025362,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1519,
+        "confidence": 0.9888084265964451,
+        "gate": {
+          "validation_matched_n_patients": 198,
+          "validation_faithful_n": 195,
+          "validation_fidelity": 0.9848484848484849,
+          "validation_wilson_lower": 0.956407667080573,
+          "validation_wilson_upper": 0.9948339711049505
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_union_fraction (-inf, 0.01224]"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 1654,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 210,
+          "validation_faithful_n": 210,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9820359489624115,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_middle_fraction (-inf, 0.007529]"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 1645,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 211,
+          "validation_faithful_n": 211,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9821195643461977,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1475,
+        "confidence": 0.9857627118644068,
+        "gate": {
+          "validation_matched_n_patients": 200,
+          "validation_faithful_n": 199,
+          "validation_fidelity": 0.995,
+          "validation_wilson_lower": 0.972226295303572,
+          "validation_wilson_upper": 0.9991168312941546
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_n (-inf, 0.2017]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1516,
+        "confidence": 0.9511873350923483,
+        "gate": {
+          "validation_matched_n_patients": 201,
+          "validation_faithful_n": 192,
+          "validation_fidelity": 0.9552238805970149,
+          "validation_wilson_lower": 0.9171068172245977,
+          "validation_wilson_upper": 0.9762670192996141
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1530,
+        "confidence": 0.903921568627451,
+        "gate": {
+          "validation_matched_n_patients": 205,
+          "validation_faithful_n": 188,
+          "validation_fidelity": 0.9170731707317074,
+          "validation_wilson_lower": 0.8712212545421109,
+          "validation_wilson_upper": 0.9475816829397384
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_middle_fraction (-inf, 0.001482]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1119,
+        "confidence": 0.998212689901698,
+        "gate": {
+          "validation_matched_n_patients": 119,
+          "validation_faithful_n": 119,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9687283192801539,
+          "validation_wilson_upper": 1.0
+        }
+      }
+    ],
+    "internal_rich": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 928,
+        "confidence": 0.9827586206896551,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 94,
+          "validation_fidelity": 0.94,
+          "validation_wilson_lower": 0.8752318448839114,
+          "validation_wilson_upper": 0.9722138761993719
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 838,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 76,
+          "validation_faithful_n": 73,
+          "validation_fidelity": 0.9605263157894737,
+          "validation_wilson_lower": 0.8902521217639222,
+          "validation_wilson_upper": 0.9864853650106148
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 986,
+        "confidence": 0.9817444219066938,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 0.92,
+          "validation_wilson_lower": 0.8500189223072278,
+          "validation_wilson_upper": 0.9589065387268155
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "opacity_core absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 886,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 86,
+          "validation_faithful_n": 86,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9572418020685576,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 874,
+        "confidence": 0.9954233409610984,
+        "gate": {
+          "validation_matched_n_patients": 73,
+          "validation_faithful_n": 72,
+          "validation_fidelity": 0.9863013698630136,
+          "validation_wilson_lower": 0.9264026265348793,
+          "validation_wilson_upper": 0.997577748560291
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "interstitial_pattern absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 688,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 42,
+          "validation_faithful_n": 42,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9162012079230888,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 842,
+        "confidence": 0.998812351543943,
+        "gate": {
+          "validation_matched_n_patients": 77,
+          "validation_faithful_n": 77,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.952481574003549,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 905,
+        "confidence": 0.9834254143646409,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 94,
+          "validation_fidelity": 0.9591836734693877,
+          "validation_wilson_lower": 0.8997117882267462,
+          "validation_wilson_upper": 0.9840147509315533
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 815,
+        "confidence": 0.9975460122699387,
+        "gate": {
+          "validation_matched_n_patients": 70,
+          "validation_faithful_n": 70,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9479769368117258,
+          "validation_wilson_upper": 0.9999999999999999
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 931,
+        "confidence": 0.9838882921589689,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 97,
+          "validation_fidelity": 0.9897959183673469,
+          "validation_wilson_lower": 0.94444518950572,
+          "validation_wilson_upper": 0.9981964522631328
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 897,
+        "confidence": 0.9988851727982163,
+        "gate": {
+          "validation_matched_n_patients": 92,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9599186101074083,
+          "validation_wilson_upper": 0.9999999999999999
+        }
+      }
+    ],
+    "label_companion_shared_geometry": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_n (-inf, 0.3677]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1598,
+        "confidence": 0.9974968710888611,
+        "gate": {
+          "validation_matched_n_patients": 217,
+          "validation_faithful_n": 203,
+          "validation_fidelity": 0.9354838709677419,
+          "validation_wilson_lower": 0.8946339450020212,
+          "validation_wilson_upper": 0.961183621850718
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1454,
+        "confidence": 0.9972489683631361,
+        "gate": {
+          "validation_matched_n_patients": 207,
+          "validation_faithful_n": 195,
+          "validation_fidelity": 0.9420289855072463,
+          "validation_wilson_lower": 0.9014201393211919,
+          "validation_wilson_upper": 0.9665305994518175
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1475,
+        "confidence": 0.9986440677966102,
+        "gate": {
+          "validation_matched_n_patients": 213,
+          "validation_faithful_n": 202,
+          "validation_fidelity": 0.9483568075117371,
+          "validation_wilson_lower": 0.9099061066722335,
+          "validation_wilson_upper": 0.9709217616947553
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_span_width (-inf, 0.08295]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1830,
+        "confidence": 0.9918032786885246,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1519,
+        "confidence": 0.9914417379855168,
+        "gate": {
+          "validation_matched_n_patients": 198,
+          "validation_faithful_n": 186,
+          "validation_fidelity": 0.9393939393939394,
+          "validation_wilson_lower": 0.8970683834426015,
+          "validation_wilson_upper": 0.9649943511630293
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1475,
+        "confidence": 0.9911864406779661,
+        "gate": {
+          "validation_matched_n_patients": 200,
+          "validation_faithful_n": 188,
+          "validation_fidelity": 0.94,
+          "validation_wilson_lower": 0.8980683066378271,
+          "validation_wilson_upper": 0.9653478058934853
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_count = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1530,
+        "confidence": 0.9784313725490196,
+        "gate": {
+          "validation_matched_n_patients": 205,
+          "validation_faithful_n": 193,
+          "validation_fidelity": 0.9414634146341463,
+          "validation_wilson_lower": 0.9004851701992185,
+          "validation_wilson_upper": 0.9662009800008675
+        }
+      }
+    ],
+    "label_companion_internal_rich": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 928,
+        "confidence": 0.9870689655172413,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 97,
+          "validation_fidelity": 0.97,
+          "validation_wilson_lower": 0.9154806351014251,
+          "validation_wilson_upper": 0.9897454760557185
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 838,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 76,
+          "validation_faithful_n": 76,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9518864142123544,
+          "validation_wilson_upper": 0.9999999999999998
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 986,
+        "confidence": 0.9878296146044625,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 95,
+          "validation_fidelity": 0.95,
+          "validation_wilson_lower": 0.8882495301258955,
+          "validation_wilson_upper": 0.9784563209820079
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 874,
+        "confidence": 0.9965675057208238,
+        "gate": {
+          "validation_matched_n_patients": 73,
+          "validation_faithful_n": 71,
+          "validation_fidelity": 0.9726027397260274,
+          "validation_wilson_lower": 0.905498517506993,
+          "validation_wilson_upper": 0.9924542413883135
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "interstitial_pattern absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 688,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 42,
+          "validation_faithful_n": 40,
+          "validation_fidelity": 0.9523809523809523,
+          "validation_wilson_lower": 0.8421014748159644,
+          "validation_wilson_upper": 0.986842475209687
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 842,
+        "confidence": 0.998812351543943,
+        "gate": {
+          "validation_matched_n_patients": 77,
+          "validation_faithful_n": 74,
+          "validation_fidelity": 0.961038961038961,
+          "validation_wilson_lower": 0.8916001805115145,
+          "validation_wilson_upper": 0.9866620500631865
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 905,
+        "confidence": 0.9878453038674033,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 0.9387755102040817,
+          "validation_wilson_lower": 0.8728091276000752,
+          "validation_wilson_upper": 0.9716406764845223
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 815,
+        "confidence": 0.9987730061349693,
+        "gate": {
+          "validation_matched_n_patients": 70,
+          "validation_faithful_n": 68,
+          "validation_fidelity": 0.9714285714285714,
+          "validation_wilson_lower": 0.9016774380113607,
+          "validation_wilson_upper": 0.9921293881254095
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 931,
+        "confidence": 0.9903329752953813,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 96,
+          "validation_fidelity": 0.9795918367346939,
+          "validation_wilson_lower": 0.9286178883365213,
+          "validation_wilson_upper": 0.9943853858954805
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 897,
+        "confidence": 0.9977703455964325,
+        "gate": {
+          "validation_matched_n_patients": 92,
+          "validation_faithful_n": 91,
+          "validation_fidelity": 0.9891304347826086,
+          "validation_wilson_lower": 0.9409721432543667,
+          "validation_wilson_upper": 0.9980786709811413
+        }
+      }
+    ],
+    "measured_oracle_model": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.007739]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1875,
+        "confidence": 0.9690666666666666,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 218,
+          "validation_fidelity": 0.9276595744680851,
+          "validation_wilson_lower": 0.8872156621322814,
+          "validation_wilson_upper": 0.9543467740605774
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9763567974207416,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01283]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9737406216505895,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.07689]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9758324382384532,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9763567974207416,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.009014]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1878,
+        "confidence": 0.9691160809371672,
+        "gate": {
+          "validation_matched_n_patients": 234,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9487179487179487,
+          "validation_wilson_lower": 0.9125167406497399,
+          "validation_wilson_upper": 0.9704243621661852
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_bottom_fraction (measured) (-inf, 0.004635]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1912,
+        "confidence": 0.9518828451882845,
+        "gate": {
+          "validation_matched_n_patients": 237,
+          "validation_faithful_n": 224,
+          "validation_fidelity": 0.9451476793248945,
+          "validation_wilson_lower": 0.9084278300865014,
+          "validation_wilson_upper": 0.9676671785556608
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01283]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9753483386923901,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.08715]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1863,
+        "confidence": 0.9769189479334407,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008297]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1877,
+        "confidence": 0.9829515183803943,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9404255319148936,
+          "validation_wilson_lower": 0.9024991129173471,
+          "validation_wilson_upper": 0.9641845900275375
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01497]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1870,
+        "confidence": 0.9855614973262032,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 220,
+          "validation_fidelity": 0.9361702127659575,
+          "validation_wilson_lower": 0.8973696787370075,
+          "validation_wilson_upper": 0.9609402686238685
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9892530897367007,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.07689]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9887218045112782,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9892530897367007,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_bottom_fraction (measured) (-inf, 0.004635]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1905,
+        "confidence": 0.958005249343832,
+        "gate": {
+          "validation_matched_n_patients": 242,
+          "validation_faithful_n": 229,
+          "validation_fidelity": 0.9462809917355371,
+          "validation_wilson_lower": 0.9102741219477327,
+          "validation_wilson_upper": 0.968340904919217
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008953]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1876,
+        "confidence": 0.9717484008528785,
+        "gate": {
+          "validation_matched_n_patients": 236,
+          "validation_faithful_n": 224,
+          "validation_fidelity": 0.9491525423728814,
+          "validation_wilson_lower": 0.9132401856011525,
+          "validation_wilson_upper": 0.9706770528481203
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01327]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9758842443729904,
+        "gate": {
+          "validation_matched_n_patients": 234,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9487179487179487,
+          "validation_wilson_lower": 0.9125167406497399,
+          "validation_wilson_upper": 0.9704243621661852
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_span_height (measured) (-inf, 0.0892]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9779688339602365,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9779688339602365,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008781]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1874,
+        "confidence": 0.9087513340448239,
+        "gate": {
+          "validation_matched_n_patients": 238,
+          "validation_faithful_n": 217,
+          "validation_fidelity": 0.9117647058823529,
+          "validation_wilson_lower": 0.8688832620869754,
+          "validation_wilson_upper": 0.9415650411388311
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01468]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1870,
+        "confidence": 0.9106951871657754,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 215,
+          "validation_fidelity": 0.9148936170212766,
+          "validation_wilson_lower": 0.8722086343145627,
+          "validation_wilson_upper": 0.9442325351262704
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9140708915145005,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 213,
+          "validation_fidelity": 0.9141630901287554,
+          "validation_wilson_lower": 0.8711432827422292,
+          "validation_wilson_upper": 0.9437478301212954
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9140708915145005,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 213,
+          "validation_fidelity": 0.9141630901287554,
+          "validation_wilson_lower": 0.8711432827422292,
+          "validation_wilson_upper": 0.9437478301212954
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.08103]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1863,
+        "confidence": 0.9135802469135802,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 215,
+          "validation_fidelity": 0.9148936170212766,
+          "validation_wilson_lower": 0.8722086343145627,
+          "validation_wilson_upper": 0.9442325351262704
+        }
+      }
+    ]
+  },
+  "per_fold_counts": [
+    {
+      "fold": 0,
+      "t_model": 0.21045483575642585,
+      "primary_shared_geometry": {
+        "n_rules": 4,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9773039889958735,
+        "confidence_median": 0.98777274479102,
+        "confidence_max": 0.9982415005861665
+      },
+      "internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9827586206896551,
+        "confidence_median": 0.9913793103448276,
+        "confidence_max": 1.0
+      },
+      "label_companion_shared_geometry": {
+        "n_rules": 3,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9972489683631361,
+        "confidence_median": 0.9973729197259986,
+        "confidence_max": 0.9974968710888611
+      },
+      "label_companion_internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9870689655172413,
+        "confidence_median": 0.9935344827586207,
+        "confidence_max": 1.0
+      },
+      "measured_oracle_model": {
+        "n_rules": 10,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9690666666666666,
+        "confidence_median": 0.9758324382384532,
+        "confidence_max": 0.9763567974207416
+      }
+    },
+    {
+      "fold": 1,
+      "t_model": 0.2704057056357788,
+      "primary_shared_geometry": {
+        "n_rules": 2,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9803389830508474,
+        "confidence_median": 0.9803389830508474,
+        "confidence_max": 0.9803389830508474
+      },
+      "internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 4,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2,
+          "STRICT": 2
+        },
+        "length_counts": {
+          "1": 4
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9817444219066938,
+        "confidence_median": 0.9977116704805492,
+        "confidence_max": 1.0
+      },
+      "label_companion_shared_geometry": {
+        "n_rules": 2,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9986440677966102,
+        "confidence_median": 0.9986440677966102,
+        "confidence_max": 0.9986440677966102
+      },
+      "label_companion_internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 3,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 3
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9878296146044625,
+        "confidence_median": 0.9965675057208238,
+        "confidence_max": 1.0
+      },
+      "measured_oracle_model": {
+        "n_rules": 12,
+        "n_eligible": 6,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 6
+        },
+        "length_counts": {
+          "1": 6
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9518828451882845,
+        "confidence_median": 0.9761336433129154,
+        "confidence_max": 0.9774436090225563
+      }
+    },
+    {
+      "fold": 2,
+      "t_model": 0.37486980307029333,
+      "primary_shared_geometry": {
+        "n_rules": 7,
+        "n_eligible": 5,
+        "tier_composition": {
+          "STRICT": 2,
+          "VARIABLE_PRECISION": 3
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9888084265964451,
+        "confidence_median": 0.9993690851735015,
+        "confidence_max": 1.0
+      },
+      "internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.998812351543943,
+        "confidence_median": 0.998812351543943,
+        "confidence_max": 0.998812351543943
+      },
+      "label_companion_shared_geometry": {
+        "n_rules": 3,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9914417379855168,
+        "confidence_median": 0.9916225083370207,
+        "confidence_max": 0.9918032786885246
+      },
+      "label_companion_internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.998812351543943,
+        "confidence_median": 0.998812351543943,
+        "confidence_max": 0.998812351543943
+      },
+      "measured_oracle_model": {
+        "n_rules": 9,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9829515183803943,
+        "confidence_median": 0.9887218045112782,
+        "confidence_max": 0.9892530897367007
+      }
+    },
+    {
+      "fold": 3,
+      "t_model": 0.4122074350089957,
+      "primary_shared_geometry": {
+        "n_rules": 4,
+        "n_eligible": 3,
+        "tier_composition": {
+          "STRICT": 2,
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 3
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9857627118644068,
+        "confidence_median": 1.0,
+        "confidence_max": 1.0
+      },
+      "internal_rich": {
+        "n_rules": 13,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9834254143646409,
+        "confidence_median": 0.9904857133172897,
+        "confidence_max": 0.9975460122699387
+      },
+      "label_companion_shared_geometry": {
+        "n_rules": 2,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9911864406779661,
+        "confidence_median": 0.9911864406779661,
+        "confidence_max": 0.9911864406779661
+      },
+      "label_companion_internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9878453038674033,
+        "confidence_median": 0.9933091550011863,
+        "confidence_max": 0.9987730061349693
+      },
+      "measured_oracle_model": {
+        "n_rules": 9,
+        "n_eligible": 6,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 6
+        },
+        "length_counts": {
+          "1": 6
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.958005249343832,
+        "confidence_median": 0.9766639266977734,
+        "confidence_max": 0.9779688339602365
+      }
+    },
+    {
+      "fold": 4,
+      "t_model": 0.1450788550233583,
+      "primary_shared_geometry": {
+        "n_rules": 3,
+        "n_eligible": 3,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 3
+        },
+        "length_counts": {
+          "1": 3
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.903921568627451,
+        "confidence_median": 0.9511873350923483,
+        "confidence_max": 0.998212689901698
+      },
+      "internal_rich": {
+        "n_rules": 5,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9838882921589689,
+        "confidence_median": 0.9913867324785925,
+        "confidence_max": 0.9988851727982163
+      },
+      "label_companion_shared_geometry": {
+        "n_rules": 1,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9784313725490196,
+        "confidence_median": 0.9784313725490196,
+        "confidence_max": 0.9784313725490196
+      },
+      "label_companion_internal_rich": {
+        "n_rules": 12,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9903329752953813,
+        "confidence_median": 0.9940516604459069,
+        "confidence_max": 0.9977703455964325
+      },
+      "measured_oracle_model": {
+        "n_rules": 11,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9087513340448239,
+        "confidence_median": 0.9135802469135802,
+        "confidence_max": 0.9140708915145005
+      }
+    }
+  ],
+  "discretizers_per_fold": [
+    {
+      "fold": 0,
+      "entropy_only_v1": {
+        "summary": {
+          "n_rules": 3,
+          "n_eligible": 1,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 1
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9773039889958735,
+          "confidence_median": 0.9773039889958735,
+          "confidence_max": 0.9773039889958735
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": []
+        }
+      },
+      "three_quantile_v1": {
+        "summary": {
+          "n_rules": 13,
+          "n_eligible": 6,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1,
+            "STRICT": 5
+          },
+          "length_counts": {
+            "1": 6
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9773039889958735,
+          "confidence_median": 1.0,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_n": [
+            0.0011908843247881162,
+            0.10232791564627901
+          ],
+          "box_span_height": [
+            0.0,
+            0.01770585574729154
+          ],
+          "box_span_width": [
+            0.0,
+            0.02209763837259566
+          ],
+          "box_union_fraction": [
+            0.0,
+            0.00525411860989557
+          ],
+          "box_band_middle_fraction": [
+            0.0,
+            0.003364772961261919
+          ]
+        }
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": {
+          "n_rules": 4,
+          "n_eligible": 2,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 2
+          },
+          "length_counts": {
+            "1": 2
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9773039889958735,
+          "confidence_median": 0.98777274479102,
+          "confidence_max": 0.9982415005861665
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [
+            0.04360178469949548
+          ],
+          "box_span_width": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": []
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "entropy_only_v1": {
+        "summary": {
+          "n_rules": 2,
+          "n_eligible": 1,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 1
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9803389830508474,
+          "confidence_median": 0.9803389830508474,
+          "confidence_max": 0.9803389830508474
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": []
+        }
+      },
+      "three_quantile_v1": {
+        "summary": {
+          "n_rules": 12,
+          "n_eligible": 6,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 2,
+            "STRICT": 4
+          },
+          "length_counts": {
+            "1": 6
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9803389830508474,
+          "confidence_median": 1.0,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_n": [
+            0.0,
+            0.08495816818644933
+          ],
+          "box_span_height": [
+            0.0,
+            0.014506900946589216
+          ],
+          "box_span_width": [
+            0.0,
+            0.016284901535422888
+          ],
+          "box_union_fraction": [
+            0.0,
+            0.004420409778992499
+          ],
+          "box_band_middle_fraction": [
+            0.0,
+            0.0025384922714364756
+          ]
+        }
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": {
+          "n_rules": 2,
+          "n_eligible": 1,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 1
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9803389830508474,
+          "confidence_median": 0.9803389830508474,
+          "confidence_max": 0.9803389830508474
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": []
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "entropy_only_v1": {
+        "summary": {
+          "n_rules": 5,
+          "n_eligible": 3,
+          "tier_composition": {
+            "STRICT": 1,
+            "VARIABLE_PRECISION": 2
+          },
+          "length_counts": {
+            "1": 3
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9888084265964451,
+          "confidence_median": 0.9993351063829787,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_span_height": [
+            0.029182058227875785,
+            0.075667610257727
+          ],
+          "box_n": [
+            0.17556035195498143
+          ],
+          "box_span_width": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": [],
+          "box_band_bottom_fraction": []
+        }
+      },
+      "three_quantile_v1": {
+        "summary": {
+          "n_rules": 14,
+          "n_eligible": 7,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1,
+            "STRICT": 6
+          },
+          "length_counts": {
+            "1": 7
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9888084265964451,
+          "confidence_median": 1.0,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_span_height": [
+            0.0,
+            0.014294886026783669
+          ],
+          "box_n": [
+            0.0,
+            0.08290189177547569
+          ],
+          "box_span_width": [
+            0.0,
+            0.01727297521710337
+          ],
+          "box_union_fraction": [
+            0.0,
+            0.0035037306141827494
+          ],
+          "box_band_middle_fraction": [
+            0.0,
+            0.002321891194893947
+          ],
+          "box_band_bottom_fraction": [
+            0.0,
+            0.0010925504981641374
+          ]
+        }
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": {
+          "n_rules": 6,
+          "n_eligible": 4,
+          "tier_composition": {
+            "STRICT": 2,
+            "VARIABLE_PRECISION": 2
+          },
+          "length_counts": {
+            "1": 4
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9888084265964451,
+          "confidence_median": 0.9996675531914894,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_span_height": [
+            0.029182058227875785,
+            0.075667610257727
+          ],
+          "box_n": [
+            0.17556035195498143
+          ],
+          "box_span_width": [
+            0.03832832164859541
+          ],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": [],
+          "box_band_bottom_fraction": []
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "entropy_only_v1": {
+        "summary": {
+          "n_rules": 3,
+          "n_eligible": 2,
+          "tier_composition": {
+            "STRICT": 1,
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 2
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9857627118644068,
+          "confidence_median": 0.9928813559322034,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_band_middle_fraction": [
+            0.00752880776750887
+          ],
+          "box_union_fraction": []
+        }
+      },
+      "three_quantile_v1": {
+        "summary": {
+          "n_rules": 12,
+          "n_eligible": 6,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1,
+            "STRICT": 5
+          },
+          "length_counts": {
+            "1": 6
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9857627118644068,
+          "confidence_median": 1.0,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_n": [
+            0.0004527576076290275,
+            0.09819349889409652
+          ],
+          "box_span_height": [
+            0.0,
+            0.016609300421766237
+          ],
+          "box_span_width": [
+            0.0,
+            0.01964969759930044
+          ],
+          "box_band_middle_fraction": [
+            0.0,
+            0.0032443721230425884
+          ],
+          "box_union_fraction": [
+            0.0,
+            0.00537356749186312
+          ]
+        }
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": {
+          "n_rules": 4,
+          "n_eligible": 3,
+          "tier_composition": {
+            "STRICT": 2,
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 3
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.9857627118644068,
+          "confidence_median": 1.0,
+          "confidence_max": 1.0
+        },
+        "retained_cuts": {
+          "box_n": [],
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_band_middle_fraction": [
+            0.00752880776750887
+          ],
+          "box_union_fraction": [
+            0.012240340160769119
+          ]
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "entropy_only_v1": {
+        "summary": {
+          "n_rules": 1,
+          "n_eligible": 1,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 1
+          },
+          "length_counts": {
+            "1": 1
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.903921568627451,
+          "confidence_median": 0.903921568627451,
+          "confidence_max": 0.903921568627451
+        },
+        "retained_cuts": {
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_n": [],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": []
+        }
+      },
+      "three_quantile_v1": {
+        "summary": {
+          "n_rules": 11,
+          "n_eligible": 6,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 6
+          },
+          "length_counts": {
+            "1": 6
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.903921568627451,
+          "confidence_median": 0.9942522903392271,
+          "confidence_max": 0.9987654320987654
+        },
+        "retained_cuts": {
+          "box_span_height": [
+            0.0,
+            0.016501022793036366
+          ],
+          "box_span_width": [
+            0.0,
+            0.017907192333137766
+          ],
+          "box_n": [
+            0.008731509994534425,
+            0.09443947977227034
+          ],
+          "box_union_fraction": [
+            0.0,
+            0.004240261103740124
+          ],
+          "box_band_middle_fraction": [
+            0.0,
+            0.002774379696061286
+          ]
+        }
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": {
+          "n_rules": 3,
+          "n_eligible": 3,
+          "tier_composition": {
+            "VARIABLE_PRECISION": 3
+          },
+          "length_counts": {
+            "1": 3
+          },
+          "mean_length": 1.0,
+          "confidence_min": 0.903921568627451,
+          "confidence_median": 0.9511873350923483,
+          "confidence_max": 0.998212689901698
+        },
+        "retained_cuts": {
+          "box_span_height": [],
+          "box_span_width": [],
+          "box_n": [
+            0.2016818924227535
+          ],
+          "box_union_fraction": [],
+          "box_band_middle_fraction": [
+            0.0014817968351527925
+          ]
+        }
+      }
+    }
+  ]
+}

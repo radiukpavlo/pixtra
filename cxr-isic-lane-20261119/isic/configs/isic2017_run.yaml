@@ -1,0 +1,23 @@
+# Runtime settings of the ISIC steps (increment 2). Kept apart from isic2017.yaml, which is pinned at 2ed4ded for its
+# tier-B review; the study design values stay there. Exploratory, not pre-registered. A100 values are proposals until
+# the smoke job's memory probe confirms them.
+run:
+  microbatch: {resnet50: 16, convnext_tiny: 16}   # accumulation to the effective batch 32 of isic2017.yaml
+  memprobe_max_gib: 34.0          # of the A100's 40 GB [VERIFY GPU memory at the access test]
+  require_memprobe: true          # a GPU fit needs the passed probe of its backbone (microbatch_choice_<bb>.json)
+  eval_batch: 32
+  gradcam_batch: 16
+  num_workers: 8
+  prefetch_factor: 2
+  torch_threads: 8
+  randomization_seed: 1017        # the cascading model-randomisation control (as prelim01)
+  cache_workers: 16
+
+download:
+  base_url: "https://isic-archive.s3.amazonaws.com/challenges/2017/"   # hrefs of the data page, read 2026-11-19
+  source_page: "https://challenge.isic-archive.com/data/"
+  gate_line: "ISIC2017 LICENCE CONFIRMED BY PI"     # the gate file the lane writes only after the integrator's go
+  user_agent: null                                  # the client's own default identity (PI FINAL 1500)
+
+# Where each archive is extracted: <paths.extracted>/<split>/<kind>; part3 is copied to <split>/part3.csv
+layout: {data: data, part1: part1, part2: part2, part3: part3.csv}

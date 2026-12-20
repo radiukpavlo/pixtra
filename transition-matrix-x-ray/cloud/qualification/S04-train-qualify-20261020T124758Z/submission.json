@@ -1,0 +1,52 @@
+{
+  "app_id": "REDACTED-MODAL-ID",
+  "authorization": "PI 2026-10-20 (request 20261020-1025): 'I authorize up to two more S04 qualification runs on Modal, after Codex approves the corrected code, up to $5 of credit in total, credits only.' Codex APPROVE review 20261020-1420 on 3db6aea; prerequisite confirmed in request 20261020-1433.",
+  "authorized": {
+    "attempt": 2,
+    "attempt_under_request": 1,
+    "attempts_under_request": 2,
+    "cap_usd": 5.0,
+    "committed_usd": 0.0,
+    "remaining_attempts": 1,
+    "remaining_usd": 3.2996,
+    "request": "20261020-1025",
+    "reservation_usd": 1.7004
+  },
+  "call_id": "REDACTED-MODAL-ID",
+  "client": "modal==1.6.1",
+  "client_closed_utc": "2026-10-20T12:47:58.392101Z",
+  "envelope": {
+    "hourly_usd": 2.2672,
+    "retries": 0,
+    "timeout_s": 1800,
+    "worst_case_usd": 1.1336
+  },
+  "gpu": "L40S",
+  "pending_utc": "2026-10-20T12:47:58.080461Z",
+  "pid": 3232,
+  "projection": {
+    "approved": true,
+    "cap_usd": 200.0,
+    "committed_usd": 0.1371,
+    "credits_remaining_usd": 119.86,
+    "guarded_usd": 1.7004,
+    "headroom_after_usd": 108.1596,
+    "hourly_usd": 2.2672,
+    "in_flight_usd": 0,
+    "projected_usd": 1.1336,
+    "storage_reserve_usd": 10.0,
+    "wave_id": "S04-train-qualify-20261020T124758Z"
+  },
+  "schema": "cxr_audit.training_step_submission/1",
+  "settings": {
+    "epochs": 3,
+    "n_heads": 16,
+    "probe_images": 100,
+    "seed": 17,
+    "train_rows": 256,
+    "validation_rows": 64
+  },
+  "spawned_utc": "2026-10-20T12:47:58.388754Z",
+  "state": "spawned",
+  "wave_id": "S04-train-qualify-20261020T124758Z"
+}

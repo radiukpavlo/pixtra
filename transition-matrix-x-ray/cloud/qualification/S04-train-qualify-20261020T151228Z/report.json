@@ -1,0 +1,490 @@
+{
+  "backend": {
+    "app": "cxr-train",
+    "client_version": "1.6.1",
+    "cloud_provider": "CLOUD_PROVIDER_UNSPECIFIED",
+    "environment": "cxr",
+    "gpu_type": "L40S",
+    "image_id": "REDACTED-MODAL-ID",
+    "name": "modal",
+    "region": "us-east",
+    "task_id": "REDACTED-MODAL-ID",
+    "uv_pip_freeze_sha256": "8b39acf1442cc683644331b40b978cc6edf941429960309808ec99a2a1c2b629"
+  },
+  "cells": {
+    "cnxt_gap": {
+      "backbone": "convnext_tiny",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.9067934210000033,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.2610801510000016,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 7.637522771999997,
+          "wall_seconds": 8.805396344000002
+        },
+        {
+          "checkpoint_seconds": 1.2242838349999943,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.2639946659999879,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.215240430000009,
+          "wall_seconds": 6.703518930999991
+        },
+        {
+          "checkpoint_seconds": 0.9600094080000048,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.25958330400000307,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.215449688999996,
+          "wall_seconds": 6.435042401000004
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 9749089280,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 2843814400,
+          "seconds": 1.9033736159999997,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 5148936704,
+          "seconds": 1.9000385620000024,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 9746598912,
+          "seconds": 1.9404112970000007,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.2462590490000025
+    },
+    "cnxt_grid": {
+      "backbone": "convnext_tiny",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.980436343000008,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 1.7320753209999964,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 7.667091704999997,
+          "wall_seconds": 10.379603369000002
+        },
+        {
+          "checkpoint_seconds": 1.2145314520000028,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.26256975300000107,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.2075402819999965,
+          "wall_seconds": 6.684641487
+        },
+        {
+          "checkpoint_seconds": 1.2239699000000002,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.26090034199999934,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.244006101000004,
+          "wall_seconds": 6.728876343000003
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 9746645504,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 2843598848,
+          "seconds": 1.896602219,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 5148459008,
+          "seconds": 1.8887549719999992,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 9746645504,
+          "seconds": 1.9277819530000002,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.25363608999999343
+    },
+    "detector": {
+      "backbone": "detector",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.7046785279999881,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.6090315830000179,
+          "optimizer_steps": 32,
+          "train_images": 256,
+          "train_seconds": 10.625461538999986,
+          "wall_seconds": 11.939171649999992
+        },
+        {
+          "checkpoint_seconds": 0.9316213999999832,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.5903476649999959,
+          "optimizer_steps": 32,
+          "train_images": 256,
+          "train_seconds": 6.425623272000024,
+          "wall_seconds": 7.947592337000003
+        },
+        {
+          "checkpoint_seconds": 0.9462440759999993,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.6061014299999954,
+          "optimizer_steps": 32,
+          "train_images": 256,
+          "train_seconds": 6.456881898000006,
+          "wall_seconds": 8.009227404
+        }
+      ],
+      "microbatch": 8,
+      "peak_memory_bytes": 2517808640,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 1768896512,
+          "seconds": 2.7260334650000146,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 2651964416,
+          "seconds": 2.3983580669999753,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.3738494410000044
+    },
+    "rn50_gap": {
+      "backbone": "resnet50",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.8336923039999817,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.2662665739999994,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.9015294950000055,
+          "wall_seconds": 7.001488372999987
+        },
+        {
+          "checkpoint_seconds": 1.0558252390000007,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.26498014400000613,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4589117430000016,
+          "wall_seconds": 4.779717126000008
+        },
+        {
+          "checkpoint_seconds": 0.8230553579999906,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.2644417610000005,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4288447640000044,
+          "wall_seconds": 4.5163418829999955
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 7703009280,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 2268501504,
+          "seconds": 1.1309730289999962,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 4076508672,
+          "seconds": 1.1297649589999992,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 7699339264,
+          "seconds": 1.2535426640000011,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.21017237799999577
+    },
+    "rn50_grid": {
+      "backbone": "resnet50",
+      "epochs": [
+        {
+          "checkpoint_seconds": 0.8473425859999821,
+          "epoch": 1,
+          "eval_images": 64,
+          "eval_seconds": 0.2632097750000071,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 5.803731909000007,
+          "wall_seconds": 6.914284269999996
+        },
+        {
+          "checkpoint_seconds": 1.0432845610000072,
+          "epoch": 2,
+          "eval_images": 64,
+          "eval_seconds": 0.2656314999999978,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.452015725999999,
+          "wall_seconds": 4.760931787000004
+        },
+        {
+          "checkpoint_seconds": 1.0666615729999904,
+          "epoch": 3,
+          "eval_images": 64,
+          "eval_seconds": 0.2602175589999973,
+          "optimizer_steps": 8,
+          "train_images": 256,
+          "train_seconds": 3.4515552530000093,
+          "wall_seconds": 4.778434384999997
+        }
+      ],
+      "microbatch": 16,
+      "peak_memory_bytes": 7700524544,
+      "probe": [
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 4,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 2269162496,
+          "seconds": 1.138791732999998,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 8,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 4077169664,
+          "seconds": 1.134167394000002,
+          "total_memory_bytes": 47695921152
+        },
+        {
+          "fits": true,
+          "images": 100,
+          "loss_finite": true,
+          "microbatch": 16,
+          "optimizer_state_initialized": true,
+          "peak_memory_bytes": 7700000256,
+          "seconds": 1.255662560999994,
+          "total_memory_bytes": 47695921152
+        }
+      ],
+      "setup_seconds": 0.2036783279999952
+    }
+  },
+  "configs_sha256": {
+    "detector": "b8fdec7c7fa2127508a85e8e64b4321b7492d1e5f312b86c7a185a63ec8c8dfa",
+    "finetune": "4e70ba9b5ab659e76ac16970eed942cd1d21444f82aac910ec9fa572bf4ad40d",
+    "models": "35f0cce360a95fc07c82cf20418441a2d26e1bc772199ef79a76f23f671f8ea4"
+  },
+  "deterministic_algorithms": true,
+  "device": "cuda",
+  "failures": [],
+  "finished_utc": "2026-10-20T15:15:15.361844Z",
+  "ieee_fp32": true,
+  "kind": "training_step",
+  "microbatch_by_backbone": {
+    "convnext_tiny": 16,
+    "detector": 8,
+    "resnet50": 16
+  },
+  "numeric_environment": {
+    "cudnn": 91002,
+    "device": "cuda",
+    "flags": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_allow_tf32": false,
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "cudnn_fp32_precision": "none",
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "float32_matmul_precision": "highest",
+      "fp32_precision": "none"
+    },
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA L40S",
+    "gpu_total_memory_bytes": 47695921152,
+    "gpu_uuid": "a90072d9-d7f9-d8c8-56f7-da66c03aa8c4",
+    "num_threads": 4,
+    "nvidia_driver": "610.57.04",
+    "torch": "2.14.0+cu126",
+    "torch_cuda": "12.6",
+    "torchvision": "0.29.0+cu126"
+  },
+  "passed": true,
+  "phases": [
+    {
+      "phase": "probe:cnxt_grid",
+      "utc": "2026-10-20T15:12:37.381970Z"
+    },
+    {
+      "phase": "probe:cnxt_gap",
+      "utc": "2026-10-20T15:12:54.516478Z"
+    },
+    {
+      "phase": "probe:rn50_grid",
+      "utc": "2026-10-20T15:13:03.229869Z"
+    },
+    {
+      "phase": "probe:rn50_gap",
+      "utc": "2026-10-20T15:13:09.485402Z"
+    },
+    {
+      "phase": "synthetic-data",
+      "utc": "2026-10-20T15:13:15.653725Z"
+    },
+    {
+      "phase": "fit:cnxt_grid",
+      "utc": "2026-10-20T15:13:16.004755Z"
+    },
+    {
+      "phase": "fit:cnxt_gap",
+      "utc": "2026-10-20T15:13:40.881182Z"
+    },
+    {
+      "phase": "fit:rn50_grid",
+      "utc": "2026-10-20T15:14:03.869416Z"
+    },
+    {
+      "phase": "fit:rn50_gap",
+      "utc": "2026-10-20T15:14:21.288187Z"
+    },
+    {
+      "phase": "probe:detector",
+      "utc": "2026-10-20T15:14:38.594255Z"
+    },
+    {
+      "phase": "fit:detector",
+      "utc": "2026-10-20T15:14:45.917862Z"
+    },
+    {
+      "phase": "done",
+      "utc": "2026-10-20T15:15:15.351312Z"
+    }
+  ],
+  "recipe": {
+    "canvas": 512,
+    "detector": {
+      "effective_batch": 8,
+      "epochs": 30,
+      "microbatch_candidates": [
+        4,
+        8
+      ],
+      "seed": 17
+    },
+    "effective_batch": 32,
+    "max_epochs": 40,
+    "microbatch_candidates": [
+      4,
+      8,
+      16
+    ]
+  },
+  "schema": "cxr_audit.training_step_qualification_report/1",
+  "settings": {
+    "cells": [
+      "cnxt_grid",
+      "cnxt_gap",
+      "rn50_grid",
+      "rn50_gap"
+    ],
+    "detector": true,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "memory_fraction": 0.9,
+    "n_heads": 16,
+    "probe_images": 100,
+    "seed": 17,
+    "train_rows": 256,
+    "validation_rows": 64,
+    "workers": 6
+  },
+  "stage": "S04",
+  "started_utc": "2026-10-20T15:12:37.381789Z",
+  "total_memory_bytes": 47695921152
+}

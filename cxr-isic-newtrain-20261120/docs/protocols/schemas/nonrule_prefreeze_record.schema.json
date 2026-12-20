@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cxr_audit.nonrule_prefreeze/1",
+  "title": "NONRULE_PREFREEZE.json (outcome (ii) non-rule pre-freeze record) - DRAFT R6, NOT ADOPTED",
+  "description": "Shape of the record of PI FINAL 20261111-1544 item 1(b), with the PI answers of FINAL 20261111-1842 (Q1 A, Q2 A, Q3 A, Q4 C, Q5 B), FINAL 20261111-1923 (Q6 B: either S12 path) and FINAL 20261111-1951 (Q7: the data-support-only S13 report of a full-train-only cell is a locked product; only its reconstruction-gate items are NOT_OBTAINED) and FINAL 20261111-2027 (Q8 d, Q9 b). Cross-field, file, execution and history checks are the reader rules R1-R24 and R8b of docs/protocols/NONRULE_PREFREEZE_RECORD_SCHEMA_DRAFT.md section 7; this schema alone never admits a record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "marker", "schema_version", "run_id", "mode", "synthetic_run_sha256", "created_utc", "parent_sha256",
+    "outcome", "freeze_chain", "encoders", "scope", "s12_paths", "inventory", "locked", "not_obtained",
+    "rule_files_present", "code", "admission", "ordering", "record_body_sha256"
+  ],
+  "properties": {
+    "marker": {"const": "NONRULE_PREFREEZE.json"},
+    "schema_version": {"const": "cxr_audit.nonrule_prefreeze/1"},
+    "run_id": {"type": "string", "pattern": "^v4-[A-Z0-9]+-[a-z0-9_]+-[a-z0-9]+-[a-z0-9]+-[0-9]{8}T[0-9]{4}Z$"},
+    "mode": {"enum": ["real", "synthetic"]},
+    "synthetic_run_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "created_utc": {"$ref": "#/$defs/utc"},
+    "parent_sha256": {"$ref": "#/$defs/sha256"},
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "definition", "decisions", "determination", "w1_w4_acceptance", "crossfit_track"],
+      "properties": {
+        "id": {"const": "ii"},
+        "definition": {"const": "W1+W4 finish; the rulebook does not"},
+        "decisions": {
+          "description": "Reader rule R19 checks the exact twelve named authorities (FINALs 0804, 1729, 1544, 1842, 1923, 1951, 2027, 2217, 2311; rows DR-7, DR-8, DR-9) and their digests; minItems is shape only.",
+          "type": "array", "minItems": 12, "uniqueItems": true, "items": {"$ref": "#/$defs/decisionRef"}
+        },
+        "determination": {
+          "description": "Q3 = A: a new PI FINAL determines that outcome (ii) has occurred.",
+          "allOf": [
+            {"$ref": "#/$defs/datedDecisionRef"},
+            {"properties": {"ref": {"pattern": "^requests/[0-9]{8}-[0-9]{4}_PI_[^/]*FINAL\\.md$"}}}
+          ]
+        },
+        "w1_w4_acceptance": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/decisionRef"}},
+        "crossfit_track": {
+          "description": "Disposition of the conditional primary-cell cross-fit track (FINAL 0804), as the determining FINAL states it.",
+          "enum": ["fits_completed_accepted", "fits_incomplete", "not_run"]
+        }
+      }
+    },
+    "freeze_chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_tag", "frozen_encoders", "encoder_inventory"],
+      "properties": {
+        "protocol_tag": {"$ref": "#/$defs/markerRef", "properties": {"path": {"const": "PROTOCOL_TAG.json"}}},
+        "frozen_encoders": {"$ref": "#/$defs/markerRef", "properties": {"path": {"const": "FROZEN_ENCODERS.json"}}},
+        "encoder_inventory": {"$ref": "#/$defs/markerRef", "properties": {"path": {"const": "freeze/encoders_inventory.json"}}}
+      }
+    },
+    "encoders": {
+      "description": "Native Freeze 2 fit ids, exactly equal to FROZEN_ENCODERS.json checkpoints keys (R11). The inventory pseudo-key is not a fit id and goes in freeze_chain.encoder_inventory.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/fitId"},
+      "additionalProperties": {"$ref": "#/$defs/sha256"},
+      "$comment": "Examples: native keys; the digests are synthetic illustrations, not checkpoint evidence, and grant no run authorization. S07-cnxt_grid-s17 matches the S07 shape but is refused by reader rule R11 (alias of a factorial selection-seed slot), not by this schema.",
+      "examples": [
+        {
+          "S06-cnxt_grid-s17-lr3e-05": "1111111111111111111111111111111111111111111111111111111111111111",
+          "S07-rn50_gap_v3ref-s17": "2222222222222222222222222222222222222222222222222222222222222222",
+          "S08-cnxt_grid-s17-f0": "3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      ]
+    },
+    "s12_paths": {
+      "description": "FINAL 1923 item 3: the S12 path that produced each retained cell and seed's products (R21). path_evidence is identity evidence only.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"type": "string", "pattern": "^(cnxt_grid|cnxt_gap|rn50_grid|rn50_gap|rn50_gap_v3ref)/s[0-9]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "path_evidence"],
+        "properties": {
+          "path": {"enum": ["joint", "full_train_only"]},
+          "path_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256"],
+            "properties": {"path": {"$ref": "#/$defs/relPath"}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "seeds", "heads", "etm_cells", "scope_records"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "seeds": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/cell"},
+          "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer"}}
+        },
+        "heads": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "etm_cells": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/cell"}},
+        "scope_records": {
+          "description": "Q2 = A: the named, dated deviation records that narrow planned_scope; R9 recomputes the scope from them.",
+          "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/scopeRecord"}
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {"path": {"const": "freeze/nonrule_inventory.json"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "locked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["products", "decoders", "etm_inputs", "repo_inputs"],
+      "properties": {
+        "products": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/relPath"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sha256", "product_class", "producer", "crossfit_dependent"],
+            "properties": {
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "product_class": {"enum": [
+                "full_transition", "full_reconstruction", "crossfit_transition", "s12_receipt",
+                "oof_reconstruction", "ensemble_reconstruction", "encoder_conditional_reconstruction",
+                "mapper_transition", "mapper_reconstruction", "s13_receipt", "s13_read_evidence",
+                "s13_data_support_report", "full_decision_input", "oof_decision_input", "threshold_input"
+              ]},
+              "producer": {"enum": ["S11", "S12", "S13"]},
+              "crossfit_dependent": {"type": "boolean"}
+            },
+            "allOf": [
+              {
+                "$comment": "FINAL 1951 item 2: the data-support-only S13 report of a full-train-only cell (producer semantic_gate_data_support_only, at crossfit/<cell>/seed<seed>/semantic_gate.json) reads only the train_mapper_full row source, the train B table and the allocations (section 4.8, R24). R9 refuses it for a joint-path cell.",
+                "if": {"properties": {"product_class": {"const": "s13_data_support_report"}}},
+                "then": {"properties": {"producer": {"const": "S13"}, "crossfit_dependent": {"const": false}}}
+              },
+              {
+                "$comment": "FINAL 2217 item 1: the joint S13 report's separate read-evidence file crossfit/<cell>/seed<seed>/semantic_gate.reads.json of a joint-path cell (section 4.6, R22). R9 refuses it for a full-train-only cell.",
+                "if": {"properties": {"product_class": {"const": "s13_read_evidence"}}},
+                "then": {"properties": {"producer": {"const": "S13"}, "crossfit_dependent": {"const": true}}}
+              }
+            ]
+          }
+        },
+        "decoders": {
+          "description": "Joint-path cells only; empty when every cell is full-train-only (FINAL 1923 items 2 and 4).",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/relPath", "pattern": "/transition_fit\\.json$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file_sha256", "decoder_spec_sha256", "calibrators_sha256"],
+            "properties": {
+              "file_sha256": {"$ref": "#/$defs/sha256"},
+              "decoder_spec_sha256": {"$ref": "#/$defs/sha256"},
+              "calibrators_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        },
+        "etm_inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/relPath"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sha256", "role", "partition", "binding"],
+            "properties": {
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "role": {"enum": [
+                "master_manifest", "allocations_manifest", "allocations", "reference_geometry", "etm_canvas",
+                "s06_selection", "checkpoint_weights", "checkpoint_sidecar", "fit_record"
+              ]},
+              "partition": {"enum": ["train", "validation_select", "na"]},
+              "binding": {"enum": ["file_sha256", "manifest_recorded_sha256"]}
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"binding": {"const": "manifest_recorded_sha256"}}},
+                "then": {"properties": {"role": {"const": "reference_geometry"}, "partition": {"const": "validation_select"}}}
+              },
+              {
+                "$comment": "Q1 = A, both directions: validation_select reference geometry is bound only by its manifest-recorded digest; its payload is hashed only in Phase B (R8b).",
+                "if": {"properties": {"role": {"const": "reference_geometry"}, "partition": {"const": "validation_select"}}},
+                "then": {"properties": {"binding": {"const": "manifest_recorded_sha256"}}}
+              }
+            ]
+          }
+        },
+        "repo_inputs": {
+          "description": "Repository files S15 reads (for example configs/base_model/heads.frozen.yaml), bound under the protocol tag; never copied into the run root.",
+          "type": "object",
+          "propertyNames": {"allOf": [{"$ref": "#/$defs/relPath"}, {"pattern": "^(configs|registry)/"}]},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sha256", "bound_by"],
+            "properties": {"sha256": {"$ref": "#/$defs/sha256"}, "bound_by": {"const": "protocol_tag"}}
+          }
+        }
+      }
+    },
+    "not_obtained": {
+      "description": "Q4 = C: thresholds.json is not in this record; the outcome-(ii) FROZEN.json binds it (R10).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cut_points", "rulebooks", "tier_criteria", "crossfit_items"],
+      "properties": {
+        "cut_points": {"$ref": "#/$defs/notObtained"},
+        "rulebooks": {"$ref": "#/$defs/notObtained"},
+        "tier_criteria": {"$ref": "#/$defs/notObtained"},
+        "crossfit_items": {
+          "description": "FINAL 1923 items 1-2, as narrowed by FINAL 1951 item 2: one entry per full-train-only cell and seed; {} when every cell is on the joint path. R10 checks the exact item list and that decision_refs are exactly FINAL 1923, FINAL 1951 and the DR-9 row. oof_decision_inputs means the fold-fit decision-input tables only; the full-fit tables are obtained and verified by the section 4.7 route (R23), never NOT_OBTAINED. s13_reconstruction_gate means the reconstruction-gate items of the S13 report only (reconstruction, not_fitted, eligible_ranked); the data-support part is the locked product class s13_data_support_report (section 4.8).",
+          "type": "object",
+          "propertyNames": {"type": "string", "pattern": "^(cnxt_grid|cnxt_gap|rn50_grid|rn50_gap|rn50_gap_v3ref)/s[0-9]+$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "items", "decision_refs"],
+            "properties": {
+              "status": {"const": "NOT_OBTAINED"},
+              "items": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 11,
+                "maxItems": 11,
+                "items": {"enum": [
+                  "decoders", "calibrators", "s12_receipt_items_on_bhat_cf", "oof_reconstruction",
+                  "encoder_conditional_reconstruction", "ensemble_reconstruction", "s13_reconstruction_gate",
+                  "oof_decision_inputs", "crossfit_transitions", "mapper_transitions", "mapper_reconstructions"
+                ]}
+              },
+              "decision_refs": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"$ref": "#/$defs/decisionRef"}}
+            }
+          }
+        }
+      }
+    },
+    "rule_files_present": {
+      "description": "Q5 = B: every rule-product file present at write time (section 4.5), never used; {} when none. R16 compares it with the actual files.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/relPath"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "status", "in_scope", "use"],
+        "properties": {
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "status": {"const": "NOT_OBTAINED"},
+          "in_scope": {"type": "boolean"},
+          "use": {"const": "never"}
+        }
+      }
+    },
+    "code": {
+      "description": "The execution identity the writer measured at write time (section 5.3; schemas R13 and R14). Five identity fields are compared under rule R13: code_commit, dirty, image_id, uv_lock_sha256 and etm_effective_config_sha256; S15 measures its own the same way and refuses on any difference. image_id is the reviewed host launcher's statement in the writer's container evidence, which the in-container hostname check binds to the writer's container, not to the image (section 5.3 accepted residual, PI Q15). image_evidence_sha256 is provenance, not compared: it pins the writer's evidence file only. S15 validates its own evidence file, records that file's digest in its stage record and never compares it with this field.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code_commit", "dirty", "image_id", "image_evidence_sha256", "uv_lock_sha256",
+                   "etm_effective_config_sha256"],
+      "properties": {
+        "code_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "dirty": {"const": false},
+        "image_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "image_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "uv_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "etm_effective_config_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_digest_source"],
+      "properties": {"expected_digest_source": {"const": "admission_record"}}
+    },
+    "ordering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["after", "before", "absent_at_write", "exposure_evidence"],
+      "properties": {
+        "after": {"const": ["PROTOCOL_TAG.json", "FROZEN_ENCODERS.json"]},
+        "before": {"const": ["S15 read of validation_select reference geometry", "FROZEN.json (outcome (ii) audit bundle)"]},
+        "absent_at_write": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/relPath"},
+          "allOf": [
+            {"contains": {"const": "FROZEN_RULES.json"}},
+            {"contains": {"const": "FROZEN.json"}},
+            {"contains": {"type": "string", "pattern": "^etm/[a-z0-9_]+/seed17/etm\\.json$"}},
+            {"contains": {"type": "string", "pattern": "^etm/[a-z0-9_]+/seed17/operators\\.npz$"}},
+            {"contains": {"type": "string", "pattern": "^etm/[a-z0-9_]+/seed17/attempts/$"}}
+          ]
+        },
+        "exposure_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attempt_entries", "s15_stage_records", "stage_records_citing_validation_select_geometry", "incomplete_stage_folders", "result"],
+          "properties": {
+            "attempt_entries": {"type": "integer", "const": 0},
+            "s15_stage_records": {"type": "integer", "const": 0},
+            "stage_records_citing_validation_select_geometry": {"type": "integer", "const": 0},
+            "incomplete_stage_folders": {"type": "integer", "const": 0},
+            "result": {"const": "NO_PRIOR_EXPOSURE"}
+          }
+        }
+      }
+    },
+    "record_body_sha256": {"$ref": "#/$defs/sha256", "description": "Self-consistency only (section 5.1); the admitted file digest is the integrity evidence (R18)."}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"mode": {"const": "synthetic"}}},
+      "then": {"properties": {"synthetic_run_sha256": {"$ref": "#/$defs/sha256"}}},
+      "else": {"properties": {"synthetic_run_sha256": {"type": "null"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "cell": {"enum": ["cnxt_grid", "cnxt_gap", "rn50_grid", "rn50_gap", "rn50_gap_v3ref"]},
+    "fitId": {
+      "description": "Native forms: S06-<factorial cell>-s17-lr<x> (train.fit_spec.make_fit_id), S07-<cell>-s<seed>, S08-<cell>-s<seed>-f<k>. Refused: S07 aliases of a factorial selection-seed slot (R11), non-native forms and the inventory pseudo-key (R2).",
+      "type": "string",
+      "examples": ["S06-cnxt_grid-s17-lr3e-05", "S07-rn50_gap_v3ref-s17", "S08-cnxt_grid-s17-f0"],
+      "anyOf": [
+        {"pattern": "^S06-(cnxt_grid|cnxt_gap|rn50_grid|rn50_gap)-s17-lr[0-9A-Za-z.+-]+$"},
+        {"pattern": "^S07-(cnxt_grid|cnxt_gap|rn50_grid|rn50_gap|rn50_gap_v3ref)-s[0-9]+$"},
+        {"pattern": "^S08-(cnxt_grid|cnxt_gap|rn50_grid|rn50_gap|rn50_gap_v3ref)-s[0-9]+-f[0-4]$"}
+      ]
+    },
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!.*\\\\)(?!(.*/)?\\.\\.(/|$)).+$"
+    },
+    "markerRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "decisionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256"],
+      "properties": {"ref": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "datedDecisionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256", "utc"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "utc": {"$ref": "#/$defs/utc"}
+      }
+    },
+    "scopeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256", "removes"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "removes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cells", "seeds", "heads"],
+          "properties": {
+            "cells": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/cell"}},
+            "seeds": {
+              "type": "object",
+              "propertyNames": {"$ref": "#/$defs/cell"},
+              "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}}
+            },
+            "heads": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "notObtained": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "decision_refs"],
+      "properties": {
+        "status": {"const": "NOT_OBTAINED"},
+        "decision_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/decisionRef"}}
+      }
+    }
+  }
+}

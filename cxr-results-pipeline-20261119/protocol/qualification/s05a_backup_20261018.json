@@ -1,0 +1,70 @@
+[
+  {
+    "verified_utc": "2026-10-18T17:54:37.6377195Z",
+    "fit": "resnet50_seed17",
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "destination": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\pretraining\\v4-S05-20261017-f08bd92d\\resnet50_seed17",
+    "files": [
+      {
+        "file": "trunk.pt",
+        "bytes": 94339587,
+        "sha256": "9b704964cc8bfa1f470939b26af2684b63558a5b033497fd4e8a70b36829bfa9"
+      },
+      {
+        "file": "fit_record.json",
+        "bytes": 6756,
+        "sha256": "dcdd6d445ec388c18b27e8effae09d6bf5586dec2cd50361f381d394cefaedde"
+      },
+      {
+        "file": "ckpt-0008955.pt",
+        "bytes": 282912437,
+        "sha256": "800213a9b352b937f4347e7eb1c77790e9aaa88d6a2d3c2bcec6d4a8e8b9e341"
+      },
+      {
+        "file": "ckpt-0008955.pt.sha256",
+        "bytes": 82,
+        "sha256": "8e94d746b20c78ed760711c9edb2889f1e4e685cf2473fb1121edc70072b23d8"
+      },
+      {
+        "file": "trunk.pt.sha256",
+        "bytes": 75,
+        "sha256": "1c19ede921c533cb54b405b83935597ae9e7ad5923e7d4d5f019fa63972b7cc1"
+      }
+    ],
+    "s02_cache_included": false
+  },
+  {
+    "verified_utc": "2026-10-18T17:54:41.7440932Z",
+    "fit": "convnext_tiny_seed17",
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "destination": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\pretraining\\v4-S05-20261017-f08bd92d\\convnext_tiny_seed17",
+    "files": [
+      {
+        "file": "trunk.pt",
+        "bytes": 111335319,
+        "sha256": "18f4e6c15645d3f557b0a951c4dd98392f7dfc32d674ace26e42cc394ec30fcf"
+      },
+      {
+        "file": "fit_record.json",
+        "bytes": 6703,
+        "sha256": "baf6012320f15994bc0160635a027a390a704359c798c2a556e3b1aaf4bf6047"
+      },
+      {
+        "file": "ckpt-0008955.pt",
+        "bytes": 334207499,
+        "sha256": "d29994c16b7487501eb06892e4c1a1b6151c48f113ed5e171b4fcff72146d5d8"
+      },
+      {
+        "file": "ckpt-0008955.pt.sha256",
+        "bytes": 82,
+        "sha256": "ff5b987aeef6acfa673915c9e5f98900c427629b3a24c2ad59db0ac46f20968b"
+      },
+      {
+        "file": "trunk.pt.sha256",
+        "bytes": 75,
+        "sha256": "4d0ed6834144109f3661ffe238d82a606e1fc0fc4dd00bd09c5d3da4a18b289f"
+      }
+    ],
+    "s02_cache_included": false
+  }
+]

@@ -1,0 +1,107 @@
+# Modal-only study settings, budgets and rates snapshot (ADR-0004 decisions 10-12, 31, 32 and 35; annex "Cloud names").
+# Read by src/cxr_audit/cloud/budget.py (guards), allowlist.py (CheXpert flag), modal_app.py (app settings) and colab.py.
+budget:
+  cap_usd: 200.0                             # A7-BG-20261018 DRAFT: PI confirms $200 at HG-8; not launch approval
+  scope: cumulative_modal_spend_through_submission
+  safety_factor: 1.5                         # projections are multiplied by this (ADR Consequences: 1.5x rerun allowance); PI-confirmed 2026-10-14
+  storage_reserve_usd: 10.0                  # decision 32 (was 40): volumes are deleted right after the checkpoint pull
+  credits_only: true                         # decision 32: every wave also fits the credits remaining (read before the wave)
+  spend_limit_usd: 0.0                       # default $0; compute stops at exhausted credit, but storage continues billing
+  credits_snapshot: {date: "2026-10-18", total_usd: 120.0, kdense_grant_usd: 98.52, kdense_grant_expires: "2027-04-30",
+                     goodwill_usd: 21.48, goodwill_expires: "2026-10-31", usage_limit_usd: 120.0}
+  credits_snapshot_basis: pi_dashboard_before_s04_not_a_live_balance
+  credits_snapshot_source: cloud/qualification/modal_account_snapshot_20261018.json
+  s04_reconciled_usd: 0.0310                 # reported actual 0.03102188; ledger precision is 4 decimals
+  mri_reservation_usd: 0.0
+  usage_limit_max_settable_usd: 226.48        # account snapshot; setting still requires PI action
+  ledger: cloud/modal_ledger.csv
+  guard: refuse_wave_if_committed_plus_reserve_plus_projection_times_safety_exceeds_cap_or_reserve_plus_projection_times_safety_exceeds_credits_remaining
+rates_snapshot:
+  date: "2026-10-14"
+  currency: USD
+  gpu_usd_per_hour: {L40S: 1.95, A100-40GB: 2.10, A100-80GB: 2.50, H100: 3.95, L4: 0.80, T4: 0.59}
+  cpu_usd_per_core_hour: 0.0473
+  memory_usd_per_gib_hour: 0.008
+  volume_usd_per_gib_month: 0.09
+modal:
+  workspace: radiukp
+  environment: cxr
+  app: cxr-train
+  client_version: "1.6.1"                    # `uvx modal --version` on 2026-10-14; re-confirm at S04
+  gpu: L40S                                  # pinned; no fallback list (strict FP32: about 91 TFLOPS for 1.95 USD/h)
+  gpu_fallback: none
+  cpu: 4.0                                   # PI-confirmed 2026-10-14 (SOP-01, MRI CPE-1 setting); S04 may raise it if the loader stalls the GPU
+  memory_gib: 16                             # float32 canvases; exact footprint comes from the S03 manifest
+  timeout_s: 6844                            # S04-qualified ceil(2.5 x 2737.4857 s), PI-confirmed 2026-10-22 (A7-CFG-20261023-S04); not launch approval
+  timeout_policy:
+    status: PI_CONFIRMED_RECORD_ACCEPTANCE_PENDING   # the S04 record stays measured_pending_review until its reviewed acceptance
+    longest_fit_seconds: 2737.4857079721587          # ConvNeXt-T, the longest of the three qualified fits (S04 attempt 3, 20 Oct)
+    qualification_record: cloud/qualification/S04-train-qualify-20261020T151228Z/record.json
+    qualification_sha256: "4f31ca9a9dbd21b4c5340203e6d67677c9fec2c0eb6bdbd18ff749c029ba02bc"
+    per_fit_worst_case_bound_usd: 17.25              # PI-confirmed 2026-10-22: (retries + 1) x timeout_s x hourly rate stays within it
+    multiplier: 2.5
+    rule: replace_timeout_s_with_ceil_2_5_times_qualified_longest_fit_before_any_study_wave
+    retries_costed_in_guard: true
+  retries: 3
+  retry_backoff_coefficient: 2.0
+  retry_initial_delay_s: 10.0
+  max_containers: 10
+  volumes: {canvases: cxr-canvases, runs: cxr-runs}
+  mounts: {canvases: /canvases, runs: /runs}
+  est_hours_per_fit: 0.3                     # ADR Consequences; [PROJECTED] replaced by the S04 benchmark
+  stages: [S04, S06, S07, S08, S09]          # late-18-Oct PI decision; L40S only
+  precision: fp32_strict
+  qualify: {est_hours: 0.25, canvas: 512, batch: 16, steps: 2, bench_steps: 20, seed: 17}
+  volume_deletion: pull_verify_sha256_backup_f_delete_per_wave_then_delete_both_volumes_after_freeze_2
+  deletion_verification: zero_volumes_in_main_and_cxr
+  retention: {during_fit: latest_resume_only, completed: selected_weights_fit_record_metrics, after_wave: pull_verify_sha256_backup_f_then_delete}
+  forbidden_resources: [cache_volumes, deployed_apps, schedules, min_containers, keep_warm, dicts, queues]
+  launch_mode: detached_with_bounded_function_timeout
+colab:
+  status: lapsed_no_study_runs
+  plan: google_ai_pro
+  role: prohibited_for_study   # A7-BG-20261018; historical runtime facts below are not authorization
+  stages: []                                 # HG-11 lapses; no study runs
+  gpu: "NVIDIA L4"                           # historical account fact only; no study authorization
+  gpu_fallback: none
+  sandbox_gpus: [T4, L4, A100]               # synthetic tensors only
+  precision: fp32_strict
+  microbatch: not_applicable_no_study_runs
+  drive_folder: null                         # no study folder; do not create one
+  drive_layout: null
+  generative_ai_features: never_invoked_use_rule   # decision 36: no hiding control on the account; CLI-only study route, no Gemini in Colab or Drive on study data, route ledgered (SOP-02 section 7)
+  retention: no_study_folder_or_data
+  operation: prohibited_for_study
+  budget:
+    status: lapsed_no_study_runs
+    unit: compute_units
+    safety_factor: 1.5
+    est_l4_hours_per_fit: 0.9                # [PROJECTED] about 3x the L40S's 0.3 h; replaced by the S04 benchmark
+    units_per_l4_hour: null                  # measured at S04 from the balance before and after a synthetic run
+    units_per_l4_hour_public_range: [1.7, 4.8]   # community measurements (March 2026 and older); Google publishes no table
+    guard: refuse_wave_unless_projected_units_times_safety_le_balance_read_before_the_wave
+    purchases: pi_decision_only              # buying units is a card charge
+  ledger: cloud/colab_ledger.csv
+  compute_units_2026_10_14: 400
+  runtime_versions_2026_10_14: ["Latest (recommended)", "2026.07", "2026.04", "2026.01", "2025.10", "2025.07"]
+  runtime_python: "3.12"
+  gpus_on_ai_pro: [T4, L4, A100, G4, TPU_v5e, TPU_v6e]
+  not_used:
+    G4: RTX PRO 6000 Blackwell has no kernels in the cu126 wheels
+    H100: requires AI Ultra
+    TPU: not supported by the torch cu126 environment
+  allowed_work: []
+  forbidden_data: [all_study_data, derived_canvases, labels, pretrained_trunks, fine_tuned_weights]
+  environment: uv export --frozen --no-hashes --no-dev --no-emit-project of uv.lock, plus the cxr_audit wheel from uv build
+cpe_cxr_1:                                   # decisions 10, 31 and 35 (D30, D49, D53); the policy itself is code: src/cxr_audit/cloud/allowlist.py
+  allowed:
+    - {dataset: padchest_gr, partitions: [train, validation_select], destinations: [modal], kinds: [canvas, labels, manifest]}
+    - {dataset: imagenet, partitions: [resnet50], destinations: [modal], kinds: [weights], constraint: exact_models_yaml_pin}
+    - {dataset: pretrained_trunk, partitions: [chexpert_s05], destinations: [modal], kinds: [weights], publication: never}   # decisions 31 and 35
+  never_leave_workstation: [validation_gate, test, rsna, mimic, chexpert]
+  mimic: workstation_only_physionet_dua
+  chexpert_data_local_only: true             # decision 31: CheXpert images and canvases never leave the workstation
+  chexpert_trunk_weights_in_private_modal: true   # PI decision 2026-10-14; Stanford AIMI asked for the record; never published
+  chexpert_trunk_weights_in_private_drive: false   # no study Drive folder
+  amendment_row: A7-BG-20261018                # A7-BG-20261018; A7-BG-20261022-K01; HG-7 approved 2026-10-28 12:50 Kyiv on e04c6efb8bbdb13b5f163438fea1a17bd3a6fa5a; HG-8/HG-9 separate
+  ledgered: [upload, deletion]

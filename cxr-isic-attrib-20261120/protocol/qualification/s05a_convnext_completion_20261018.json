@@ -1,0 +1,124 @@
+{
+  "verified_utc": "2026-10-18T12:03:16.272398+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "convnext_tiny_seed17",
+  "status": "completed_and_verified",
+  "container": {
+    "name": "cxr-s05-convnext_tiny-s17",
+    "status": "exited",
+    "exit_code": 0,
+    "oom_killed": false,
+    "finished_utc": "2026-10-18T12:01:05.754769637Z",
+    "state_source": "docker inspect immediately before CPU verification"
+  },
+  "fit_started_utc": "2026-10-17T22:45:51Z",
+  "fit_ended_utc": "2026-10-18T12:00:46Z",
+  "code_commit": "530dd7836c4d2954e3f8e50a344036ec561d3522",
+  "launch_tree_clean": true,
+  "identity": {
+    "accumulation": 4,
+    "backbone": "convnext_tiny",
+    "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+    "fit_id": "convnext_tiny_seed17",
+    "microbatch": 16,
+    "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "seed": 17
+  },
+  "epochs_completed": 3,
+  "global_step": 8955,
+  "history": [
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7924409448818899,
+        "Cardiomegaly": 0.8342245989304813,
+        "Consolidation": 0.9125000000000001,
+        "Edema": 0.9296130952380952,
+        "Pleural Effusion": 0.9389719202898551
+      },
+      "epoch": 1,
+      "mean_auroc": 0.8815501118680643,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7986351706036746,
+        "Cardiomegaly": 0.8403520499108734,
+        "Consolidation": 0.925,
+        "Edema": 0.9313988095238096,
+        "Pleural Effusion": 0.9298007246376812
+      },
+      "epoch": 2,
+      "mean_auroc": 0.8850373509352079,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7950656167979003,
+        "Cardiomegaly": 0.8346702317290553,
+        "Consolidation": 0.9222426470588235,
+        "Edema": 0.9319940476190477,
+        "Pleural Effusion": 0.9219882246376812
+      },
+      "epoch": 3,
+      "mean_auroc": 0.8811921535685017,
+      "purpose": "monitoring_only_no_selection"
+    }
+  ],
+  "final_mean_auroc": 0.8811921535685017,
+  "sanity_floor": 0.8,
+  "sanity_floor_passed": true,
+  "training_seconds": 47145.95086032208,
+  "session_wall_seconds": 47693.117955452,
+  "resumes": 0,
+  "precision": "fp32",
+  "strict_fp32_verified": true,
+  "recipe_lock_verified": true,
+  "config_section_hashes_match": true,
+  "checkpoint": {
+    "file": "ckpt-0008955.pt",
+    "sha256": "d29994c16b7487501eb06892e4c1a1b6151c48f113ed5e171b4fcff72146d5d8",
+    "save_reason": "epoch_end",
+    "cpu_deserialization_passed": true,
+    "identity_progress_and_scheduler_match": true,
+    "model_optimizer_rng_present": true,
+    "model_float_tensors_finite_fp32": true
+  },
+  "retained_verified_checkpoints": [
+    {
+      "file": "ckpt-0008885.pt",
+      "sha256": "63ec7c17f9f61251eff1b29a736ba864fccb0fef90ff18b7abe0cd37f8f0dc90",
+      "bytes": 334207371
+    },
+    {
+      "file": "ckpt-0008955.pt",
+      "sha256": "d29994c16b7487501eb06892e4c1a1b6151c48f113ed5e171b4fcff72146d5d8",
+      "bytes": 334207499
+    }
+  ],
+  "trunk": {
+    "sha256": "18f4e6c15645d3f557b0a951c4dd98392f7dfc32d674ace26e42cc394ec30fcf",
+    "bytes": 111335319,
+    "sidecar_and_fit_record_match": true,
+    "payload_identity_matches": true,
+    "tensors_match_final_checkpoint": true,
+    "pre_head_norm_matches_final_checkpoint": true,
+    "pre_head_norm_tensor_count": 2
+  },
+  "archive": {
+    "path": "/archive/pretraining/v4-S05-20261017-f08bd92d/convnext_tiny_seed17/trunk.pt",
+    "sha256": "18f4e6c15645d3f557b0a951c4dd98392f7dfc32d674ace26e42cc394ec30fcf",
+    "trunk_matches": true,
+    "fit_record_matches": true
+  },
+  "fit_record_sha256": "baf6012320f15994bc0160635a027a390a704359c798c2a556e3b1aaf4bf6047",
+  "s05a": "both_fits_completed_and_verified",
+  "next_stages": "S05b_and_S06_not_started; require_PI_instruction_and_applicable_gates",
+  "source_freeze": "preserved_through_completion_verification; no_source_or_lock_changes",
+  "uploads": "blocked_until_HG-9",
+  "monitor": {
+    "id": "monitor-s05a-and-start-convnext",
+    "status": "PAUSED",
+    "reason": "both S05a fits completed and verified; PI notified"
+  }
+}

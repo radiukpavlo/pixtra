@@ -1,0 +1,116 @@
+{
+  "verified_utc": "2026-10-17T22:12:48.512572+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "resnet50_seed17",
+  "status": "completed_and_verified",
+  "container": {
+    "name": "cxr-s05-resnet50-s17",
+    "status": "exited",
+    "exit_code": 0,
+    "oom_killed": false,
+    "finished_utc": "2026-10-17T22:11:05.265707152Z",
+    "state_source": "docker inspect immediately before CPU verification"
+  },
+  "fit_started_utc": "2026-10-17T18:40:05Z",
+  "fit_ended_utc": "2026-10-17T22:10:44Z",
+  "code_commit": "db7a554d0d7818099f31b5778b0a9c004ec4370b",
+  "launch_tree_clean": true,
+  "identity": {
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "fit_id": "resnet50_seed17",
+    "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+    "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+    "microbatch": 16,
+    "accumulation": 4,
+    "backbone": "resnet50",
+    "seed": 17
+  },
+  "epochs_completed": 3,
+  "global_step": 8955,
+  "history": [
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.8192125984251968,
+        "Cardiomegaly": 0.8091577540106951,
+        "Consolidation": 0.9115808823529411,
+        "Edema": 0.9327380952380953,
+        "Pleural Effusion": 0.9277626811594203
+      },
+      "epoch": 1,
+      "mean_auroc": 0.8800904022372696,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7715485564304462,
+        "Cardiomegaly": 0.8311051693404635,
+        "Consolidation": 0.9169117647058824,
+        "Edema": 0.9364583333333333,
+        "Pleural Effusion": 0.9274230072463768
+      },
+      "epoch": 2,
+      "mean_auroc": 0.8766893662113004,
+      "purpose": "monitoring_only_no_selection"
+    },
+    {
+      "competition_auroc": {
+        "Atelectasis": 0.7783727034120735,
+        "Cardiomegaly": 0.8172905525846703,
+        "Consolidation": 0.9233455882352941,
+        "Edema": 0.9290178571428571,
+        "Pleural Effusion": 0.9262907608695652
+      },
+      "epoch": 3,
+      "mean_auroc": 0.874863492448892,
+      "purpose": "monitoring_only_no_selection"
+    }
+  ],
+  "final_mean_auroc": 0.874863492448892,
+  "sanity_floor": 0.8,
+  "sanity_floor_passed": true,
+  "training_seconds": 12445.764097076926,
+  "session_wall_seconds": 12639.539190172,
+  "resumes": 0,
+  "precision": "fp32",
+  "strict_fp32_verified": true,
+  "recipe_lock_verified": true,
+  "config_section_hashes_match": true,
+  "checkpoint": {
+    "file": "ckpt-0008955.pt",
+    "sha256": "800213a9b352b937f4347e7eb1c77790e9aaa88d6a2d3c2bcec6d4a8e8b9e341",
+    "save_reason": "epoch_end",
+    "cpu_deserialization_passed": true,
+    "identity_progress_and_scheduler_match": true,
+    "model_optimizer_rng_present": true,
+    "model_float_tensors_finite_fp32": true
+  },
+  "retained_verified_checkpoints": [
+    {
+      "file": "ckpt-0008580.pt",
+      "sha256": "a7c6bc6f09aee12a7158f284b0fee435d0cbbb89a7425f17712acc6956cc301b",
+      "bytes": 282912309
+    },
+    {
+      "file": "ckpt-0008955.pt",
+      "sha256": "800213a9b352b937f4347e7eb1c77790e9aaa88d6a2d3c2bcec6d4a8e8b9e341",
+      "bytes": 282912437
+    }
+  ],
+  "trunk": {
+    "sha256": "9b704964cc8bfa1f470939b26af2684b63558a5b033497fd4e8a70b36829bfa9",
+    "bytes": 94339587,
+    "sidecar_and_fit_record_match": true,
+    "payload_identity_matches": true,
+    "tensors_match_final_checkpoint": true
+  },
+  "archive": {
+    "path": "/archive/pretraining/v4-S05-20261017-f08bd92d/resnet50_seed17/trunk.pt",
+    "sha256": "9b704964cc8bfa1f470939b26af2684b63558a5b033497fd4e8a70b36829bfa9",
+    "trunk_matches": true,
+    "fit_record_matches": true
+  },
+  "fit_record_sha256": "dcdd6d445ec388c18b27e8effae09d6bf5586dec2cd50361f381d394cefaedde",
+  "convnext_seed17": "not_started; requires a new explicit PI instruction",
+  "source_freeze": "continues_until_both_S05a_fits_finish_and_pass",
+  "uploads": "blocked_until_HG-9"
+}

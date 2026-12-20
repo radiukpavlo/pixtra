@@ -1,0 +1,53 @@
+{
+  "canvas_cache": {
+    "eligible_counts": {
+      "train": 191009,
+      "valid": 202
+    },
+    "exclusions_sha256": "b47bde49d1b1dea0341ab7dbbd7468c594b545c330270e0017565fe9e225a058",
+    "manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+    "path": "/cache/canvases/chexpert384",
+    "raw_counts": {
+      "train": 191010,
+      "train_patients": 64534,
+      "valid": 202
+    }
+  },
+  "code_sha256": {
+    "src/cxr_audit/config.py": "14e173fab6d9bc2487b98622ab4f787506dfa98ae9ca52b5425e3415236c7b51",
+    "src/cxr_audit/data/canvas.py": "a8d3e0f7a733980701f68de417a5259177cd34e1d2b98a4c03de8ede12176ee1",
+    "src/cxr_audit/data/chexpert.py": "40fb31cb7fd16dfd1c662a3182c43affdcaeb954022f92153405a87b70def101",
+    "src/cxr_audit/data/chexpert_cache.py": "88b00af2e5723e3c85ad9e0209d6409c524343e015980a0af9d4836908de674a",
+    "src/cxr_audit/data/chexpert_qc.py": "3b0c7a9bb80b6fdb26de41decef75604421a7deb53adc9b271f06b722d7343b8",
+    "src/cxr_audit/models/backbones.py": "b3f14bf9f1a936f7af2b2405befb5cb7bad26d4e30cf6ee75b05f41361304e23",
+    "src/cxr_audit/models/determinism.py": "e2d404699f19576d506aba23d1062e63288bfa142c72d408fd6d8cc7e95dcaf9",
+    "src/cxr_audit/models/factory.py": "4db8223466a07c5f0f007648009e7d573dc8c5a77985049ce337e91f213fc491",
+    "src/cxr_audit/models/heads.py": "e4f3ece6c64485070f44533194f9fad776f12f100ca79817c6c1f8aeb2c44f32",
+    "src/cxr_audit/provenance/hashing.py": "7b7740d43409b0f212e43276fdd2f3d4db7bae6d87d42173d8e2a75d7863c034",
+    "src/cxr_audit/provenance/manifest.py": "316c9d25dbe2b0f2455f9397472d8bee94e0ee408334395de8e412eb1a85a321",
+    "src/cxr_audit/provenance/status.py": "a00fcde38d51981e09fbbb03853576be2cc43be0c0915af45ad5d78a5c3bd69d",
+    "src/cxr_audit/train/checkpoint.py": "9e19ccfe456e9ba5d6bd37754e760f8f84d301ab40b4aabe357320b610cb4bf3",
+    "src/cxr_audit/train/pretrain.py": "30840d25eff2a61d26f5f27e8fa5454cf04aa985cb81525d1f0f844e3fe6d8da",
+    "src/cxr_audit/train/pretrain_core.py": "1b3d0e7ab88ae43aebeeab9af6117d777d90a5ffd7284407603861795c691c91",
+    "src/cxr_audit/train/pretrain_data.py": "38758f7860ba8ada993af00756a526fbc6914fce0c62d8c3f729fd158b0380ac",
+    "src/cxr_audit/train/pretrain_loop.py": "3f95cc0d2b7dfd00b51ff0370c843acf0793bed3467fa6bc86a8ddcc886bd450",
+    "src/cxr_audit/train/pretrain_probe.py": "b0fc6edab7e0f1607852552bbdcc7eef7096056252720a357a6f688288edc84c",
+    "src/cxr_audit/train/recipe_lock.py": "e0c60926d2abcd4cefb3ad076893093f22bfcce879791751a81c3926ab5713d8"
+  },
+  "created_utc": "2026-10-17T18:34:31Z",
+  "dockerfile_sha256": "87bb2b98727f3db64a2e55085c3653ae6fcea15860b1d4a903627f53d6241145",
+  "model_inputs_sha256": "9fa3b05114ef2859b988a3712673077219ca696c2c7481b5f2a2298de517808b",
+  "pi_approval": {
+    "date": "2026-10-17",
+    "text": "S05 recipe approved.\nApprove the S05 QC eligibility clarification"
+  },
+  "recipe_commit": "f08bd92d5d4cbe29c72fe98f545574abc14574dd",
+  "recipe_sha256": "8a8826f450b57cf0b954658f4c306fab71860530dd2a68766434e900d6ef74c2",
+  "release_list_sha256": "0c47d3e430c19fe83607a5fbff8833a0c4d1ba9ac42bb85811cb1180719ee673",
+  "s04_report": {
+    "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix.json",
+    "sha256": "f0bd1b6fdc0ccd12c884134a5d97ca0f61578e2bd4ff7e2a08216b5c64a41ebb"
+  },
+  "schema": "cxr_audit.s05_recipe_lock/1",
+  "uv_lock_sha256": "f377feade8a790f5a7c90c4294930e825b7c1a8246061366c5176c33d37295e6"
+}

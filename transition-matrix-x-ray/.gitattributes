@@ -1,0 +1,32 @@
+# LF line endings in every checkout, so frozen-file SHA-256 values and dirty-tree checks agree on Windows
+# and inside the Linux execution container (ADR-0003; docs/EXECUTION_ENVIRONMENT_SPEC.md).
+* text=auto eol=lf
+
+# Binary formats: never converted.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.dcm binary
+*.parquet binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.safetensors binary
+*.zip binary
+*.gz binary
+*.tar binary
+
+third_party/benjamin-plus/injected-instruction.md text eol=lf
+
+# Evidence whose on-disk bytes (CRLF) are bound by SHA-256 in protocol/S05_RECIPE_LOCK.json: stored byte for byte,
+# never converted, so a checkout reproduces the locked hash (protocol/amendments.md, 2026-10-17).
+cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix.json -text
+# Evidence whose on-disk (CRLF) SHA-256 is cited by other committed evidence (the superseded lock and the S04
+# reports): stored byte for byte for the same reason (protocol/amendments.md, 2026-10-17; A7 review, 2026-10-18).
+cloud/qualification/s04_pretraining_gtx1080_20261017.json -text
+cloud/qualification/s04_pretraining_gtx1080_20261017_isolation.txt -text
+cloud/qualification/s04_pretraining_gtx1080_20261017_attempt2_isolation.txt -text
+cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix_isolation.txt -text
+contracts/source_taxonomy/padchest_gr/arxiv_2411.05085v1/Table_A1.html -text

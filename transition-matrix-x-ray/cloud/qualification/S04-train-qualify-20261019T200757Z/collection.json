@@ -1,0 +1,11 @@
+{
+  "app_id": "REDACTED-MODAL-ID",
+  "call_id": "REDACTED-MODAL-ID",
+  "client": "modal==1.6.1",
+  "collected_utc": "2026-10-19T20:10:21.900490Z",
+  "outcome": "completed",
+  "pid": 31736,
+  "schema": "cxr_audit.training_step_collection/1",
+  "started_utc": "2026-10-19T20:08:15.648199Z",
+  "wave_id": "S04-train-qualify-20261019T200757Z"
+}

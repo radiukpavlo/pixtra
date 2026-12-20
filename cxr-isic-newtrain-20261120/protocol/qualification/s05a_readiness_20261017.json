@@ -1,0 +1,78 @@
+{
+  "checked_date": "2026-10-17",
+  "scope": "PC readiness for authorized local S05a; no uploads",
+  "container": "cxr-s05-resnet50-s17",
+  "power": {
+    "ac_sleep_seconds": 0,
+    "ac_hibernate_seconds": 0,
+    "windows_update_paused_until_utc": "2026-10-18T05:02:29Z",
+    "windows_update_reboot_pending": false,
+    "component_servicing_reboot_pending": false,
+    "surge_protector": "not physically verified; optional"
+  },
+  "host_memory_gib": {
+    "total": 31.93,
+    "available_at_check": 15.77
+  },
+  "storage": {
+    "checkpoint_archive_host_free_gib": 302.89,
+    "docker_host_drive_free_gib": 174.9,
+    "checkpoint_bind_mounted": true,
+    "checkpoint_mount_writable": true,
+    "archive_bind_mounted": true
+  },
+  "lock_verification": "S05 --status-only passed before launch; all four fits not_started",
+  "isolation": {
+    "first_attempt": "refused: Chrome max 7.08%, above 5%; no job started",
+    "second_attempt": "passed after PI reported ready; saved by resume.ps1 in host_logs",
+    "retry": "passed; isolation-cxr-s05-resnet50-s17-20261017-213734.txt"
+  },
+  "training_status": "running; optimizer progress observed",
+  "uploads": "blocked_until_HG-9; S05 contains no upload code",
+  "first_attempt": {
+    "run_id": "v4-S05-20261017-2991f7df",
+    "container_started_utc": "2026-10-17T18:16:57.840261072Z",
+    "container_finished_utc": "2026-10-17T18:19:09.427284848Z",
+    "launch_commit": "8859f74",
+    "exit_code": 1,
+    "failure": "scheduler config key mismatch",
+    "training_steps_completed": 0,
+    "initial_checkpoint_written": false,
+    "failure_log": "protocol/qualification/s05_resnet50_20261017_startup_error.log"
+  },
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "container_started_utc": "2026-10-17T18:37:57.258135374Z",
+  "launch_commit": "db7a554d0d7818099f31b5778b0a9c004ec4370b",
+  "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+  "confirmed_power_cutoff": null,
+  "power_instruction": "PI: No confirmed cutoff—continue with checkpoints",
+  "initial_checkpoint": {
+    "file": "ckpt-0000000.pt",
+    "bytes": 94482619,
+    "sha256": "4f1486a76e7e38a89ae818c865bca092b2c080eed10722cec4ed491ba98a2a64",
+    "sidecar_matches": true,
+    "progress_matches": true,
+    "save_reason": "initial",
+    "global_step": 0
+  },
+  "observed_utc": "2026-10-17T18:44:59.992673+00:00",
+  "heartbeat": {
+    "step": 150,
+    "training_seconds": 221.42334992400038
+  },
+  "fit_started_utc": "2026-10-17T18:40:05Z",
+  "precision": "fp32",
+  "microbatch": 16,
+  "accumulation": 4,
+  "gpu_isolation_report_sha256": "419d1a2ba412a97813b04f8fc591cc997222aea202553af9aa6848b6cf54539a",
+  "checkpoint_policy": {
+    "every_minutes_of_training": 15,
+    "keep_last_verified": 2,
+    "atomic_write": true
+  },
+  "gpu_sample_at_first_heartbeat": {
+    "utilization_percent": 98,
+    "memory_used_mib": 5390,
+    "temperature_celsius": 63
+  }
+}

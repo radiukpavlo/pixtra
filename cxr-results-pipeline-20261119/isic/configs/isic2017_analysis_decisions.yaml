@@ -1,0 +1,215 @@
+# ISIC 2017 analysis decisions (increment 3 review M3). Canonical, versioned payload of the integrator's rulings on
+# the analysis choices the plan and config leave open. Exploratory, not pre-registered.
+#
+# The code reads the machine values (`values`) and refuses to run when its constants differ from them
+# (isic2017/analysis.py load_decisions). The SHA-256 of this file's bytes is bound into every fold decision record and
+# the full-train decision record BEFORE any transition or rule is fitted, into ANALYZE_TRAIN_RECEIPT.json, and into
+# the freeze receipt; the test opening refuses a changed payload. Any edit is a new version with a new hash.
+# This payload does not change the frozen plan draft or the config.
+#
+# Version 2 (fix-check R-M3): A5 pointing is the membership of the image's centre point in the FULL-RESOLUTION mask,
+# computed during the authorized cache construction and bound in the cache receipt (no longer the coverage of the
+# point's 8 x 8 cell). A14 names the figure-selection schema /2 and its pre-first-fit admission (R-M1a, R-M1b). Every
+# other decision is unchanged.
+
+schema: isic2017.analysis_decisions/1
+version: 2
+date: "2026-11-19"
+label: exploratory, not pre-registered
+sources:
+  rulings:
+    file: requests/20261119-103730Z_standin_integrator_to_ISIC_lane_INC3_REVIEW_CR_H1_M1_M4_FIX_LIST_AND_ASSUMPTION_RULINGS.md
+    sha256: 8e14d7dfa8bfe7ad35d10ff8c4c07508330b62640753a9a33c58690d3d2be71f
+    from: stand-in integrator (op1)
+  review:
+    file: reviews/20261119-102915Z_PI0911_ISIC_INC3_5e7e0b6_CODEX_REVIEW.md
+    sha256: e2bf75d302ea5d7b0fd955c95e3956c21ccc19c71dc8ee439bbec2ff0ac520ea
+    verdict: CHANGES_REQUIRED (HIGH 1, MEDIUM 4) at 5e7e0b6
+  fixcheck:
+    file: reviews/20261119-111918Z_PI0911_ISIC_INC3_FIXCHECK_5de3558_CODEX_REVIEW.md
+    sha256: 43dc3634ef3af5f7c3ff304c8c83f1746c5c6dc60ad01fecb593f873aa3e1ba4
+    verdict: CHANGES_REQUIRED (HIGH 1, MEDIUM 3) at 5de3558; R-M3 sets A5
+  fix_list:
+    file: requests/20261119-112800Z_standin_integrator_to_ISIC_lane_INC3_FIXCHECK_CR_NH1_RM1A_RM1B_RM3_FIX_LIST.md
+    sha256: 1f023b0dabf3cac9c46e3629c9fa28166c3f0d75667b355e261fc05f51bd18eb
+    from: stand-in integrator (op1)
+  repository: cxr-coordination (all four files)
+
+decisions:
+  A1:
+    class: a
+    ruling: accepted
+    text: >-
+      The rule attributes are the 20 decoded pattern targets (every target except the lesion family), in registry
+      order. Every rulebook records the explicit attribute list (`rule_attributes`).
+    values:
+      rule_attributes: [pigment_network_present, pigment_network_area_in_lesion, pigment_network_centroid_x,
+                        pigment_network_centroid_y, pigment_network_peripheral_share,
+                        negative_network_present, negative_network_area_in_lesion, negative_network_centroid_x,
+                        negative_network_centroid_y, negative_network_peripheral_share,
+                        streaks_present, streaks_area_in_lesion, streaks_centroid_x, streaks_centroid_y,
+                        streaks_peripheral_share,
+                        milia_like_cysts_present, milia_like_cysts_area_in_lesion, milia_like_cysts_centroid_x,
+                        milia_like_cysts_centroid_y, milia_like_cysts_peripheral_share]
+      lesion_family_is_rule_attribute: false
+  A2:
+    class: b
+    ruling: accepted
+    text: >-
+      A continuous attribute with no retained cut (stability) is dropped from the rulebook. Every rulebook records
+      the dropped attributes with their reasons (`dropped_attributes`).
+    values:
+      continuous_without_retained_cut: dropped_and_recorded
+  A3:
+    class: b
+    ruling: accepted
+    text: >-
+      A Boolean decoder whose fitting set (select or validation) lacks a class is NE (fit_boolean_thresholds refuses
+      it); its attribute is unavailable and is recorded in `dropped_attributes` with the reason.
+    values:
+      boolean_decoder_missing_class: ne_attribute_dropped_and_recorded
+  A4:
+    class: a
+    ruling: accepted
+    text: >-
+      Rule agreement counts each row for the FIRST rule that fires (ordered rulebook; D36 first-fired counting);
+      the default rule counts only the uncovered rows.
+    values:
+      rule_counting: first_match
+  A5:
+    class: c
+    ruling: integrator ruling (centre point); version 2 per fix-check R-M3
+    text: >-
+      Pointing comparator: the image's geometric centre point, a hit when that point lies in the region mask, i.e.
+      membership of the point in the FULL-RESOLUTION mask: the native Part 1 lesion mask for the lesion, and the
+      native R_p = pattern AND lesion for each pattern (the regions of B and of the coverage maps). Point/raster
+      convention: native image coordinates, pixel (r, c) is the half-open square [c, c + 1) x [r, r + 1); the centre
+      point is (x, y) = (W / 2, H / 2) and lies in pixel (row H // 2, col W // 2). For an odd side that is the middle
+      pixel, whose centre the point is; for an even side the point is the corner shared by the four middle pixels
+      and the half-open rule assigns it to the lower-right one (index side / 2), the same half-open rule as the grid
+      cells. Native coordinates are used because the masks are exact there, while the canvas coverage is resampled
+      and fractional; the native centre maps to the canvas content centre (pad + content / 2). The hits are computed
+      during the authorized cache construction (`<split>_centre_hits.npy`, columns lesion then the four patterns,
+      bound in the cache receipt with this convention) and consumed only after the relevant seal (train after its
+      download seal, validation after VALIDATION_PASS STARTED, test after TEST_OPENING STARTED). They are never
+      derived from the 8 x 8 coverage grid. No argmax and no tie-break. Mass-share comparator on an even map grid
+      (unchanged): equal mass on the central 2 x 2 cells (the cells touching the canvas centre point), at the map
+      grids used, 16 x 16 (Grad-CAM) and 4 x 4 (grid contributions, grid-minus-Grad-CAM). The map pointing rule itself
+      is unchanged (config analysis.localisation.pointing).
+    values:
+      pointing_comparator:
+        point: image_centre_w_over_2_h_over_2
+        coordinates: native_image_pixels_half_open
+        pixel: row_h_floordiv_2_col_w_floordiv_2
+        even_side: lower_right_of_the_four_middle_pixels
+        odd_side: the_middle_pixel
+        mask: full_resolution_lesion_or_r_p
+        hit: centre_pixel_in_region_mask
+        computed: authorized_cache_construction_bound_in_the_cache_receipt
+        consumed: after_the_split_seal
+        from_coverage_grid: false
+        tie_break: none
+      mass_share_comparator:
+        centre_cells: 2
+        grid_sizes: [16, 4]
+  A6:
+    class: c
+    ruling: integrator ruling
+    text: >-
+      Pointing on a map with zero positive mass (or without a map) is NE, as for mass share. The NE count is
+      reported beside EVERY pointing summary (maps, baselines, grid-minus-Grad-CAM, randomisation) as `n_ne`.
+    values:
+      zero_mass_pointing: ne
+      ne_count_beside_every_pointing_summary: true
+  A7:
+    class: c
+    ruling: integrator ruling
+    text: >-
+      The normalising SD of the cross-fitted normalised MAE / RMSE reports is the mean over the five folds of the
+      observed fit rows' SD (ddof 0). It is used for those normalised reports only and never enters rho.
+    values:
+      reporting_sd_pooling: mean_of_fold_fit_sd_ddof0
+      used_in_rho: false
+  A8:
+    class: c
+    ruling: integrator ruling (recorded; the code already does this)
+    text: >-
+      Localisation point estimates give equal weight to each near-duplicate group (the A.3 weights: each group's
+      rows share a total weight of 1, evaluate.GroupBootstrap.pw_mean); intervals use the shared group bootstrap of
+      the evaluated row set (the same draws for every cell).
+    values:
+      localisation_weights: equal_per_near_duplicate_group
+      intervals: shared_group_bootstrap
+  A9:
+    class: c
+    ruling: integrator ruling
+    text: >-
+      A validation head lacking both classes STOPS the validation pass (temperatures of both heads and the
+      threshold set). A degenerate TEST estimate (one class) is NE, never a stop.
+    values:
+      validation_head_missing_class: stop
+      test_degenerate_estimate: ne
+  A10:
+    class: a_and_c
+    ruling: integrator ruling
+    text: >-
+      Criterion 2 is the group (cluster) bootstrap 95 % lower bound of balanced fidelity >= 0.70, source
+      6a0dbecf:SPECIFICATION.md section 3.3 (D36) item 2. "Qualified" rules are those with matched >= 30 and a
+      Wilson 95 % lower bound >= 0.75 (plan A.5) in the DESCRIPTIVE validation agreement; every output built on them
+      carries the label "descriptive; validation reused; not certification". D36 departures: (1) criterion 1 uses
+      qualified rules in place of CERTIFIED ones (accepted, with that label); (2) criterion 1-minority is not
+      computed (the plan asks for criteria 1-3 only); (3) an NE lower bound counts as criterion 2 NOT MET
+      (met = false) and the ne flag is reported as well, also for the baselines; (4) the bootstrap unit is the lesion
+      near-duplicate group in place of the patient cluster (ISIC 2017 has no patient identifiers; the group is the
+      plan's clustering unit).
+    values:
+      criterion2_min_lower: 0.70
+      criterion2_source: "6a0dbecf:SPECIFICATION.md section 3.3 (D36) item 2"
+      criterion2_source_sha256: e747b67d197aa1044a09f34c24f056622126dcac87c293ddf8238cf9b3fbefe3
+      qualified_min_matched: 30
+      qualified_min_wilson_lower: 0.75
+      qualified_label: "descriptive; validation reused; not certification"
+      ne_lower_bound: not_met_with_ne_flag
+      d36_departures:
+        - criterion1_uses_qualified_rules
+        - criterion1_minority_not_computed
+        - ne_lower_bound_counts_as_not_met
+        - bootstrap_unit_near_duplicate_group
+  A11:
+    class: c
+    ruling: integrator ruling (implement at test too)
+    text: >-
+      The randomisation control is also run at test, inside the single test-opening job, with the procedure of
+      the cross-fitted train control: the full-train model's head, then head + last stage, re-initialised with seed
+      1017 (run config randomization_seed), one repeat, identity view, on the test melanoma positives; reported as
+      the aggregate change from the trained model (mass share and pointing) with intervals, on the full split and
+      on the clean subset.
+    values:
+      randomisation_at_test: true
+      model: full_train
+      variants: [head, head_last_stage]
+      seed: 1017
+      repeats: 1
+      view: identity
+      rows: test_melanoma_positives
+      subsets: [full_split, clean_subset]
+  A12:
+    class: b
+    ruling: accepted
+    text: The pseudoinverse comparator is refit at test from the frozen train inputs (no test label fits it).
+    values: {accepted: true}
+  A13:
+    class: b
+    ruling: accepted
+    text: CART and 1R are refit at test from the frozen rule_anchors.npz with fixed settings (test enters prediction only).
+    values: {accepted: true}
+  A14:
+    class: b
+    ruling: accepted; the optional figure record is replaced by M1
+    text: >-
+      Storage layout, the supplied code commit and the frozen code list are accepted. The figure-selection record is
+      mandatory (schema isic2017.figure_selection/2, isic2017/figures.py: the walk and candidates are recomputed from
+      the verified train Part 2 / Part 3), admitted by an exclusive, timestamped witness before any fit step (the
+      smoke fit included; isic2017/fit_admission.py) that every fit start record binds, validated again before the
+      validation pass STARTED record, and hashed with its witness and start records into the freeze receipt.
+    values: {accepted: true, figure_record: mandatory}

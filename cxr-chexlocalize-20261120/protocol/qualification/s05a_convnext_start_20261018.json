@@ -1,0 +1,117 @@
+{
+  "checked_utc": "2026-10-17T22:42:17.372971+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "convnext_tiny_seed17",
+  "status": "running_initial_checkpoint_verified",
+  "pi_instruction_date_kyiv": "2026-10-18",
+  "pi_instruction": "Confirm everything is safely saved. After that, proceed with the ConvNeXt calculations. I confirm the power is stable now. Keep the source freeze and HG-9 upload block.",
+  "resnet_saved_outputs_reverified": true,
+  "resnet_completion_evidence": "protocol/qualification/s05a_resnet50_completion_20261018.json",
+  "resnet_checkpoint_sha256": "800213a9b352b937f4347e7eb1c77790e9aaa88d6a2d3c2bcec6d4a8e8b9e341",
+  "resnet_trunk_sha256": "9b704964cc8bfa1f470939b26af2684b63558a5b033497fd4e8a70b36829bfa9",
+  "resnet_fit_record_sha256": "dcdd6d445ec388c18b27e8effae09d6bf5586dec2cd50361f381d394cefaedde",
+  "resnet_archive_matches": true,
+  "retained_resnet_checkpoints_verified": 2,
+  "recipe_lock_verified": true,
+  "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+  "fit_status_before_launch": [
+    {
+      "fit_id": "resnet50_seed17",
+      "backbone": "resnet50",
+      "seed": 17,
+      "part": "S05a",
+      "status": "completed",
+      "has_checkpoint": true
+    },
+    {
+      "fit_id": "convnext_tiny_seed17",
+      "backbone": "convnext_tiny",
+      "seed": 17,
+      "part": "S05a",
+      "status": "not_started",
+      "has_checkpoint": false
+    },
+    {
+      "fit_id": "convnext_tiny_seed23",
+      "backbone": "convnext_tiny",
+      "seed": 23,
+      "part": "S05b",
+      "status": "not_started",
+      "has_checkpoint": false
+    },
+    {
+      "fit_id": "convnext_tiny_seed42",
+      "backbone": "convnext_tiny",
+      "seed": 42,
+      "part": "S05b",
+      "status": "not_started",
+      "has_checkpoint": false
+    }
+  ],
+  "host_mounts": {
+    "/ckpt": {
+      "mounted": true,
+      "writable_permission": true,
+      "free_gib": 304.51
+    },
+    "/archive": {
+      "mounted": true,
+      "writable_permission": true,
+      "free_gib": 304.51
+    }
+  },
+  "pc_readiness": {
+    "checked_utc": "2026-10-17T22:41:17.7149800Z",
+    "host_memory_total_gib": 31.93,
+    "host_memory_available_gib": 21.27,
+    "checkpoint_archive_drive_free_gib": 304.52,
+    "docker_host_drive_free_gib": 174.73,
+    "ac_sleep_seconds": 0,
+    "ac_hibernate_seconds": 0,
+    "update_pause_expiry_utc": "2026-10-25T19:46:21Z",
+    "windows_update_reboot_pending": false,
+    "component_servicing_reboot_pending": false,
+    "docker_vm_memory_bytes": 20971155456
+  },
+  "power": "PI confirms stable; no cutoff specified",
+  "source_freeze": "unchanged_until_both_S05a_fits_finish_and_pass",
+  "uploads": "blocked_until_HG-9",
+  "observed_utc": "2026-10-17T22:47:06.938138+00:00",
+  "container": "cxr-s05-convnext_tiny-s17",
+  "container_started_utc": "2026-10-17T22:43:36.863747222Z",
+  "fit_started_utc": "2026-10-17T22:45:51Z",
+  "launch_commit": "530dd7836c4d2954e3f8e50a344036ec561d3522",
+  "precision": "fp32",
+  "strict_fp32_verified": true,
+  "identity": {
+    "accumulation": 4,
+    "backbone": "convnext_tiny",
+    "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+    "fit_id": "convnext_tiny_seed17",
+    "microbatch": 16,
+    "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+    "run_id": "v4-S05-20261017-f08bd92d",
+    "seed": 17
+  },
+  "isolation_report_sha256": "195fd4b3c7d5174957e2b027d50c7b7222bfaca5baab0327e1eba3f8c6a82440",
+  "isolation_report": "isolation-cxr-s05-convnext_tiny-s17-20261018-014313.txt",
+  "host_session_record": "session-cxr-s05-convnext_tiny-s17-20261018-014313.json",
+  "host_session_record_matches": true,
+  "initial_checkpoint": {
+    "file": "ckpt-0000000.pt",
+    "sha256": "18d4ab0491cf1b07f438b2c5d582d3918ff0f422f381d13ece7ac78b873c4d38",
+    "bytes": 111407183,
+    "sidecar_and_progress_match": true,
+    "cpu_deserialization_passed": true,
+    "identity_state_and_scheduler_match": true
+  },
+  "monitor": {
+    "id": "monitor-s05a-and-start-convnext",
+    "name": "Monitor ConvNeXt seed 17",
+    "status": "ACTIVE"
+  },
+  "checkpoint_policy": {
+    "every_minutes_of_training": 15,
+    "keep_last_verified": 2
+  }
+}

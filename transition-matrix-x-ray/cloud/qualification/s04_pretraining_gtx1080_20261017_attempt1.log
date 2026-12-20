@@ -1,0 +1,21 @@
+S04 pretrain: resnet50, microbatch 64: oom
+S04 pretrain: resnet50, microbatch 32: oom
+S04 pretrain: resnet50, microbatch 16: error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/src/cxr_audit/cli.py", line 155, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/src/cxr_audit/cli.py", line 143, in main
+    result = _dispatch(stage, args)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/cli.py", line 89, in _dispatch
+    return func(**options)
+           ^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/models/qualify.py", line 141, in qualify_stage
+    return run_pretraining_probe(out=out, bench_steps=bench_steps, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/train/pretrain_probe.py", line 119, in run_pretraining_probe
+    raise RuntimeError(result["error"])
+RuntimeError: candidate exceeded 240 seconds or crashed

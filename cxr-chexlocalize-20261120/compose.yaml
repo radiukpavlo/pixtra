@@ -1,0 +1,68 @@
+# CXR-TRANS-AUDIT execution project for Docker Desktop (docs/EXECUTION_ENVIRONMENT_SPEC.md 3.0.0; ADR-0003).
+name: cxr-audit
+
+x-workspace: &workspace
+  env_file:
+    - configs/runtime.env
+  working_dir: /workspace
+  init: true
+  volumes:
+    - type: bind
+      source: .
+      target: /workspace
+    - type: volume
+      source: cxr_data
+      target: /workspace/data
+    - type: volume
+      source: cxr_artifacts
+      target: /workspace/artifacts
+    - type: volume
+      source: cxr_cache
+      target: /cache
+    - type: bind
+      source: __PIXTRA_DRIVE_ROOT_82179DA17054__/cxr-archive
+      target: /archive
+    # D54: checkpoints survive damage to Docker's virtual disk after a power cut.
+    - type: bind
+      source: __PIXTRA_DRIVE_ROOT_82179DA17054__/cxr-work/ckpt
+      target: /ckpt
+      bind:
+        create_host_path: false
+    # CheXpert-v1.0 release (ADR-0004 decisions 31 and 33): four batch zips plus label files, read in place by S02
+    - type: bind
+      source: __PIXTRA_DRIVE_ROOT_4EAC808749FA__/cxr-chexpert
+      target: /chexpert
+      read_only: true
+
+services:
+  lock:
+    <<: *workspace
+    build:
+      context: .
+      target: base
+    image: cxr-audit-base:local
+    command: ["uv", "lock"]
+
+  cxr:
+    <<: *workspace
+    build:
+      context: .
+      target: env
+    image: cxr-audit-env:local
+    shm_size: "8gb"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: ["python", "scripts/verify_environment.py", "--out", "artifacts/environment/verify.json", "--workers", "6"]
+
+volumes:
+  cxr_data:
+  cxr_artifacts:
+  cxr_cache:

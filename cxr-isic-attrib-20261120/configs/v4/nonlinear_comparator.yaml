@@ -1,0 +1,55 @@
+# Training settings of the SPEC §9.4(d) nonlinear comparator (kit K43). Read by src/cxr_audit/transition/nonlinear.py
+# (load_config) through cxr_audit.config.load_yaml; the frozen architecture, activation, dropout, loss, grid, seed count
+# and early-stopping folds stay in the 3.0.0 base configs/transition.yaml, which is not edited (a training setting found
+# there is refused).
+# The PI's decision of 23 October 2026: coordination record
+# requests/20261023-1243_PI_decisions_interview_nonlinear_K46_K49_R04_W2b_FINAL.md, section 2 (SHA-256
+# cc9f315d780377dd219e4522d5fae9066f50a8c7e1dac63e0f55bd6f567d6799), on the Stream 3 proposal
+# requests/20261023-0118_stream3_nonlinear_comparator_settings_PROPOSAL.md (SHA-256
+# 10e21a72f7b97c95215dab4f076f0d5ab9a9f4ede3fd697e42141ea147352ac7). The paired CI is the §13.1 patient-cluster
+# percentile bootstrap of configs/bootstrap.yaml (2,000 replicates, seed 20260906). Settings 23 and 24 (the core and
+# fold NE rules) are code readings, not keys. The 5-network ensemble from the same fits is reported descriptively and
+# never decides (record 2.2); cap hits are reported (record 2.3).
+# The scope and full_train blocks below record the PI's Q18 scope and the Q17 full-train refit rule.
+# Real comparator runs stay at PENDING_NONLINEAR_SETTINGS until the dated K43 row in protocol/amendments.md (and,
+# after the protocol-v4.0.0 tag, a protocol-v4.0.x tag) exists and reviewed code lifts the hold. No value may change
+# after any real comparator output exists (record section 2, the rule kept from proposal section 6).
+comparators:
+  nonlinear:
+    optimizer: {name: adamw, beta1: 0.9, beta2: 0.999, eps: 1.0e-8, decay_biases: true}   # settings 1-3
+    batch_size: 256                               # 4, final (record 2.3)
+    max_epochs: 1000                              # 5, final (record 2.3)
+    patience: 20                                  # 6, final (record 2.3)
+    monitor: inner_loss                           # 7
+    grid_selection_metric: inner_pooled_mae       # 8
+    init: torch_linear_default                    # 9
+    gelu: exact                                   # 10
+    seeds: [0, 1, 2, 3, 4]                        # 11
+    seed_combination: mean_error                  # 12 (record 2.2; the ensemble is descriptive only)
+    refit_epochs: mean_inner_best_epoch           # 13
+    loss_normalization: fitting_observed_count    # 14, which also fixes 15
+    target_standardization: ridge_e3_fold_local   # 16 (SPEC §9.3/§9.4)
+    precision_device: float64_cpu                 # 17
+    pooled_mae: cells_standardized_study          # 18 (record 2.5: P5 Eq. 25)
+    bool_error: absolute                          # 19 (record 2.6)
+    ridge_comparator: crossfit_t_k                # 20 (record 2.4; D37)
+    paired_ci: {method: patient_cluster_percentile_bootstrap, scope: pooled_oof}   # 21, 22 (record 2.7)
+# PI decisions Q17 and Q18 of 23 October 2026: coordination record
+# requests/20261023-1343_PI_decisions_Q16_Q17_Q18_FINAL.md (SHA-256
+# 1dff3b3f54732242a05d51e559fde0f8d79a33af9059b465a9cfbc30279b2d83). Both blocks are validated exactly by
+# src/cxr_audit/transition/nonlinear.py; any other value is refused.
+scope:                                            # Q18: the comparator, the H4 criterion and F2 run for these units
+  fine_tuning_seed: 17                            # only; seeds 23, 42, 101, 202 and the v3 reference cell have none
+  cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap]
+full_train:                                       # Q17: one full-train refit per mapper seed, no new inner CV. Q17
+  # fixes the epoch source (each seed's inner best epochs at the selected grid point); the grid-point choice and the
+  # pooling over the outer folds are Stream 3's implementation choice, to confirm: the grid point minimises the five
+  # outer folds' mean of each fold's mean inner selection score (grid_selection_metric, seeds combined as in the
+  # per-fold selection), selectable only when finite in every inner fold of every outer fold, ties to the earlier
+  # point; each seed's refit epochs are the refit_epochs statistic of its best inner epochs at that point, pooled over
+  # all 5 x 4 outer-by-inner fits. F2 (Q17) evaluates this frozen mapper on F1's internal test rows and eligible
+  # targets with the reviewed §13.1 patient-cluster bootstrap and §13.3 two-sided p-value of the paired difference
+  # nonlinear minus ridge; PENDING_F2_DEFINITION is a technical hold on real runs until that implementation is
+  # reviewed.
+  grid_selection: outer_mean_of_fold_mean_inner_score_finite_in_every_inner_fold_of_every_outer_fold
+  refit_epochs: refit_epochs_statistic_over_every_outer_by_inner_best_epoch_of_the_seed

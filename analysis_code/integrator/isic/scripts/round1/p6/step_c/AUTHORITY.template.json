@@ -1,0 +1,17 @@
+{
+  "amendment_sha256": "4bafda9da8d84659ff544c0b6ca87419c3ce2748821d76d8cf47750546000fbc",
+  "environment_receipt_sha256": "f4fb05f28065af64b20a2dc304d88ca06ee0017fb7bee1fd78d48a718f00ee1e",
+  "freeze_sha256": "d894ea30dad30d608cce3b2b983b083a013b6a8ba0c83ce9180e433664322328",
+  "group_map_receipt_sha256": "ee36c54207caeeca20aaad3a341ad4e928e5352c08457efd5247e7a6f480c959",
+  "ham_completed_sha256": "bf85c39c9eecd4f50a627f8ed96165127381358d2d470557ac4d187adfb053b5",
+  "ham_receipt_sha256": "ca12185bca8e525af1768b2d643a3b4bcbf511986c9d799e4328b9fad2c3fcc0",
+  "interval_runner_sha256": "46933309a20e2ab345768624cc7ef7277f03edb8d9cc66fc5735aa225cdc29c4",
+  "pi_sha256": "576741d653f684ca12b0cfb239b2688cd62c0b12059e6574c47816525c56052e",
+  "precheck_sha256": "<SHA-256 of the actual new Claude main PASS note>",
+  "run_config_sha256": "0f84b3ab697b758016b569b3dd454ac2be80a87d40ebffc96cd5e4c757435f44",
+  "runner_sha256": "831448bdb8188f7096cb38d4b1a4084e12b63b1e26d93729848926a136d4da34",
+  "schema": "pixtra.r1.p6_step_c_authority/1",
+  "scope": "one matched HAM ResNet identity extraction and frozen group intervals",
+  "step_ab_result_sha256": "cca02935bf4849f873c05edfcac62d66cc88c7acb452941206b47c16a5409936",
+  "wrapper_sha256": "07884273dbd0097dba3a730cb690e0cbf43a6cdd4a8fc0b4b05a415a65c8638d"
+}

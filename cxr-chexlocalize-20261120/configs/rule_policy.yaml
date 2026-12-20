@@ -1,0 +1,56 @@
+# Rough-set rule policy, gates and inference routes (SPECIFICATION.md 3.0.0, Sections 11.1-11.7). Decisions D11, D13.
+rulebooks:
+  primary: {name: shared_geometry_model_fidelity, consequent: d_model, antecedents: primary_rulebook_antecedent_candidates, exclusion: "never box_union_fraction with all three band fractions", centroids: excluded}
+  secondary: {name: internal_rich_model_fidelity, consequent: d_model, antecedents: primary_plus_eligible_block_A_B_D}
+  companion: {name: reference_label, consequent: Y_pcgr_core, tautology_exclusions: [opacity_core, alveolar_pattern, consolidation, infiltrates]}
+  oracle: {name: measured_oracle, substrate: measured_B, own_thresholds: true}
+feature_budget: {q_primary_max: 8, q_sensitivities: [4, 8, 12], ranking: validation_select_relative_mae_improvement_ties_by_registry_order}  # pre-freeze revision 2026-09-29 (SPECIFICATION.md 11.2)
+eligibility_gates:
+  reference_availability: {min_observed_training_patients: 50, primary_geometry_min_anchor_availability: 0.80}
+  binary_support: {min_explicit_positives: 20, min_explicit_negatives: 20}
+  variability: {min_distinct_values: 3, training_sd_gt_zero: true}
+  reconstruction:  # pre-freeze revision 2026-09-29: evaluated on encoder-held-out data (SPECIFICATION.md 11.2)
+    partition: validation_select
+    transition: frozen_full_train_no_refit
+    baseline: observed_training_mean
+    weighting: patient
+    min_relative_mae_improvement_over_mean: 0.05
+    lower_bound: {bootstrap: configs/bootstrap.yaml#fixed_model_bootstrap, unit: patient_cluster, interval: percentile_95, paired: same_patient_draw, must_exceed: 0.0, ne_interval: fails_gate}
+    bool_must_beat_prevalence_brier: {partition: validation_select, score: raw, baseline: observed_training_prevalence}
+    oof_ledger_improvement: {role: diagnostic_only, decisive_for_eligibility: false, report: [point_estimate, outer_folds_improved_of_5]}
+  validation_support: {min_observed_patients_validation_select: 20}
+  post_discretization_stability: {min_cut_recurrence: 0.60, max_state_disagreement: 0.10}
+  consequent_support: {min_training_anchor_patients_per_class: 20}
+  no_tautology: true
+discovery:
+  universe: training_anchors
+  tiers:
+    primary: {name: VARIABLE_PRECISION, beta: 0.10, min_confidence: 0.90}
+    flagged_subset: {name: STRICT, confidence: 1.0}
+  min_antecedent_n_patients: 30
+  max_length: 4
+  reduction: greedy_backward_deletion
+  tie_break: [larger_support, registry_order]
+  candidate_cap: 50
+  candidate_ranking_partition: validation_select
+validation_gate:
+  partition: validation_gate_anchors
+  applied_once: true
+  min_matched_patients: 30
+  fidelity_wilson_lower_min: 0.75
+  gate_sensitivities: [0.70, 0.75, 0.80]
+  semantic_support_per_antecedent: {min_matched_with_reference: 10, min_reference_availability: 0.50, min_agreement: 0.70, agreement_wilson_lower_gt: 0.50}
+soft_match:
+  min_antecedents: 2
+  min_similarity: 0.75
+  max_mismatch_or_unavailable: 1
+  max_candidates: 5
+  ranking: [similarity, discovery_support, rule_id]
+  emits_label: false
+  criticality_weights: none
+routes: [EXACT_ACCEPT, CONFLICT_ABSTAIN, SOFT_ABSTAIN, NO_MATCH_ABSTAIN, QC_ABSTAIN, EMPTY_RULEBOOK_ABSTAIN]
+conflict_resolution: none
+base_decision_as_tiebreaker: forbidden
+reason_codes_file: registry/reason_codes.yaml
+pattern_templates_file: registry/pattern_templates.yaml
+rule_record_required_fields: [rule_id, tier, consequent_endpoint, antecedents, consequent, training_antecedent_n_patients, training_joint_n_patients, training_confidence, validation_matched_n_patients, validation_fidelity, validation_wilson_lower, reference_support_by_feature, length, bootstrap_recurrence, eligibility, caveat, provenance]

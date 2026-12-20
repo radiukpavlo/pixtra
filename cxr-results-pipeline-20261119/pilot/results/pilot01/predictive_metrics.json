@@ -1,0 +1,316 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "t_model": 0.21045483575642585,
+      "best_epoch": 12,
+      "epochs_run": 19,
+      "select_best_ap": 0.5081391525854027,
+      "heldout_core_auroc": 0.8087695133149678,
+      "heldout_core_ap": 0.3094290674691599,
+      "heldout_n": 638,
+      "heldout_pos": 44,
+      "temperature_core": 1.9136162984937308
+    },
+    {
+      "fold": 1,
+      "t_model": 0.2704057056357788,
+      "best_epoch": 10,
+      "epochs_run": 17,
+      "select_best_ap": 0.38934677633463916,
+      "heldout_core_auroc": 0.6948979591836735,
+      "heldout_core_ap": 0.2058032636107668,
+      "heldout_n": 633,
+      "heldout_pos": 45,
+      "temperature_core": 1.9020026686661262
+    },
+    {
+      "fold": 2,
+      "t_model": 0.37486980307029333,
+      "best_epoch": 7,
+      "epochs_run": 14,
+      "select_best_ap": 0.36705272113701987,
+      "heldout_core_auroc": 0.7795135095768698,
+      "heldout_core_ap": 0.38931205542173686,
+      "heldout_n": 643,
+      "heldout_pos": 46,
+      "temperature_core": 1.709047678428385
+    },
+    {
+      "fold": 3,
+      "t_model": 0.4122074350089957,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "select_best_ap": 0.4560779953502023,
+      "heldout_core_auroc": 0.7975660319410319,
+      "heldout_core_ap": 0.2782597525404009,
+      "heldout_n": 636,
+      "heldout_pos": 44,
+      "temperature_core": 1.5863603978285548
+    },
+    {
+      "fold": 4,
+      "t_model": 0.1450788550233583,
+      "best_epoch": 4,
+      "epochs_run": 11,
+      "select_best_ap": 0.3086749120185145,
+      "heldout_core_auroc": 0.7671186440677966,
+      "heldout_core_ap": 0.2986101087573867,
+      "heldout_n": 635,
+      "heldout_pos": 45,
+      "temperature_core": 1.1083011529686821
+    }
+  ],
+  "confounder_audit_support_devices": {
+    "n_device_observed": 1210,
+    "n_device_present": 187,
+    "auroc_pcore_for_devices_among_core_negative": 0.8706717332342049,
+    "auroc_pcore_for_devices_among_core_negative_ci": [
+      0.8353759866257051,
+      0.9031321023058698
+    ],
+    "n_core_negative_with_device": 142,
+    "core_auroc_device_present": 0.754773082942097,
+    "core_prevalence_device_present": 0.24064171122994651,
+    "d_model_positive_share_device_present_core_negative": 0.2887323943661972,
+    "core_auroc_device_absent": null,
+    "core_prevalence_device_absent": 0.0,
+    "d_model_positive_share_device_absent_core_negative": 0.01857282502443793,
+    "abnormal_core_negative_n": 1938,
+    "abnormal_core_negative_with_device": 142,
+    "auroc_pcore_for_devices_abnormal_core_negative": 0.7794512061231532,
+    "auroc_pcore_for_devices_abnormal_core_negative_ci": [
+      0.7345983557297223,
+      0.8209131339318096
+    ],
+    "d_model_false_positive_share_abnormal_with_device": 0.2887323943661972,
+    "d_model_false_positive_share_abnormal_without_device": 0.05178173719376392
+  },
+  "heads": {
+    "Y_pcgr_core": {
+      "prevalence": 0.07032967032967033,
+      "n_pos": 224,
+      "auroc": 0.7672329570125923,
+      "auroc_ci": [
+        0.7286176515682851,
+        0.8027581014345883
+      ],
+      "ap": 0.27705370715280137
+    },
+    "Y_aux_other_entities": {
+      "prevalence": 0.3117739403453689,
+      "n_pos": 993,
+      "auroc": 0.6525643004682412,
+      "auroc_ci": [
+        0.6321709365807298,
+        0.6724807400260084
+      ],
+      "ap": 0.4425899198876225
+    },
+    "Y_aux_aortic_elongation": {
+      "prevalence": 0.117425431711146,
+      "n_pos": 374,
+      "auroc": 0.8021542564828396,
+      "auroc_ci": [
+        0.7821841937053007,
+        0.8234232806920628
+      ],
+      "ap": 0.3326985639555218
+    },
+    "Y_aux_cardiomegaly": {
+      "prevalence": 0.10957613814756671,
+      "n_pos": 349,
+      "auroc": 0.8194771682946642,
+      "auroc_ci": [
+        0.7972786688082419,
+        0.8405750529490473
+      ],
+      "ap": 0.35626076315737504
+    },
+    "Y_aux_scoliosis": {
+      "prevalence": 0.08979591836734693,
+      "n_pos": 286,
+      "auroc": 0.6167861114394402,
+      "auroc_ci": [
+        0.581592092483523,
+        0.6544428813170167
+      ],
+      "ap": 0.14770536386680408
+    },
+    "Y_aux_pleural_effusion": {
+      "prevalence": 0.0847723704866562,
+      "n_pos": 270,
+      "auroc": 0.8200876691442729,
+      "auroc_ci": [
+        0.792243428790346,
+        0.84715595958922
+      ],
+      "ap": 0.35137125246716905
+    },
+    "Y_aux_nodule": {
+      "prevalence": 0.07849293563579278,
+      "n_pos": 250,
+      "auroc": 0.6645124361158433,
+      "auroc_ci": [
+        0.6284324075386137,
+        0.6985553179089771
+      ],
+      "ap": 0.14136371805169282
+    },
+    "Y_aux_vertebral_degenerative_changes": {
+      "prevalence": 0.06687598116169545,
+      "n_pos": 213,
+      "auroc": 0.6242330609949513,
+      "auroc_ci": [
+        0.5863603297110176,
+        0.663677239478457
+      ],
+      "ap": 0.09916766498950609
+    },
+    "Y_aux_vascular_hilar_enlargement": {
+      "prevalence": 0.06028257456828885,
+      "n_pos": 192,
+      "auroc": 0.6707056047444037,
+      "auroc_ci": [
+        0.63268618835693,
+        0.7078650567905567
+      ],
+      "ap": 0.10120176329405824
+    },
+    "Y_aux_hyperinflated_lung": {
+      "prevalence": 0.057770800627943486,
+      "n_pos": 184,
+      "auroc": 0.6736413948973531,
+      "auroc_ci": [
+        0.632735068603158,
+        0.7134361858022858
+      ],
+      "ap": 0.1156136013759131
+    },
+    "Y_aux_atelectasis": {
+      "prevalence": 0.05682888540031397,
+      "n_pos": 181,
+      "auroc": 0.6545140549249251,
+      "auroc_ci": [
+        0.6106913345011477,
+        0.6960949364465329
+      ],
+      "ap": 0.10462565919097162
+    },
+    "Y_aux_aortic_atheromatosis": {
+      "prevalence": 0.053061224489795916,
+      "n_pos": 169,
+      "auroc": 0.7651754743929811,
+      "auroc_ci": [
+        0.7334320361306383,
+        0.7958873288574099
+      ],
+      "ap": 0.13806843113796877
+    },
+    "Y_aux_pleural_thickening": {
+      "prevalence": 0.05243328100470958,
+      "n_pos": 167,
+      "auroc": 0.7051840652690643,
+      "auroc_ci": [
+        0.6660878768889168,
+        0.7448665354587166
+      ],
+      "ap": 0.11797943067531791
+    },
+    "Y_aux_interstitial_pattern": {
+      "prevalence": 0.04740973312401884,
+      "n_pos": 151,
+      "auroc": 0.7634382080352037,
+      "auroc_ci": [
+        0.7220292273712796,
+        0.80171567487492
+      ],
+      "ap": 0.17057928618447432
+    },
+    "Y_aux_alveolar_pattern": {
+      "prevalence": 0.043014128728414446,
+      "n_pos": 137,
+      "auroc": 0.7732508573289653,
+      "auroc_ci": [
+        0.7260553798866124,
+        0.8205097942341351
+      ],
+      "ap": 0.25625046441484745
+    },
+    "Y_aux_hemidiaphragm_elevation": {
+      "prevalence": 0.03579277864992151,
+      "n_pos": 114,
+      "auroc": 0.6627362936811256,
+      "auroc_ci": [
+        0.6123992576454805,
+        0.7119781020509963
+      ],
+      "ap": 0.06255002903819676
+    },
+    "Y_aux_fracture": {
+      "prevalence": 0.0326530612244898,
+      "n_pos": 104,
+      "auroc": 0.5578452300701571,
+      "auroc_ci": [
+        0.5021857819264294,
+        0.6133092968472493
+      ],
+      "ap": 0.047141525975166826
+    }
+  },
+  "core_operating_point": {
+    "brier": 0.0597055072917275,
+    "brier_prevalence": 0.06538340780099022,
+    "ece_equal_mass": 0.024243546097598257,
+    "ece_bins": [
+      319,
+      319,
+      319,
+      319,
+      319,
+      318,
+      318,
+      318,
+      318,
+      318
+    ],
+    "calibration_intercept_slope": [
+      -0.7874962678993659,
+      0.7071982968267353
+    ],
+    "tp": 85,
+    "fp": 153,
+    "fn": 139,
+    "tn": 2808,
+    "sensitivity": 0.3794642857142857,
+    "specificity": 0.9483282674772037,
+    "ppv": 0.35714285714285715,
+    "npv": 0.9528333898880217,
+    "f1": 0.36796536796536794,
+    "balanced_accuracy": 0.6638962765957447,
+    "d_model_positive_share": 0.07472527472527472
+  },
+  "core_by_projection": {
+    "PA": {
+      "n": 2973,
+      "n_pos": 149,
+      "auroc": 0.6897803106641063
+    },
+    "AP": {
+      "n": 38,
+      "n_pos": 9,
+      "auroc": 0.6973180076628352
+    },
+    "AP_HORIZONTAL": {
+      "n": 161,
+      "n_pos": 66,
+      "auroc": 0.6444976076555023
+    },
+    "UNKNOWN": {
+      "n": 13,
+      "n_pos": 0,
+      "auroc": null
+    }
+  },
+  "note": "cross-fitted held-out predictions; each fold's classifier, temperature and t_model were fitted without its held-out patients"
+}

@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-10-17T23:02:09.969317+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "convnext_tiny_seed17",
+  "container": "cxr-s05-convnext_tiny-s17",
+  "checkpoint": "ckpt-0000169.pt",
+  "sha256": "30c8bb480d70334b99742dcb4989dc2e5d39de3e0e90d0024af8337da27310d5",
+  "save_reason": "periodic",
+  "saved_utc": "2026-10-17T23:01:04Z",
+  "global_step": 169,
+  "total_steps": 8955,
+  "training_seconds": 902.1158405619996,
+  "sidecar_matches": true,
+  "progress_matches": true,
+  "cpu_deserialization_passed": true,
+  "identity_matches_running_fit": true,
+  "recipe_lock_verified": true,
+  "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+  "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+  "model_state_present": true,
+  "optimizer_state_present": true,
+  "rng_state_present": true,
+  "scheduler_step_matches": true,
+  "precision": "fp32",
+  "strict_fp32_verified": true,
+  "resume_state_note": "Verified checkpoint readability and stored state; did not interrupt or resume the live fit.",
+  "retained_verified_checkpoints": [
+    {
+      "file": "ckpt-0000000.pt",
+      "sha256": "18d4ab0491cf1b07f438b2c5d582d3918ff0f422f381d13ece7ac78b873c4d38",
+      "bytes": 111407183
+    },
+    {
+      "file": "ckpt-0000169.pt",
+      "sha256": "30c8bb480d70334b99742dcb4989dc2e5d39de3e0e90d0024af8337da27310d5",
+      "bytes": 334206923
+    }
+  ],
+  "checkpoint_drive_free_gib": 300.37,
+  "monitor": {
+    "id": "monitor-s05a-and-start-convnext",
+    "name": "Monitor ConvNeXt seed 17",
+    "status": "ACTIVE"
+  },
+  "source_freeze": "unchanged_until_both_S05a_fits_finish_and_pass",
+  "uploads": "blocked_until_HG-9"
+}

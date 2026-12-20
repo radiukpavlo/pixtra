@@ -1,0 +1,1068 @@
+# MIMIC/RSNA -> registry crosswalk: the configuration authority of kit K46 (amendment row A7-SCI-20261023-K46; SPEC 6.7,
+# 7.3, 7.5; integrator Q-XW-14). PI decision 2026-10-23, FINAL record sections 3-4 (coordination request
+# 20261023-1243_PI_decisions_interview_nonlinear_K46_K49_R04_W2b_FINAL.md, SHA-256 cc9f315d...6799); integrator
+# Q-XW-13 and Q-XW-14 (20261023_PI_1243_integrator_AMENDMENT_ROWS_and_Q3_Q6_XW13_XW14.md, SHA-256 5259fa2b...acbda).
+# Transcribed unchanged from K46_crosswalk_DECIDED_v3.yaml (authority.transcribed_from): every mapping, state map,
+# arithmetic rule, sensitivity and row with its status; the F3 condition-2 classes and the exclusions are the K46
+# row's own words. Read strictly by src/cxr_audit/stageio/mimic_crosswalk.py, which serializes this whole file into
+# the run-root snapshot that FROZEN.json binds (map other: mimic/MIMIC_CROSSWALK.json real,
+# mimic/SYNTHETIC_CROSSWALK.json synthetic). A real snapshot needs this file's exact SHA-256 in the reviewed table
+# stageio.mimic.APPROVED_CROSSWALK_CONFIGS (empty) and no PROVISIONAL row; it may be bound before activation, but real
+# S18 uses it only once activation is permitted: production CROSSWALK_BINDING stays None (PENDING_MIMIC_CROSSWALK).
+# Changes only through a dated row of protocol/amendments.md. HG-8 approved 2026-10-28.
+schema: cxr_audit.mimic_crosswalk/1
+status: DECIDED_NOT_ACTIVATED
+authority:
+  amendment: A7-SCI-20261023-K46
+  pi_record:
+    path: requests/20261023-1243_PI_decisions_interview_nonlinear_K46_K49_R04_W2b_FINAL.md
+    sha256: cc9f315d780377dd219e4522d5fae9066f50a8c7e1dac63e0f55bd6f567d6799
+    items: ['3.1', '3.2', '3.3', '3.4', '4.1', '4.2', '4.3', '4.4', '4.5']
+  integrator_record:
+    path: requests/20261023_PI_1243_integrator_AMENDMENT_ROWS_and_Q3_Q6_XW13_XW14.md
+    sha256: 5259fa2bae71f782d8e3b85fc899c790df98da86b92a0d4d8214a0f9dd7acbda
+    sections: ['Q-XW-13: binding-text alignment — decided', 'Q-XW-14: freeze closure — decided']
+  transcribed_from: {name: K46_crosswalk_DECIDED_v3.yaml, sha256: a76cd65a8aa4d81136bf8a79edf7f59a607afaf37d93d5a0e624a3c87db85552}
+  registry: {path: registry/semantic_registry.yaml, registry_version: 4.0.0, sha256: aae0a4aa18e9143e3b59741a0cf7646f6f025e7b882ebeec1fcb1795fb73ac31}
+activation:
+  real: {group: other, path: mimic/MIMIC_CROSSWALK.json, hold: PENDING_MIMIC_CROSSWALK}
+  synthetic: {group: other, path: mimic/SYNTHETIC_CROSSWALK.json, satisfies_real_membership: false}
+  rule: 'Reserving a location is not activating it: production `CROSSWALK_BINDING` stays None and `PENDING_MIMIC_CROSSWALK`
+    remains until exact reviewed code, approved amendment integration, actual frozen snapshot and every gate permit activation.'
+  provisional_rows_block_real_snapshot: true
+  approved_content: a real snapshot needs the SHA-256 of this file's exact bytes in the reviewed table stageio.mimic.APPROVED_CROSSWALK_CONFIGS,
+    mapped to the amendment (empty until reviewed)
+f3:
+  predicates: {condition_1: an F1/F2 ρ target under the D-F12 data-support gates (pending for every row), condition_2: 'harmonizable
+      to that dataset in the registry (D-F3a), decided by the classes below (FINAL 3.1)', condition_3: a supported evidence
+      source}
+  all_predicates_mandatory: true
+  condition_2:
+    recorded: eligible harmonization NOT_EXACT, SAME_ARITHMETIC, SAME_ALGORITHM, VIA_IMAGENOME, REFERENCE_FOR_*; COMPARATOR,
+      WEAK, COMPARATOR_ONLY excluded
+    eligible: [HARMONIZABLE_NOT_EXACT, HARMONIZABLE_SAME_ARITHMETIC, HARMONIZABLE_SAME_ALGORITHM, HARMONIZABLE_VIA_IMAGENOME*,
+      REFERENCE_FOR_*]
+    excluded: [HARMONIZABLE_COMPARATOR, HARMONIZABLE_WEAK, COMPARATOR_ONLY]
+  opacity_core: opacity_core reconstruction is an eligible candidate distinct from descriptive label compatibility
+  h6: unchanged
+  membership_decided: false
+exclusions:
+- id: condition_2_comparator_classes
+  rule: COMPARATOR, WEAK, COMPARATOR_ONLY excluded
+  rows: [XW-M-CX-03, XW-M-CX-04, XW-M-CX-05, XW-M-CX-06, XW-M-CX-08, XW-M-CX-09, XW-M-CX-10, XW-M-CX-11, XW-M-CX-13, XW-M-CX-14,
+    XW-M-IGS-03]
+- id: rsna_core_laterality
+  rule: RSNA core_left/right/bilateral unsupported/nonmembers
+  rows: [XW-R-07]
+  laterality_carried_by: [XW-R-CM-12]
+- id: gold_silver_coalescing
+  rule: gold agreement descriptive separately, never coalesced
+  rows: [XW-M-IGS-01, XW-M-IGA-01, XW-M-IGS-02, XW-M-IGA-02]
+- id: costophrenic_angle_blunting
+  rule: never costophrenic angle blunting
+  rows: [XW-M-IGS-12, XW-M-IGA-12]
+  arithmetic: [AR-IG-PE]
+- id: mimic_bilateral_and_zones
+  rule: Bilateral/zones unsupported
+  rows: [XW-M-IGS-04, XW-M-IGA-04, XW-M-IGS-05, XW-M-IGA-05, XW-M-IGS-06, XW-M-IGA-06, XW-M-IGS-07, XW-M-IGA-07, XW-M-IGS-08,
+    XW-M-IGA-08]
+  arithmetic: [AR-IG-ZONE]
+- id: imagenome_extra_sidecars
+  rule: No extra aux/device/E2C-only ImaGenome sidecar
+  rows: [XW-M-IGS-13, XW-M-IGA-13, XW-M-IGS-14, XW-M-IGA-14, XW-M-IGS-15, XW-M-IGA-15]
+- id: radiologist_test_set
+  rule: Radiologist -1 masked if present; other 13 columns excluded
+  rows: [XW-M-RAD-01, XW-M-RAD-02]
+- id: primary_no_finding_backfill
+  rule: primary no-backfill false unchanged
+  rows: [XW-M-CX-15, XW-M-NB-14]
+  state_maps: [SM-E2C]
+sources:
+  S01: {url: 'https://physionet.org/content/mimic-cxr-jpg/2.1.0/', title: MIMIC-CXR-JPG 2.1.0 (PhysioNet landing page),
+    version: '2.1.0, 2024-03-12, DOI 10.13026/jsn5-t979'}
+  S02: {url: 'https://arxiv.org/html/1901.07042v5', title: Johnson et al. MIMIC-CXR-JPG (arXiv 1901.07042v5), version: 'v5,
+      2019-11-14'}
+  S03: {url: 'https://physionet.org/content/mimic-cxr/2.1.0/', title: MIMIC-CXR 2.1.0 (PhysioNet landing page), version: '2.1.0,
+      2024-07-23, DOI 10.13026/4jqj-jw95'}
+  S04: {url: 'https://github.com/stanfordmlgroup/chexpert-labeler', title: 'CheXpert labeler (phrases/mention, phrases/unmention,
+      stages/aggregate.py)', version: 'master @ 44ddeb363149aa657296237f18b5472a73c1756f (2023-02-03), MIT'}
+  S05: {url: 'https://arxiv.org/html/1901.07031v1', title: Irvin et al. CheXpert (arXiv 1901.07031v1; AAAI 2019), version: 'v1,
+      2019-01-21'}
+  S06: {url: 'https://github.com/stanfordmlgroup/CheXbert', title: CheXbert README; Smit et al. EMNLP 2020, version: README
+      as served 2026-10-23}
+  S07: {url: 'https://physionet.org/content/chest-imagenome/1.0.0/', title: Chest ImaGenome 1.0.0 (PhysioNet landing page),
+    version: '1.0.0, 2021-07-13, DOI 10.13026/wv01-y230'}
+  S08: {url: 'https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/file/17e62166fc8586dfa4d1bc0e1742c08b-Paper-round2.pdf',
+    title: Wu et al. Chest ImaGenome Dataset for Clinical Reasoning (NeurIPS 2021 D&B), version: pp. 3-9 used}
+  S09: {url: 'https://arxiv.org/html/2108.00316v1', title: 'Wu et al. (arXiv 2108.00316v1), Supplementary Table 6', version: 'v1,
+      2021-07-31'}
+  S10: {url: 'https://physionet.org/content/ms-cxr/1.1.0/', title: MS-CXR 1.1.0 (PhysioNet landing page), version: '1.1.0,
+      2024-11-15, DOI 10.13026/9g2z-jg61'}
+  S11: {url: 'https://arxiv.org/html/2204.09817v4', title: Boecking et al. (ECCV 2022; arXiv 2204.09817v4), version: 'v4,
+      2022-07-21; first 100k characters read'}
+  S12: {url: 'https://physionet.org/content/chexmask-cxr-segmentation-data/1.0.0/', title: CheXmask Database 1.0.0 (PhysioNet
+      landing page), version: '1.0.0, 2025-01-22, DOI 10.13026/3705-zg36, CC BY 4.0'}
+  S13: {url: 'https://arxiv.org/html/2307.03293v4', title: 'Gaggion et al. CheXmask (arXiv 2307.03293v4; Sci Data 2024;11:511)',
+    version: 'v4, 2024-05-14'}
+  S14: {url: 'https://github.com/ngaggion/CheXmask-Database', title: CheXmask-Database README, version: README as served
+      2026-10-23}
+  S15: {url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8017407/', title: 'Shih et al. Radiol Artif Intell 2019;1(1):e180041',
+    version: PMC8017407}
+  S16: {url: 'https://www.rsna.org/rsnai/ai-image-challenge/rsna-pneumonia-detection-challenge-2018', title: RSNA Pneumonia
+      Detection Challenge 2018 page + Dataset Description PDF, version: PDF V1 02/07/2022}
+unavailable: {U1: Kaggle RSNA data tab (script-rendered; no text retrieved), U2: Nature publisher page for CheXmask (authorization
+    redirect not followed), U3: 'NeurIPS ImaGenome supplemental zip (not downloaded: file download needs permission)',
+  U4: 'ImaGenome ontology/hierarchy files, gold CSV/TXT columns, splits (credentialed)', U5: MS-CXR annotation box/sentence
+    keys (elided publicly; credentialed files), U6: MIMIC-CXR-JPG file listing (credentialed), U7: CheXbert LICENSE.pdf
+    (not needed)}
+state_maps:
+  SM-E2C:
+    '1.0': {state: OBSERVED, value: 1}
+    '0.0': {state: OBSERVED, value: 0}
+    '-1.0': {state: UNCERTAIN, value: null}
+    blank: {state: NOT_MENTIONED, value: null}
+    conflict: 'unreachable (aggregate.py collapses: positive > uncertain > negative)'
+    no_finding_backfill: false
+    no_finding_sensitivity: mimic_nofinding_negatives
+    sidecar: mimic/B_mimic.evidence.parquet keeps raw state
+  SM-Y:
+    '1.0': 1
+    '0.0': 0
+    '-1.0': {masked: true, state: UNCERTAIN}
+    blank: {masked: true, state: NOT_MENTIONED}
+    recode: never
+    no_finding_sensitivity: mimic_nofinding_negatives
+arithmetic:
+  R-IG: {status: DECIDED, decided_by: 'PI 2026-10-23, item 4.4', reading: 2, rule: 'report-level roll-up: last relation
+      per (object, attribute) for the study (S08 p. 8)', question: Q-XW-5}
+  AR-IG-SIDE:
+    status: DECIDED
+    decided_by: PI 2026-10-23, items 3.4, 4.4
+    questions: [Q-XW-4, Q-XW-5, Q-XW-6]
+    CORE_options:
+      N: [airspace opacity, consolidation, infiltration]
+      B: [lung opacity, airspace opacity, consolidation, infiltration]
+    CORE_chosen: N
+    CORE: [airspace opacity, consolidation, infiltration]
+    side_source: side is taken only from core-type findings (item 3.4)
+    LEFT_OBJ: [left lung, left upper lung zone, left mid lung zone, left lower lung zone, left apical zone, left hilar
+        structures, left costophrenic angle]
+    RIGHT_OBJ: [right lung, right upper lung zone, right mid lung zone, right lower lung zone, right apical zone, right
+        hilar structures, right costophrenic angle]
+    aligned_to: SPEC 6.3 L658 (observed only when every positive core finding has side; NOT_MENTIONED when some core finding
+      lacks side); per-object approximation accepted (item 4.4, reading 3; Q-XW-6)
+    rules: [core yes on an object outside LEFT_OBJ and RIGHT_OBJ (positive core finding without side) -> NOT_MENTIONED,
+      else core yes (no hedge) on LEFT_OBJ -> OBSERVED 1, else core yes with hedge on LEFT_OBJ -> UNCERTAIN, else core
+        yes only on RIGHT_OBJ -> OBSERVED 0, else core attributes present only with relation no -> NOT_APPLICABLE, else
+        -> NOT_MENTIONED]
+    symmetric_for: core_right
+    rules_status: rules 1-6 apply as drafted (item 4.4, reading 3)
+    caveat: how ImaGenome assigns bilateral phrases to the two lungs is not documented publicly (S09); no PI item addresses
+      it
+  AR-IG-PE:
+    status: DECIDED
+    decided_by: PI 2026-10-23, item 4.1
+    role: sidecar named descriptive comparator; never the B cell, which CheXpert fills
+    attribute: pleural effusion (any object)
+    rules: [yes (no hedge) -> OBSERVED 1, else yes with hedge -> UNCERTAIN, else no -> OBSERVED 0, else NOT_MENTIONED]
+    never_use: costophrenic angle blunting
+    questions: [Q-XW-3]
+    note: the state rules are the draft's; item 4.1 settles C5 and Q-XW-3
+  AR-IG-ZONE:
+    active: false
+    reason: registry block-B evidence mimic UNSUPPORTED (L128); PI D-F3a; no registry change (item 4.4, reading 1; Q-XW-1)
+    core_zone_upper: [left upper lung zone, right upper lung zone, left apical zone, right apical zone]
+    core_zone_middle: [left mid lung zone, right mid lung zone]
+    core_zone_lower: [left lower lung zone, right lower lung zone]
+    core_zone_hilar: [left hilar structures, right hilar structures]
+    costophrenic_angle: no zone (undocumented)
+sensitivities:
+  mimic_nofinding_negatives:
+    status: DECIDED
+    decided_by: PI 2026-10-23, item 4.3
+    question: Q-XW-8
+    role: named_sensitivity_only
+    chosen: 'Define it (Recommended): Sensitivity only: if CheXpert No Finding = 1.0, each blank E2C cell and a blank
+      opacity endpoint become an observed 0. Uncertain and explicit values stay unchanged. The primary contract is unchanged.'
+    arithmetic_verbatim: ['In the named sensitivity only, for a study whose CheXpert `No Finding` is `1.0`, every blank
+        (`NOT_MENTIONED`) E2C cell becomes `OBSERVED` 0, and a blank `Y_mimic_report_opacity` becomes 0.', '`-1.0` and
+        explicit `1.0`/`0.0` values are unchanged.', 'The primary contract (registry L41–43; `configs/cohorts.yaml` `no_finding_backfills_negatives:
+        false`) is unchanged.']
+    condition: {vocab: mimic_chexpert, column: No Finding, value: '1.0', other_studies: unchanged}
+    transforms:
+    - applies_to: 'every blank E2C cell (the MIMIC B cells that CheXpert fills, item 4.1: opacity_core and the 10 E2C
+        comparators)'
+      from: {raw: blank, state: NOT_MENTIONED, value: null}
+      to: {state: OBSERVED, value: 0}
+    - applies_to: Y_mimic_report_opacity
+      from: {raw: blank, masked: true, state: NOT_MENTIONED}
+      to: {value: 0, masked: false}
+    unchanged: {'-1.0': UNCERTAIN in the cell; masked in Y, '1.0': explicit value kept, '0.0': explicit value kept}
+    primary_contract_unchanged:
+      registry: {path: registry/semantic_registry.yaml, lines: L41-43, key: negative_policies.mimic_primary, name: report_state_only}
+      cohorts: {path: configs/cohorts.yaml, line: L44, key: mimic.no_finding_backfills_negatives, value: false}
+    citation_check: registry L41-43 and configs/cohorts.yaml L44 verified read-only in __PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-stream3 on 2026-10-23
+      (configs/cohorts.yaml SHA-256 db14f2e376283cc39967c44e0532f1564857786a6bb259820bd8f7a04d1ba7fc); the record's line
+      reference and key are correct
+rows:
+- id: XW-M-CX-01
+  vocab: mimic_chexpert
+  source: Lung Opacity
+  target: {kind: label_table, name: Y_mimic_report_opacity}
+  status: MAPPED
+  map: SM-Y
+  registry: [L878-880]
+  spec: [3.1 L336, 7.3 L810]
+  cite: [S01, S05, S02]
+  confidence: high
+  f3: not a B feature; label compatibility descriptive (D-F3e)
+- id: XW-M-CX-02
+  vocab: mimic_chexpert
+  source: Lung Opacity
+  target: {kind: feature, name: opacity_core}
+  tier: E2C_REPORT_NLP
+  status: MAPPED
+  map: SM-E2C
+  harmonization: HARMONIZABLE_NOT_EXACT
+  registry: [L193, L194, L195]
+  spec: [3.1 L336, 6.2 L632, 6.7 L715]
+  cite: [S01, S04]
+  confidence: medium
+  flags: [C8]
+  f3: {c2: 'met: HARMONIZABLE_NOT_EXACT counts (item 3.1)', c3: met, c1: pending, candidate: true, transport: 'reconstruction
+      transport (rho on external rows) is an F3 member candidate, separate from the D-F3e label-compatibility check (item
+      3.1; settles Q-F3-2)'}
+- id: XW-M-CX-03
+  vocab: mimic_chexpert
+  source: Atelectasis
+  target: {kind: feature, name: atelectasis}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L259, L260]
+  cite: [S01, S04]
+  confidence: medium-high
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-04
+  vocab: mimic_chexpert
+  source: Cardiomegaly
+  target: {kind: feature, name: cardiomegaly}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L268, L269, L270]
+  cite: [S01, S04]
+  confidence: medium
+  note: chf/heart failure adds uncertain (aggregate.py)
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-05
+  vocab: mimic_chexpert
+  source: Consolidation
+  target: {kind: feature, name: consolidation}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L217, L218]
+  cite: [S01, S04, S02]
+  confidence: high
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-06
+  vocab: mimic_chexpert
+  source: Edema
+  target: {kind: feature, name: edema}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: COMPARATOR_ONLY
+  registry: [L298, L299, L300]
+  cite: [S01, S04]
+  confidence: medium
+  f3: {c2: 'not met: COMPARATOR_ONLY does not count (item 3.1)', c3: met, c1: expected to fail (registry L298/L300), candidate: false}
+- id: XW-M-CX-07
+  vocab: mimic_chexpert
+  source: Enlarged Cardiomediastinum
+  status: NOT_A_MEMBER
+  reason: no registry slot; not merged into cardiomegaly
+  cite: [S01, S04]
+- id: XW-M-CX-08
+  vocab: mimic_chexpert
+  source: Fracture
+  target: {kind: feature, name: fracture}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L328, L329]
+  cite: [S01, S04]
+  confidence: high
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-09
+  vocab: mimic_chexpert
+  source: Lung Lesion
+  target: {kind: feature, name: nodule}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_WEAK
+  registry: [L309, L310]
+  cite: [S01, S04]
+  confidence: low
+  f3: {c2: 'not met: HARMONIZABLE_WEAK does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-10
+  vocab: mimic_chexpert
+  source: Pleural Effusion
+  target: {kind: feature, name: pleural_effusion}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: [C10, C5]
+  effect: CheXpert (E2C) fills the B cell; the ImaGenome pleural effusion attribute is kept in the sidecar as a named
+    descriptive comparator (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L249, L250, L251]
+  cite: [S01, S04]
+  confidence: high
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-11
+  vocab: mimic_chexpert
+  source: Pleural Other
+  target: {kind: feature, name: pleural_thickening}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_WEAK
+  registry: [L319, L320]
+  cite: [S01, S04]
+  confidence: low
+  f3: {c2: 'not met: HARMONIZABLE_WEAK does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-12
+  vocab: mimic_chexpert
+  source: Pneumonia
+  status: NOT_A_MEMBER
+  reason: etiology_pneumonia reserved (never a radiographic feature); never populated; not folded into opacity_core
+  registry: [L851, L867]
+  spec: [6.6 L707]
+  cite: [S01, S04]
+- id: XW-M-CX-13
+  vocab: mimic_chexpert
+  source: Pneumothorax
+  target: {kind: feature, name: pneumothorax}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L279, L280, L281]
+  cite: [S01, S04]
+  confidence: high
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-14
+  vocab: mimic_chexpert
+  source: Support Devices
+  target: {kind: feature, name: support_devices_any}
+  tier: E2C_REPORT_NLP
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: C10
+  effect: CheXpert fills the B cell (item 4.1)
+  map: SM-E2C
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L339, L340, L341]
+  cite: [S01, S04]
+  confidence: low-medium
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-CX-15
+  vocab: mimic_chexpert
+  source: No Finding
+  status: NOT_A_MEMBER
+  reason: no backfill in the primary contract (registry L41-43); named sensitivity mimic_nofinding_negatives defined by
+    item 4.3 (see sensitivities)
+  cite: [S01, S04]
+- id: XW-M-NB-01
+  vocab: mimic_negbio
+  source: Lung Opacity
+  target: {kind: sidecar, name: opacity_core}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-02
+  vocab: mimic_negbio
+  source: Atelectasis
+  target: {kind: sidecar, name: atelectasis}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-03
+  vocab: mimic_negbio
+  source: Cardiomegaly
+  target: {kind: sidecar, name: cardiomegaly}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-04
+  vocab: mimic_negbio
+  source: Consolidation
+  target: {kind: sidecar, name: consolidation}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-05
+  vocab: mimic_negbio
+  source: Edema
+  target: {kind: sidecar, name: edema}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-06
+  vocab: mimic_negbio
+  source: Fracture
+  target: {kind: sidecar, name: fracture}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-07
+  vocab: mimic_negbio
+  source: Lung Lesion
+  target: {kind: sidecar, name: nodule}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-08
+  vocab: mimic_negbio
+  source: Pleural Effusion
+  target: {kind: sidecar, name: pleural_effusion}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-09
+  vocab: mimic_negbio
+  source: Pleural Other
+  target: {kind: sidecar, name: pleural_thickening}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-10
+  vocab: mimic_negbio
+  source: Pneumothorax
+  target: {kind: sidecar, name: pneumothorax}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- id: XW-M-NB-11
+  vocab: mimic_negbio
+  source: Support Devices
+  target: {kind: sidecar, name: support_devices_any}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.1
+  why: [C10, Q-XW-2]
+  effect: sidecar only; reported as a named descriptive comparator (item 4.1)
+  map: SM-E2C
+  cite: [S01, S02]
+- {id: XW-M-NB-12, vocab: mimic_negbio, source: Enlarged Cardiomediastinum, status: NOT_A_MEMBER, reason: no registry
+    slot}
+- {id: XW-M-NB-13, vocab: mimic_negbio, source: Pneumonia, status: NOT_A_MEMBER, reason: etiology_pneumonia reserved}
+- {id: XW-M-NB-14, vocab: mimic_negbio, source: No Finding, status: NOT_A_MEMBER, reason: no backfill}
+- id: XW-M-RAD-01
+  vocab: mimic_test_set_labeled
+  source: Lung Opacity
+  target: {kind: label_table, name: Y_mimic_radiologist_opacity}
+  status: DECIDED
+  decided_by: PI 2026-10-23, item 4.4
+  why: -1.0 handling not fixed by project text (mimic.json L12 and SPEC 7.3 L806 give blank/1.0/0.0; S01 lists -1.0);
+    C4; Q-XW-9
+  map: SM-Y (-1.0 masked if present; item 4.4, reading 5)
+  integrator: 'mimic.json test-set encoding text: decided by the integrator (Q-XW-13): the parser permits blank/1.0/0.0
+    and masks -1.0 if present, verified on mount'
+  scope: official test split intersecting the sample
+  registry: [L881]
+  spec: [4.3 L493, 6.5 L703]
+  cite: [S01, S02]
+  confidence: medium
+  flags: [C4]
+- {id: XW-M-RAD-02, vocab: mimic_test_set_labeled, source: 13 non-opacity columns, status: NOT_A_MEMBER, reason: no registry
+    tier or slot for radiologist report labels in B, question: Q-XW-9, decision: 'the other 13 columns have no role (item
+    4.4, reading 5)'}
+- id: XW-M-CB-01
+  vocab: chexbert
+  source: all 14 observations
+  status: NOT_A_MEMBER
+  reason: no released MIMIC CheXbert label file; producing one needs report text; E2C names CheXpert or NegBio only
+  cite: [S06, S01, S03, S10]
+- id: XW-M-IGS-01
+  vocab: imagenome_silver
+  tier: E2B_SCENEGRAPH_SILVER
+  source: CORE attributes on LEFT_OBJ
+  target: {kind: feature, name: core_left}
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 3.3, 3.4, 4.4
+  why: [C7, Q-XW-4, Q-XW-5, Q-XW-6]
+  effect: CORE = option N (item 3.4); R-IG and AR-IG-SIDE rules 1-6 as drafted (item 4.4); silver fills the member's cell
+    on every image (item 3.3)
+  map: AR-IG-SIDE
+  harmonization: HARMONIZABLE_VIA_IMAGENOME_LEFT_LUNG
+  registry: [L484, L486, L487]
+  spec: [6.3 L658, 6.7 L719, 7.3 L810]
+  cite: [S07, S08, S09]
+  confidence: medium-low
+  flags: [C6]
+  f3: {c2: 'met: HARMONIZABLE_VIA_IMAGENOME_LEFT_LUNG counts (VIA_IMAGENOME, item 3.1)', c3: met, c1: pending, candidate: true,
+    member_tier: 'silver on every image, one tier, nothing coalesced; gold agreement descriptive on the gold subset (item
+      3.3)'}
+- id: XW-M-IGS-02
+  vocab: imagenome_silver
+  tier: E2B_SCENEGRAPH_SILVER
+  source: CORE attributes on RIGHT_OBJ
+  target: {kind: feature, name: core_right}
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 3.3, 3.4, 4.4
+  why: [C7, Q-XW-4, Q-XW-5, Q-XW-6]
+  effect: CORE = option N (item 3.4); R-IG and AR-IG-SIDE rules 1-6 as drafted (item 4.4); silver fills the member's cell
+    on every image (item 3.3)
+  map: AR-IG-SIDE
+  harmonization: HARMONIZABLE_VIA_IMAGENOME_RIGHT_LUNG
+  registry: [L497, L498]
+  cite: [S07, S08, S09]
+  confidence: medium-low
+  flags: [C6]
+  f3: {c2: 'met: HARMONIZABLE_VIA_IMAGENOME_RIGHT_LUNG counts (VIA_IMAGENOME, item 3.1)', c3: met, c1: pending, candidate: true,
+    member_tier: 'silver on every image, one tier, nothing coalesced; gold agreement descriptive on the gold subset (item
+      3.3)'}
+- id: XW-M-IGS-03
+  vocab: imagenome_silver
+  tier: E2B_SCENEGRAPH_SILVER
+  source: pleural effusion
+  target: {kind: sidecar, name: pleural_effusion, output: named descriptive comparator}
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.1
+  why: [C5, C10, Q-XW-3]
+  effect: sidecar only; never the B cell, which CheXpert fills (item 4.1)
+  map: AR-IG-PE
+  harmonization: HARMONIZABLE_COMPARATOR
+  registry: [L249, L250, L251]
+  cite: [S09]
+  confidence: medium
+  f3: {c2: 'not met: HARMONIZABLE_COMPARATOR does not count (item 3.1)', c3: met, c1: pending, candidate: false}
+- id: XW-M-IGS-04
+  vocab: imagenome_silver
+  source: derived left and right
+  target_considered: core_bilateral
+  status: NOT_A_MEMBER
+  reason: evidence mimic UNSUPPORTED inherited (L128) vs harmonization L508; PI D-F3a
+  flags: [C1]
+  decision: stays UNSUPPORTED; no registry change (item 4.4, reading 1)
+- id: XW-M-IGS-05
+  vocab: imagenome_silver
+  source: upper and apical zones
+  target_considered: core_zone_upper
+  status: NOT_A_MEMBER
+  reason: evidence UNSUPPORTED (L128) vs harmonization L516; PI D-F3a; AR-IG-ZONE inactive
+  flags: [C1]
+  decision: stays UNSUPPORTED; no registry change (item 4.4, reading 1)
+- id: XW-M-IGS-06
+  vocab: imagenome_silver
+  source: mid zones
+  target_considered: core_zone_middle
+  status: NOT_A_MEMBER
+  reason: as IGS-05 (L524)
+  flags: [C1]
+  decision: stays UNSUPPORTED; no registry change (item 4.4, reading 1)
+- id: XW-M-IGS-07
+  vocab: imagenome_silver
+  source: lower zones
+  target_considered: core_zone_lower
+  status: NOT_A_MEMBER
+  reason: as IGS-05 (L532)
+  flags: [C1]
+  decision: stays UNSUPPORTED; no registry change (item 4.4, reading 1)
+- id: XW-M-IGS-08
+  vocab: imagenome_silver
+  source: hilar structures
+  target_considered: core_zone_hilar
+  status: NOT_A_MEMBER
+  reason: as IGS-05 (L540)
+  flags: [C1]
+  decision: stays UNSUPPORTED; no registry change (item 4.4, reading 1)
+- {id: XW-M-IGS-09, vocab: imagenome_silver, source: zones, target_considered: core_zone_count, status: NOT_A_MEMBER,
+  reason: 'block-B UNSUPPORTED (L128, L137)'}
+- {id: XW-M-IGS-10, vocab: imagenome_silver, source: (no lobe objects), target_considered: core_lobe_*, status: NOT_A_MEMBER,
+  reason: no lobe objects (S07 Table 4; S09); registry UNSUPPORTED}
+- {id: XW-M-IGS-11, vocab: imagenome_silver, source: (no distribution attribute), target_considered: core_focal/multifocal/diffuse/central/peripheral,
+  status: NOT_A_MEMBER, reason: no exact attribute (SPEC 6.7 L721)}
+- {id: XW-M-IGS-12, vocab: imagenome_silver, source: costophrenic angle blunting, status: NOT_A_MEMBER, reason: not an
+    effusion reference (registry L251)}
+- id: XW-M-IGS-13
+  vocab: imagenome_silver
+  source: [consolidation, atelectasis, linear/patchy atelectasis, lobar/segmental collapse, enlarged cardiac silhouette,
+    pneumothorax, hydropneumothorax, pulmonary edema/hazy opacity, lung lesion, mass/nodule (not otherwise specified),
+    multiple masses/nodules, calcified nodule, rib fracture, clavicle fracture, spinal fracture, pleural/parenchymal scarring,
+    lung opacity, airspace opacity, infiltration]
+  status: NOT_A_MEMBER
+  reason: registry lists only E2C for these MIMIC features; core terms used only as laterality evidence
+  question: Q-XW-7
+  decision: no extra ImaGenome sidecar (item 4.4, reading 4)
+- id: XW-M-IGS-14
+  vocab: imagenome_silver
+  source: [scoliosis, spinal degenerative changes, hernia, bronchiectasis, goiter, elevated hemidiaphragm, diaphragmatic
+      eventration (benign), hyperaeration, tortuous aorta, vascular calcification, increased reticular markings/ild pattern,
+    interstitial lung disease, enlarged hilum]
+  status: NOT_A_MEMBER
+  reason: matching registry features MIMIC UNSUPPORTED; sidecar candidates only (SPEC 6.2 L648)
+  question: Q-XW-7
+  decision: no extra ImaGenome sidecar (item 4.4, reading 4)
+- {id: XW-M-IGS-15, vocab: imagenome_silver, source: tubesandlines (12) and devices (5), status: NOT_A_MEMBER, reason: device_*
+    MIMIC UNSUPPORTED; support_devices_any E2C only, question: Q-XW-7, decision: 'no extra ImaGenome sidecar (item 4.4,
+    reading 4)'}
+- {id: XW-M-IGS-16, vocab: imagenome_silver, source: disease (10) incl. pneumonia, status: NOT_A_MEMBER, reason: pneumonia
+    -> reserved etiology_pneumonia; others no slot}
+- {id: XW-M-IGS-17, vocab: imagenome_silver, source: nlp normal/abnormal, status: NOT_A_MEMBER, reason: would backfill
+    negatives (registry L41-43)}
+- {id: XW-M-IGS-18, vocab: imagenome_silver, source: technicalassessment (5), status: NOT_A_MEMBER, reason: no slot}
+- {id: XW-M-IGS-19, vocab: imagenome_silver, source: 'texture cues, comparison relations, temporal cues', status: NOT_A_MEMBER,
+  reason: no slot; priors never inputs}
+- id: XW-M-IGS-20
+  vocab: imagenome_silver
+  source: [vascular congestion, vascular redistribution, mediastinal displacement, mediastinal widening, pneumomediastinum,
+    superior mediastinal mass/enlargement, cyst/bullae, sub-diaphragmatic air, subcutaneous air, shoulder osteoarthritis,
+    bone lesion]
+  status: NOT_A_MEMBER
+  reason: no slot
+- {id: XW-M-IGS-21, vocab: imagenome_silver, source: 24 non-lung objects, status: NOT_A_MEMBER, reason: no lung side or
+    zone}
+- {id: XW-M-IGS-22, vocab: imagenome_silver, source: object bounding boxes, status: NOT_A_MEMBER, reason: 'not an opacity-extent
+    reference (SPEC 4.2 L480, 6.1 L620); blocks C/D MIMIC UNSUPPORTED'}
+- {id: XW-M-IGA-01, mirror_of: XW-M-IGS-01, vocab: imagenome_gold, tier: E2A_SCENEGRAPH_GOLD, status: DECIDED, decided_by: 'PI
+    2026-10-23, items 3.1, 3.3, 3.4, 4.4', role: descriptive gold agreement on whatever gold subset exists; not the member's
+    cell (item 3.3), coverage: first study of 500 gold patients only; intersection with sample unknown}
+- {id: XW-M-IGA-02, mirror_of: XW-M-IGS-02, vocab: imagenome_gold, tier: E2A_SCENEGRAPH_GOLD, status: DECIDED, decided_by: 'PI
+    2026-10-23, items 3.1, 3.3, 3.4, 4.4', role: descriptive gold agreement on whatever gold subset exists; not the member's
+    cell (item 3.3)}
+- {id: XW-M-IGA-03, mirror_of: XW-M-IGS-03, vocab: imagenome_gold, tier: E2A_SCENEGRAPH_GOLD, status: DECIDED, decided_by: 'PI
+    2026-10-23, items 3.1, 4.1', role: sidecar named descriptive comparator; never the B cell (item 4.1)}
+- {id: XW-M-IGA-04, mirror_of: XW-M-IGS-04, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-05, mirror_of: XW-M-IGS-05, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-06, mirror_of: XW-M-IGS-06, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-07, mirror_of: XW-M-IGS-07, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-08, mirror_of: XW-M-IGS-08, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-09, mirror_of: XW-M-IGS-09, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-10, mirror_of: XW-M-IGS-10, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-11, mirror_of: XW-M-IGS-11, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-12, mirror_of: XW-M-IGS-12, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-13, mirror_of: XW-M-IGS-13, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-14, mirror_of: XW-M-IGS-14, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-15, mirror_of: XW-M-IGS-15, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-16, mirror_of: XW-M-IGS-16, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-17, mirror_of: XW-M-IGS-17, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-18, mirror_of: XW-M-IGS-18, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-19, mirror_of: XW-M-IGS-19, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-20, mirror_of: XW-M-IGS-20, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-21, mirror_of: XW-M-IGS-21, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- {id: XW-M-IGA-22, mirror_of: XW-M-IGS-22, vocab: imagenome_gold, status: NOT_A_MEMBER}
+- id: XW-M-MS-01
+  vocab: ms_cxr
+  source: Pneumonia
+  target: {kind: stratum, name: mimic_mscxr_selected_positive, output: 'external report part (e), descriptive'}
+  status: MAPPED
+  rule: whitelisted; after frame verification; dedupe by box identity keeping all phrase ids; never box_n=0, negatives
+    or whole-image extent; denominator = every planned MS-CXR image (Topic 13 Q9)
+  binding: mimic.json ms_cxr_category_whitelist
+  spec: [4.3 L493, 7.3 L810, 12.2 L1495]
+  registry: [L84]
+  cite: [S10]
+  f3: not a member (D-F3e)
+- id: XW-M-MS-02
+  vocab: ms_cxr
+  source: Consolidation
+  target: {kind: stratum, name: mimic_mscxr_selected_positive}
+  status: MAPPED
+  rule: as XW-M-MS-01
+  cite: [S10]
+- id: XW-M-MS-03
+  vocab: ms_cxr
+  source: Lung opacity
+  target: {kind: stratum, name: mimic_mscxr_selected_positive}
+  status: MAPPED
+  rule: as XW-M-MS-01
+  cite: [S10]
+- {id: XW-M-MS-04, vocab: ms_cxr, source: Atelectasis, status: NOT_A_MEMBER, reason: not whitelisted}
+- {id: XW-M-MS-05, vocab: ms_cxr, source: Cardiomegaly, status: NOT_A_MEMBER, reason: not whitelisted}
+- {id: XW-M-MS-06, vocab: ms_cxr, source: Edema, status: NOT_A_MEMBER, reason: not whitelisted}
+- {id: XW-M-MS-07, vocab: ms_cxr, source: Pleural effusion, status: NOT_A_MEMBER, reason: not whitelisted}
+- {id: XW-M-MS-08, vocab: ms_cxr, source: Pneumothorax, status: NOT_A_MEMBER, reason: not whitelisted}
+- {id: XW-M-MS-09, vocab: ms_cxr, source: MS-CXR boxes as block-C geometry, status: NOT_A_MEMBER, reason: 'SPEC 7.3 L810;
+    registry block C mimic UNSUPPORTED (L147, L157)', note: frame verify_on_mount; may only block the stratum (SPEC 4.4
+    L509)}
+- id: XW-M-CM-01
+  vocab: chexmask_mimic
+  source: record exists
+  target: {kind: metadata, name: mask_available}
+  status: MAPPED
+  registry: [L93]
+  spec: [7.5 item 1 L836]
+  cite: [S12]
+- id: XW-M-CM-02
+  vocab: chexmask_mimic
+  source: Dice RCA (Mean)
+  target: {kind: metadata, name: mask_dice_rca_mean}
+  status: MAPPED
+  registry: [L94]
+  cite: [S12, S13]
+- id: XW-M-CM-03
+  vocab: chexmask_mimic
+  source: Dice RCA (Mean)
+  target: {kind: metadata, name: mask_qc_pass}
+  status: MAPPED
+  rule: mask_available and mask_dice_rca_mean >= 0.70
+  registry: [L95]
+  cite: [S12, S13]
+  flags: [C13]
+- id: XW-M-CM-04
+  vocab: chexmask_mimic
+  source: Height, Width
+  target: {kind: qc, name: MASK_DIMENSION_MISMATCH}
+  status: MAPPED
+  spec: [7.5 item 2 L837]
+  cite: [S12]
+- id: XW-M-CM-05
+  vocab: chexmask_mimic
+  source: Left Lung + Right Lung
+  target: {kind: feature, name: mask_lung_area_fraction}
+  tier: E3M_MASK_GEOMETRY
+  status: MAPPED
+  rule: area(L)/(W*H); OBSERVED iff mask_qc_pass else QC_BLOCKED
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  registry: [L708, L710, L711, L712]
+  spec: [6.7 L718, 7.5 L836-842]
+  cite: [S12, S13]
+  confidence: high
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending (block-D secondary), candidate: true}
+- id: XW-M-CM-06
+  vocab: chexmask_mimic
+  source: Heart + lung union
+  target: {kind: metadata, name: mask_ctr_proxy}
+  status: MAPPED
+  rule: max heart-mask row width / max lung-union row width
+  registry: [L96]
+  spec: [7.5 item 7 L842]
+  cite: [S12, S13]
+  f3: never (D-F3a)
+  flags: [C2]
+  integrator: 'SPEC 6.7 L718 wording: decided by the integrator (Q-XW-13): metadata only, never a B feature, reconstruction
+    target or F3 member'
+- {id: XW-M-CM-07, vocab: chexmask_mimic, source: Dice RCA (Max), status: NOT_A_MEMBER, reason: no slot; registry uses
+    mean}
+- {id: XW-M-CM-08, vocab: chexmask_mimic, source: Landmarks, status: NOT_A_MEMBER, reason: no slot}
+- {id: XW-M-CM-09, vocab: chexmask_mimic, source: masks x boxes, target_considered: 13 box-dependent block-D features,
+  status: NOT_A_MEMBER, reason: 'block-D mimic UNSUPPORTED (L167, L177, L799, L812, L825); SPEC 7.5 item 8 L843'}
+- id: XW-R-CM-01
+  vocab: chexmask_rsna
+  source: record exists
+  target: {kind: metadata, name: mask_available}
+  status: MAPPED
+  cite: [S12]
+- id: XW-R-CM-02
+  vocab: chexmask_rsna
+  source: Dice RCA (Mean)
+  target: {kind: metadata, name: mask_dice_rca_mean}
+  status: MAPPED
+  cite: [S12, S13]
+- id: XW-R-CM-03
+  vocab: chexmask_rsna
+  source: Dice RCA (Mean)
+  target: {kind: metadata, name: mask_qc_pass}
+  status: MAPPED
+  cite: [S12, S13]
+  flags: [C13]
+- id: XW-R-CM-04
+  vocab: chexmask_rsna
+  source: Height, Width
+  target: {kind: qc, name: MASK_DIMENSION_MISMATCH}
+  status: MAPPED
+  cite: [S12]
+- id: XW-R-CM-05
+  vocab: chexmask_rsna
+  source: Heart + lung union
+  target: {kind: metadata, name: mask_ctr_proxy}
+  status: MAPPED
+  f3: never
+  flags: [C2]
+- id: XW-R-CM-06
+  vocab: chexmask_rsna
+  source: Left Lung + Right Lung
+  target: {kind: feature, name: mask_lung_area_fraction}
+  tier: E3M_MASK_GEOMETRY
+  status: MAPPED
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  registry: [L712]
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-07
+  vocab: chexmask_rsna
+  source: Lung Opacity boxes and lung union
+  target: {kind: feature, name: mask_opacity_lung_fraction}
+  tier: E3M_MASK_GEOMETRY
+  status: MAPPED
+  rule: area(U_box & L)/area(L)
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  registry: [L167, L177]
+  cite: [S12, S15]
+  confidence: medium
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-08
+  vocab: chexmask_rsna
+  source: boxes and six mask zones
+  target: {kind: feature, name: mask_zone_count}
+  tier: E3M_MASK_GEOMETRY
+  status: MAPPED
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  rule: count of zones with fraction >= 0.10 (side-independent)
+  registry: [L775-787]
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-09
+  vocab: chexmask_rsna
+  source: boxes and both lung masks
+  target: {kind: feature, name: mask_box_bilateral}
+  tier: E3M_MASK_GEOMETRY
+  status: MAPPED
+  harmonization: REFERENCE_FOR_core_bilateral
+  registry: [L813-825]
+  f3: {c2: 'met: REFERENCE_FOR_* counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-10
+  vocab: chexmask_rsna
+  source: boxes and Left Lung / Right Lung
+  target:
+    kind: feature
+    name: [mask_opacity_lung_fraction_left, mask_opacity_lung_fraction_right]
+  tier: E3M_MASK_GEOMETRY
+  status: DECIDED
+  decided_by: 'integrator Q-XW-13 (section ''Q-XW-13: binding-text alignment — decided'') with the PI routing, FINAL section
+    6: ''K46: update the draft and YAML to sections 3–4, so that PROVISIONAL rows become decided rows'' (version 3, Stream
+    3 lead''s instruction)'
+  why: C9
+  orientation_condition: 'fail-closed, per image: an image''s cells are computed only when the project''s orientation
+    contract (patient-left) is verified for that image by its per-image checks and archived S01 landmark cases (Q-XW-13);
+    missing or contradictory orientation evidence keeps them blocked (Q-XW-13: ''Missing or contradictory orientation
+    evidence keeps side flags blocked''); ''A failure blocks the cells and never swaps sides.'' (draft rule); Q-XW-13
+    ''neither authenticates the mask release nor accepts the existing heart-centroid heuristic as sufficient evidence
+    for every image'''
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  registry: [L720-731, L177]
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-11
+  vocab: chexmask_rsna
+  source: boxes and per-side mask zones
+  target:
+    kind: feature
+    name: [mask_zone_frac_ru, mask_zone_frac_rm, mask_zone_frac_rl, mask_zone_frac_lu, mask_zone_frac_lm, mask_zone_frac_ll]
+  tier: E3M_MASK_GEOMETRY
+  status: DECIDED
+  decided_by: 'integrator Q-XW-13 (section ''Q-XW-13: binding-text alignment — decided'') with the PI routing, FINAL section
+    6: ''K46: update the draft and YAML to sections 3–4, so that PROVISIONAL rows become decided rows'' (version 3, Stream
+    3 lead''s instruction)'
+  why: C9
+  orientation_condition: 'fail-closed, per image: an image''s cells are computed only when the project''s orientation
+    contract (patient-left) is verified for that image by its per-image checks and archived S01 landmark cases (Q-XW-13);
+    missing or contradictory orientation evidence keeps them blocked (Q-XW-13: ''Missing or contradictory orientation
+    evidence keeps side flags blocked''); ''A failure blocks the cells and never swaps sides.'' (draft rule); Q-XW-13
+    ''neither authenticates the mask release nor accepts the existing heart-centroid heuristic as sufficient evidence
+    for every image'''
+  harmonization: HARMONIZABLE_SAME_ALGORITHM
+  registry: [L177]
+  spec: [7.5 item 5 L840]
+  f3: {c2: 'met: HARMONIZABLE_SAME_ALGORITHM counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-CM-12
+  vocab: chexmask_rsna
+  source: boxes and Left Lung / Right Lung
+  target:
+    kind: feature
+    name: [mask_box_side_left, mask_box_side_right]
+  tier: E3M_MASK_GEOMETRY
+  status: DECIDED
+  decided_by: 'integrator Q-XW-13 (section ''Q-XW-13: binding-text alignment — decided'') with the PI routing, FINAL section
+    6: ''K46: update the draft and YAML to sections 3–4, so that PROVISIONAL rows become decided rows'' (version 3, Stream
+    3 lead''s instruction)'
+  why: C9
+  orientation_condition: 'fail-closed, per image: an image''s cells are computed only when the project''s orientation
+    contract (patient-left) is verified for that image by its per-image checks and archived S01 landmark cases (Q-XW-13);
+    missing or contradictory orientation evidence keeps them blocked (Q-XW-13: ''Missing or contradictory orientation
+    evidence keeps side flags blocked''); ''A failure blocks the cells and never swaps sides.'' (draft rule); Q-XW-13
+    ''neither authenticates the mask release nor accepts the existing heart-centroid heuristic as sufficient evidence
+    for every image'''
+  harmonization: REFERENCE_FOR_core_left / REFERENCE_FOR_core_right
+  registry: [L788-812]
+  f3: {c2: 'met: REFERENCE_FOR_* counts (item 3.1)', c3: met, c1: pending, candidate: true, laterality: the mask_box_side_*
+      features carry RSNA laterality and are members if they are F1/F2 targets (item 3.2)}
+  flags: [C3]
+- {id: XW-R-CM-13, vocab: chexmask_rsna, source: Dice RCA (Max), status: NOT_A_MEMBER, reason: no slot}
+- {id: XW-R-CM-14, vocab: chexmask_rsna, source: Landmarks, status: NOT_A_MEMBER, reason: no slot}
+- id: XW-R-01
+  vocab: rsna
+  source: Target (Lung Opacity box presence, Calculated group)
+  target: {kind: label_table, name: Y_rsna_possible_opacity}
+  status: MAPPED
+  rule: 1 iff >= 1 Lung Opacity box; 0 requires no box
+  registry: [L875-877]
+  spec: [3.1 L336, 7.3 L799]
+  binding: rsna.json target_rule
+  cite: [S15]
+  confidence: high
+  unavailable: [U1]
+- id: XW-R-02
+  vocab: rsna
+  source: Target
+  target: {kind: feature, name: opacity_core}
+  tier: E1_EXISTING_READER
+  status: DECIDED
+  decided_by: PI 2026-10-23, items 3.1, 4.2
+  why: treatment of Target 0 with source class 'No Lung Opacity / Not Normal' open (Q-XW-10)
+  rule: Target 1 -> OBSERVED 1; Target 0 -> OBSERVED 0 for both source classes (item 4.2); no UNCERTAIN
+  effect: source class reported as a descriptive stratum; the full RSNA set is kept (item 4.2)
+  harmonization: HARMONIZABLE_NOT_EXACT
+  registry: [L193, L194, L195]
+  cite: [S15]
+  confidence: medium-low
+  question: Q-XW-10
+  f3: {c2: 'met: HARMONIZABLE_NOT_EXACT counts (item 3.1)', c3: met, c1: pending, candidate: true, transport: 'reconstruction
+      transport is an F3-RSNA member candidate, separate from the D-F3e label-compatibility check (item 3.1; settles Q-F3-2);
+      H6 unchanged'}
+- id: XW-R-03
+  vocab: rsna
+  source: Calculated global label
+  target: {kind: metadata, name: source_class}
+  status: MAPPED
+  registry: [L100]
+  spec: [4.3 L491]
+- id: XW-R-04
+  vocab: rsna
+  source: Lung Opacity boxes (xywh float, 1024x1024)
+  target:
+    kind: feature
+    name: [box_n, box_union_fraction, box_centroid_x, box_centroid_y, box_span_width, box_span_height, box_band_top_fraction,
+      box_band_middle_fraction, box_band_bottom_fraction, box_band_count]
+  tier: E3_BOX_GEOMETRY
+  status: MAPPED
+  rule: xyxy = (x, y, x+width, y+height) pixel-edge; Target 0 = complete empty inventory (zeros; centroids NOT_APPLICABLE)
+  harmonization: HARMONIZABLE_SAME_ARITHMETIC
+  registry: [L147, L157]
+  spec: [6.4 L683, 7.3 L799, '7.4']
+  binding: rsna.json box_convention
+  cite: [S15]
+  confidence: high
+  f3: {c2: 'met: HARMONIZABLE_SAME_ARITHMETIC counts (item 3.1)', c3: met, c1: pending, candidate: true}
+- id: XW-R-05
+  vocab: rsna
+  source: original single-reader annotations
+  target: {kind: sensitivity, name: reader_variability}
+  status: MAPPED
+  rule: R-01..R-04 arithmetic; sensitivity only
+  spec: [4.3 L491]
+- id: XW-R-06
+  vocab: rsna
+  source: NIH View Position, Patient Age, Patient Sex, Patient ID
+  target:
+    kind: metadata
+    name: [projection, age_years, sex, patient_id]
+  status: MAPPED
+  spec: [7.3 L798-799]
+  binding: rsna.json bindings
+- id: XW-R-07
+  vocab: rsna
+  source: mask_box_side_* (as path to core_*)
+  target_considered: [core_left, core_right, core_bilateral]
+  status: NOT_A_MEMBER
+  reason: harmonization VIA_mask_box_side (L486, L497, L508) but evidence rsna UNSUPPORTED (L487, L498, L128); D-F3a
+  flags: [C3]
+  question: Q-XW-12
+  decision: 'same rule as for MIMIC: not F3-RSNA members; the mask_box_side_* features carry RSNA laterality (item 3.2)'
+- {id: XW-R-08, vocab: rsna, source: Normal vs No Lung Opacity / Not Normal, status: NOT_A_MEMBER, reason: no labels for
+    other findings; block A rsna UNSUPPORTED (L109); kept only as source_class}
+- {id: XW-R-09, vocab: rsna, source: 'non-Calculated label groups (Default group, QA, Team 1, Team 2, Team 2a, Adjudication)',
+  status: NOT_A_MEMBER, reason: binding uses Calculated only}
+- {id: XW-R-10, vocab: rsna, source: Kaggle stage_2 files, status: NOT_A_MEMBER, reason: cross-check only}
+- {id: XW-R-11, vocab: rsna, source: NIH Finding Labels, status: NOT_A_MEMBER, reason: no registry tier; would add a source}
+- {id: XW-R-12, vocab: rsna, source: 'subset_group, subset_init_label, orig_labels', status: NOT_A_MEMBER, reason: undocumented
+    / no role}
+conflicts:
+  C1: {status: decided, by: item 4.4 (reading 1; Q-XW-1), note: B cells stay UNSUPPORTED; no registry change; the SPEC
+      wording is not addressed by the record}
+  C2: {status: decided, by: integrator Q-XW-13 (item 4.5), note: 'settled for F3 by D-F3a; SPEC 6.7 row: mask_ctr_proxy
+      is metadata only, never a B feature, reconstruction target or F3 member'}
+  C3: {status: decided, by: item 3.2 (Q-XW-12)}
+  C4: {status: decided, by: item 4.4 (reading 5; Q-XW-9), note: 'mimic.json test-set encoding text: decided by the integrator
+      (Q-XW-13): the parser permits blank/1.0/0.0 and masks -1.0 if present, verified on mount'}
+  C5: {status: decided, by: item 4.1 (Q-XW-3), note: the SPEC 6.2 L637 wording is not addressed by the record}
+  C6: {status: decided, by: item 3.3 (Q-XW-11)}
+  C7: {status: decided, by: item 3.4 (Q-XW-4)}
+  C8: {status: unchanged, note: the draft proposes no change; no PI item addresses it}
+  C9:
+    status: decided
+    by: 'integrator Q-XW-13 with the PI routing, FINAL section 6 (K46: update the draft and YAML to sections 3–4, so that
+      PROVISIONAL rows become decided rows); version 3'
+    note: patient-left is the project's orientation contract (no public citation); the per-image orientation evidence
+      is a fail-closed per-image condition on each row (orientation_condition), not a mapping choice
+    rows: [XW-R-CM-10, XW-R-CM-11, XW-R-CM-12]
+  C10: {status: decided, by: 'item 4.1 (Q-XW-2, Q-XW-3)'}
+  C11: {status: unchanged, note: the draft proposes no change; no PI item addresses it}
+  C12: {status: unchanged, note: the draft proposes no change; no PI item addresses it}
+  C13: {status: unchanged, note: the draft proposes no change; no PI item addresses it}
+questions:
+  decided: {Q-F3-1: '3.1', Q-F3-2: '3.1', Q-XW-1: '4.4', Q-XW-2: '4.1', Q-XW-3: '4.1', Q-XW-4: '3.4', Q-XW-5: '4.4', Q-XW-6: '4.4',
+    Q-XW-7: '4.4', Q-XW-8: '4.3', Q-XW-9: '4.4', Q-XW-10: '4.2', Q-XW-11: '3.3', Q-XW-12: '3.2', Q-XW-13: integrator (item
+      4.5), Q-XW-14: integrator (item 4.5)}
+  open: {}
+  open_items: {}

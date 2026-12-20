@@ -1,0 +1,43 @@
+{
+  "backbones": {
+    "resnet50": {
+      "selected": null,
+      "trials": [
+        {
+          "accumulation": 1,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 64,
+          "status": "oom"
+        },
+        {
+          "accumulation": 2,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 32,
+          "status": "oom"
+        },
+        {
+          "error": "candidate exceeded 240 seconds or crashed",
+          "microbatch": 16,
+          "status": "error"
+        }
+      ]
+    }
+  },
+  "bench_steps": 10,
+  "canvas": 384,
+  "code_sha256": {
+    "src/cxr_audit/models/backbones.py": "b3f14bf9f1a936f7af2b2405befb5cb7bad26d4e30cf6ee75b05f41361304e23",
+    "src/cxr_audit/models/determinism.py": "e2d404699f19576d506aba23d1062e63288bfa142c72d408fd6d8cc7e95dcaf9",
+    "src/cxr_audit/models/factory.py": "4db8223466a07c5f0f007648009e7d573dc8c5a77985049ce337e91f213fc491",
+    "src/cxr_audit/models/heads.py": "e4f3ece6c64485070f44533194f9fad776f12f100ca79817c6c1f8aeb2c44f32",
+    "src/cxr_audit/train/pretrain_core.py": "10ede1328f5f73e7b748990119a519747d30443ee60722fcbffb21e1af351ad4",
+    "src/cxr_audit/train/pretrain_probe.py": "92d08051396acc315504a9653ba19e5a1428d5536eccabc812abdf1696a8d292"
+  },
+  "created_utc": "2026-10-17T16:58:00Z",
+  "effective_batch": 64,
+  "passed": false,
+  "purpose": "S05_pretraining_probe",
+  "recipe_sha256": "c52fbae8b7477d704a1070cd8a11315857571e5bede09bc42be5fa4d4d7a334c",
+  "seed": 17,
+  "stage": "S04"
+}

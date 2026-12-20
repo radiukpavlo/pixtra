@@ -1,0 +1,44 @@
+# Shift diagnostic: two-sample classifier AUROC between validation_select and each external cohort (SPECIFICATION.md
+# §12.3 "Shift audit"; registry rows shift_audit_two_sample_classifier_external_{rsna,mimic}_per_cell_v4;
+# A7-CFG-20261023-K49). PI decision 2026-10-23 (K49 5.1-5.2; coordination request
+# 20261023-1243_PI_decisions_interview_nonlinear_K46_K49_R04_W2b_FINAL.md, SHA-256 cc9f315d...6799); integrator Q3
+# (20261023_PI_1243_integrator_AMENDMENT_ROWS_and_Q3_Q6_XW13_XW14.md). Read strictly by src/cxr_audit/audits/shift.py.
+# Evaluation-only diagnostic carve-out: it feeds no prediction, rule, threshold, model selection or frozen object.
+# Nothing here is selected on data (registry selected_on: none); every value is pinned in audits/shift.py SCHEMA.
+# HG-8 approved 2026-10-28.
+classifier:
+  model: logistic_regression
+  penalty: l2
+  C: 1.0                                     # fixed
+  tuned: false                               # nothing tuned
+  class_weight: null                         # no class weighting
+  features: Z_as_is                          # reduced latent coordinates of the cell's seed-17 bundle
+  standardizer: null                         # no external standardizer and no refit
+  unit: image                                # one row per image
+  target: cohort_membership_external_is_1
+implementation:                              # scikit-learn 1.9.1 (uv.lock) defaults, written out; L2 is l1_ratio 0
+  library: scikit-learn
+  solver: lbfgs
+  max_iter: 100
+  tol: 0.0001
+  fit_intercept: true
+  on_nonconvergence: report_never_refit       # a fold whose fit warns ConvergenceWarning is reported, never refit
+folds:
+  n_folds: 5
+  unit: patient                              # every image of a patient (all studies) in one fold
+  patient_key: cohort_namespaced             # "<cohort>:<patient_id>"; equal raw IDs in two cohorts are two patients
+  seed: 20260906
+  assignment: pooled_permuted_round_robin    # both cohorts' patient keys together, permuted, dealt; unstratified
+auroc:
+  scores: pooled_out_of_fold
+interval:                                    # §13.1 patient-cluster bootstrap of the fixed out-of-fold scores
+  method: patient_cluster_percentile_bootstrap
+  confidence: 0.95
+  replicates: 2000
+  seed: 20260906
+  min_valid_fraction: 0.95                   # must equal §13.1; fewer valid replicates: interval NE and result NE; a defined point only as labelled descriptive_auroc
+  resampling: pooled_patients_unstratified   # one patient list of both cohorts, resampled together
+cohorts:
+  internal: validation_select
+  external: [external_rsna, external_mimic]
+  pooling: never                             # separate MIMIC and RSNA diagnostics, external cohorts never pooled

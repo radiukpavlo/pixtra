@@ -1,0 +1,39 @@
+# Required audits of S17 (ADR-0004 decision 9, D29; D10 unchanged; D17 rev.).
+# The v3 reference cell rn50_gap_v3ref (ADR-0004 decision 22) is outside every audit.
+decision_span:                               # src/cxr_audit/audits/decision_span.py
+  question: does each audited head's decision direction lie in the span of the concept directions recovered by T
+  statistic: held_out_r2_of_head_logit_on_reconstructed_concepts
+  regression: ols_with_intercept_fitted_on_fit_rows
+  r2_denominator: evaluation_rows_own_mean
+  features: standardised_target_space_reconstruction_A_times_T
+  null_model: random_subspaces_of_equal_dimension
+  n_subspaces: 1000
+  null_seed: 20260924                        # SPEC §13.5.3 (E32); A7-CFG-20261018; PI decision recorded 2026-10-22 (A7-CFG-20261022-K09); HG-8 approved 2026-10-28
+  p_value: "(1 + #null >= observed) / (n + 1)"
+  fixed_eta_cutoff: not_used                 # MRI's eta <= 0.10 is not adopted
+  heads: audited_heads_in_rule_scope
+  cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap]
+attribution:
+  exact_grid: {cells: [cnxt_grid, rn50_grid], map: per_cell_logit_contributions_4x4}
+  gradcam: {cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap], layer: last_stage_map_16x16}
+  reference: padchest_gr_radiologist_boxes_on_512_canvas
+  metrics: [pointing_game, energy_inside_box]
+  nulls: [centre, uniform]
+controls:
+  randomly_initialized_encoder: true
+  permuted_b_transition: {permutations: 200}
+  permuted_label_rules: {permutations: 200}
+  seed: 20260924                             # [proposed] the v3 synthetic-controls seed; confirm before Freeze 1
+etm:                                         # required in v4 (D17 rev.)
+  status: required
+  base_config: configs/etm.yaml
+  scope: [translation, small_rotation, generator_residuals, finite_action_defect]
+  flip_consistency_diagnostic: true
+  cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap]
+  seed: 17
+  feeds_primary_rulebook: false
+  expected_finding: grid_head_interacts_with_translation_equivariance
+detector:
+  required: true                             # D10 unchanged
+  config: configs/base_model/detector.yaml
+  seed: 17

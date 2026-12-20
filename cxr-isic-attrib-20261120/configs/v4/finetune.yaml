@@ -1,0 +1,63 @@
+# S06-S08 fine-tuning recipe (ADR-0004 decisions 6-7, D26-D27). Carried over from v3 §8.1-8.2
+# (configs/base_model/classifier.yaml) except the learning-rate grid, the seeds and the cross-fit design.
+init: chexpert_pretrained_trunk              # configs/v4/models.yaml chexpert_pretrained_init (S05)
+init_reference_cells: {rn50_gap_v3ref: imagenet_only}   # decision 22: ResNet50_Weights.IMAGENET1K_V2, no CheXpert pretraining
+input:
+  canvas: 512
+  decode: pinned_decoder_dicom_lut_and_photometric_honored
+  intensity: per_image_percentile_0p5_99p5_clip_0_1
+  resize: long_side_512_letterbox_zero_pad
+  channels: replicate_gray_to_3
+  normalization: imagenet_mean_std
+augmentation:
+  intensity_scale_uniform: [0.95, 1.05]
+  geometric: none
+  flips: forbidden
+loss:
+  type: bce_with_logits_masked_per_head
+  weighting: unweighted
+heads: {audited: Y_pcgr_core, auxiliary_policy: as_D14}
+optimizer: adamw
+weight_decay: 1.0e-4
+schedule: constant
+effective_batch: 32
+microbatch_candidates: [4, 8, 16]            # v3; selected by the measured memory probe
+microbatch_selection: measured_memory_probe_100_images
+max_epochs: 40
+early_stopping:
+  metric: validation_select_core_head_average_precision
+  patience: 8
+  min_delta: 1.0e-4
+numerics:
+  precision: fp32_strict_ieee
+  tf32: disabled
+  float32_matmul_precision: highest
+  deterministic_algorithms: true
+  cudnn_benchmark: false
+  cublas_workspace_config: ":4096:8"
+checkpoint_every_epoch_with_rng_state: true
+dataloader: {num_workers: 6, persistent_workers: true, pin_memory: false}
+lr_selection:                                # S06
+  grid: [3.0e-5, 1.0e-4, 3.0e-4]
+  seed: 17
+  train_rows: full_padchest_gr_train
+  criterion: validation_select_core_head_average_precision
+  scope: per_cell                            # the four factorial cells; the v3 reference cell keeps 1e-4
+  then: fixed_for_every_other_seed_and_fold_of_the_cell
+selected_lr:
+  cnxt_grid: null                            # set at S06
+  cnxt_gap: null                             # set at S06
+  rn50_grid: null                            # set at S06
+  rn50_gap: null                             # set at S06
+  rn50_gap_v3ref: 1.0e-4                     # fixed 3.0.0 value; no learning-rate selection (decision 22)
+seeds: [17, 23, 42, 101, 202]
+crossfit:                                    # S08
+  folds: 5
+  fold_source: configs/transition.yaml nested_folds
+  early_stopping: same_as_full_train
+  decision_threshold: own_max_f1_on_validation_select
+calibration:                                 # v3, unchanged
+  method: temperature_per_head
+  fit_on: validation_select
+  threshold_rule: max_f1_core_head_ties_to_larger
+where: modal_l40s

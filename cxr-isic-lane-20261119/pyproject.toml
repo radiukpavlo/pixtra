@@ -1,0 +1,81 @@
+# CXR-TRANS-AUDIT execution environment (docs/EXECUTION_ENVIRONMENT_SPEC.md 3.0.0, Appendix A).
+# Resolved into uv.lock by `docker compose run --rm lock`; installed into /opt/venv by the Dockerfile.
+[project]
+name = "cxr-audit"
+version = "0.1.0.dev0"
+description = "Research-only transition-matrix audit of a frozen chest-radiograph classifier (SPECIFICATION.md 3.0.0)"
+license = "MIT"                 # DEC-8 / HG-14, PI decision of 2026-10-14
+requires-python = "==3.12.*"   # no readme field: the image's build context contains only the lock inputs
+dependencies = [
+    # GPU stack: last Pascal-capable release; resolved from the explicit cu126 index below
+    "torch==2.14.0",
+    "torchvision==0.29.0",
+    # numerics and tables (Float64 linear algebra; Parquet via PyArrow with Snappy, §14.2)
+    "numpy>=2.1",
+    "scipy>=1.14",            # SVD, LSQR and LinearOperator (ETM), statistics
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scikit-learn>=1.5",      # shift-audit logistic regression, reference metrics
+    "statsmodels>=0.14.2",    # Wilson intervals, exact McNemar
+    # pinned image decoders (§8.2)
+    "pydicom>=3.0",
+    "pillow>=10.4",
+    # registry, schemas, provenance
+    "pyyaml>=6.0.1",
+    "jsonschema>=4.23",
+    "safetensors>=0.4.5",
+    # execution control and telemetry recorded in manifests
+    "joblib>=1.4",
+    "threadpoolctl>=3.5",
+    "psutil>=6.0",
+    "nvidia-ml-py>=12.560",
+    # figures and progress reporting
+    "matplotlib>=3.9",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Only if a mounted DICOM uses a transfer syntax that Pillow cannot decode (pylibjpeg-libjpeg is GPL-3.0).
+jpeg-extra = ["pylibjpeg>=2.0", "pylibjpeg-libjpeg>=2.1"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11"]
+notebook = ["jupyterlab>=4.2", "ipykernel>=6.29"]
+
+[tool.uv]
+required-version = ">=0.12.18,<0.13"
+python-preference = "only-managed"
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# The package lives in src/cxr_audit (src layout; build backend below). `package` stays false on purpose:
+# `package = true` turns the lock's project source from `virtual` into `editable`, so uv.lock would have to be
+# regenerated and `uv sync --locked` (Dockerfile, Modal image) would refuse the current lock. The code is
+# importable without installing it: the container sets PYTHONPATH=/workspace/src, pytest uses pythonpath=["src"],
+# the Modal image adds it with add_local_python_source("cxr_audit") and Colab installs the wheel from `uv build`.
+# Flip to true only together with an intentional `docker compose run --rm lock` and a protocol amendment.
+package = false
+
+[build-system]   # used by `uv build` (wheel for the Colab install); not used by `uv sync` while package = false
+requires = ["uv_build>=0.12.18,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cxr_audit"
+module-root = "src"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"   # for a Blackwell GPU (DEC-2 option C): pytorch-cu130 and .../whl/cu130
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+torchvision = [{ index = "pytorch-cu126" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff.lint]
+# EXE002 (executable bit without a shebang) is an artefact of the Windows host: files on the Docker Desktop bind
+# mount appear as mode 0777 inside the container, so every .py file would be reported.
+extend-ignore = ["EXE002"]

@@ -1,0 +1,22 @@
+{
+  "F_floor": "PASS",
+  "authority_sha256": "dcc93e3ba18773956bd4fc26848cdd5d94e3a4c769e5da9970097d2e7e0dd5ee",
+  "containers": 0,
+  "files": {
+    "AUTHORITY.json": "dcc93e3ba18773956bd4fc26848cdd5d94e3a4c769e5da9970097d2e7e0dd5ee",
+    "PI_FINAL_0059.md": "576741d653f684ca12b0cfb239b2688cd62c0b12059e6574c47816525c56052e",
+    "PRECHECK.md": "5cfa1fc3ea253a4da3e0eee4d2742b1a6a6205407f5f0636aebfd4b48e47e82e",
+    "STEP_AB_RESULT.md": "cca02935bf4849f873c05edfcac62d66cc88c7acb452941206b47c16a5409936",
+    "p6_amendment.md": "4bafda9da8d84659ff544c0b6ca87419c3ce2748821d76d8cf47750546000fbc",
+    "p6_extract.py": "831448bdb8188f7096cb38d4b1a4084e12b63b1e26d93729848926a136d4da34",
+    "p6_frozen_intervals.py": "46933309a20e2ab345768624cc7ef7277f03edb8d9cc66fc5735aa225cdc29c4",
+    "p6_step_c.sbatch": "07884273dbd0097dba3a730cb690e0cbf43a6cdd4a8fc0b4b05a415a65c8638d"
+  },
+  "go_sha256": "5cfa1fc3ea253a4da3e0eee4d2742b1a6a6205407f5f0636aebfd4b48e47e82e",
+  "job_id": "5570138",
+  "operator_sha256": "aee570ef788dff444baa7d1aaa07dce1e930bc5da24d113fe69ff454fa14e50b",
+  "remote": "__PIXTRA_HPC_HOME_FF3048533811__/__PIXTRA_HPC_ACCOUNT_965B93152EC6__/isic2017/records/r1_p6_step_c_20261212T234551Z",
+  "state": "JOB_EXIT_ZERO",
+  "submit_wait_exit": 0,
+  "written_utc": "2026-12-12T23:54:52.457400+00:00"
+}

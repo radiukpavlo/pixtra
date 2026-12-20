@@ -1,0 +1,21 @@
+# MS-CXR matched-box recall of the detector (SPECIFICATION.md §13.2 Localization, §8.4; registry row
+# mscxr_matched_box_recall_matching_v4; A7-CFG-20261023-K49). PI decision 2026-10-23 (K49 5.3; coordination request
+# 20261023-1243_PI_decisions_interview_nonlinear_K46_K49_R04_W2b_FINAL.md, SHA-256 cc9f315d...6799): one-to-one
+# matching at IoU 0.50 at the frozen detector score threshold, as the internal and RSNA AP@0.50. Integrator Q6
+# (20261023_PI_1243_integrator_AMENDMENT_ROWS_and_Q3_Q6_XW13_XW14.md): this overlay owns the matching values; the
+# 3.0.0 base configs are not edited (configs/base_model/detector.yaml evaluation.mimic names the metric only).
+# HG-8 approved 2026-10-28.
+metric: matched_box_recall
+system: detector                             # §8.4: the detector is evaluated on MIMIC only within the stratum
+stratum: mimic_mscxr_selected_positive       # §12.2; built by the §7.3 Rules (src/cxr_audit/data/mimic.py, Q6)
+matching: one_to_one                         # §13.2: "One-to-one matching"
+assignment: greedy_descending_score          # detections in descending score order each take the unmatched
+                                             # reference box of highest IoU; score and IoU ties in stable order,
+                                             # lower index first; the AP@0.50 code, once built, uses this matcher
+iou_threshold: 0.50
+iou_rule: at_least                           # a box pair matches when IoU >= 0.50
+operating_point:
+  source: frozen_detector_score_threshold    # the value is read from the frozen detector object, never set here
+  registry_object: detector_score_threshold  # selected on validation_select only
+  selection_rule_config: configs/base_model/detector.yaml   # score_threshold_selection: validation_select_only
+denominator: selected                        # §13.2: "matched-box recall only with the selected denominator"

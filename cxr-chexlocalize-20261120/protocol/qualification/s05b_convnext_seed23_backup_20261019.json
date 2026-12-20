@@ -1,0 +1,36 @@
+{
+  "verified_utc": "2026-10-19T05:41:53.5286817Z",
+  "fit": "convnext_tiny_seed23",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "destination": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\pretraining\\v4-S05-20261017-f08bd92d\\convnext_tiny_seed23",
+  "files": [
+    {
+      "file": "trunk.pt",
+      "bytes": 111335319,
+      "sha256": "6e5b06b5f8a6cde0b0ae0e1f81a4066897906307ec03de29e6a3cd5b2708eae2"
+    },
+    {
+      "file": "fit_record.json",
+      "bytes": 6871,
+      "sha256": "b74528d05567021f0ba1a96ccb47f6e5e754fd9ecb1fa78c04b0171e3efb2a28"
+    },
+    {
+      "file": "ckpt-0008955.pt",
+      "bytes": 334207371,
+      "sha256": "9208a289b1dd2d255d2e09078b9a5390451732e28b3eeaca3180aafd0bdd2c05"
+    },
+    {
+      "file": "ckpt-0008955.pt.sha256",
+      "bytes": 82,
+      "sha256": "e50c97a10bacbe22c3d0eba7e3fddc4dc389cbd86e2c5170cb6f6ba9a5fe2d64"
+    },
+    {
+      "file": "trunk.pt.sha256",
+      "bytes": 75,
+      "sha256": "2d83643a9c48964458eb4287c5ce253dd132ec1018f109c1983224e8c87fbccc"
+    }
+  ],
+  "s02_cache_included": false,
+  "completion_evidence_sha256": "b9211506d5e8ce7dac44db7d3f3eb1d08c890be8a9095d1f2a1f31cbe1d59b73",
+  "initial_receipts_preserved": "Original completion evidence and BACKUP_VERIFIED.json retained with .initial-<sha256> suffix before LF normalization; artifact bytes unchanged."
+}

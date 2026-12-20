@@ -1,0 +1,52 @@
+# Frozen multi-label predictor (SPECIFICATION.md 3.0.0, Section 8.1-8.3). Decisions D5, D9, D14.
+architecture: resnet50
+init_weights_enum: ResNet50_Weights.IMAGENET1K_V2
+init_weights_sha256: "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca"   # filled 2026-09-25 from the downloaded file; re-confirm at M0
+pin: {torch: "2.14.0+cu126", torchvision: "0.29.0+cu126"}        # resolved versions, filled 2026-09-25; re-confirm at M0
+heads:
+  audited: Y_pcgr_core
+  auxiliary_policy: all_padchest_gr_stratification_categories_except_Normal_with_min_positive_train_studies   # release label_group Normal (the paper's Table A.1: Negative)
+  min_positive_train_studies: 100
+  frozen_list_file: configs/base_model/heads.frozen.yaml   # written at M4 from actual counts
+loss:
+  type: bce_with_logits_masked_per_head
+  weighting: unweighted                      # prevalence-weighted = named sensitivity
+input:
+  decode: pinned_decoder_dicom_lut_and_photometric_honored
+  intensity: per_image_percentile_0p5_99p5_clip_0_1
+  resize: long_side_512_letterbox_zero_pad
+  canvas: [512, 512]
+  channels: replicate_gray_to_3
+  normalization: imagenet_mean_std
+  flips: forbidden
+augmentation:
+  intensity_scale_uniform: [0.95, 1.05]
+  geometric: none
+training:
+  seed_primary: 17
+  seeds_sensitivity: [23, 42]
+  optimizer: adamw
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  schedule: constant
+  effective_batch: 32
+  microbatch_candidates: [4, 8, 16]
+  microbatch_selection: measured_memory_probe_100_images
+  max_epochs: 40
+  early_stopping: {metric: validation_select_core_head_average_precision, patience: 8, min_delta: 1.0e-4}
+  precision: fp32                            # amp = measured sensitivity
+  checkpoint_every_epoch_with_rng_state: true
+  execution_form: {strided_1x1_downsample: subsample_then_conv1x1_stride1}   # §8.1; scripts/stress/deterministic_ops.py
+  dataloader: {num_workers: 6, persistent_workers: true, pin_memory: false}   # env spec §10.3 (stress test P07)
+  gpu_isolation: required                    # §15.3; scripts/host/gpu_isolation_check.ps1
+calibration:
+  method: temperature_per_head
+  fit_on: validation_select
+  threshold_rule: max_f1_core_head_ties_to_larger
+  frozen_before_rule_labels: true
+latent:
+  layer: avgpool_flatten
+  dimension: 2048
+  dtype: float32
+  extraction: eval_mode_no_dropout_no_tta_sorted_sample_id
+pretrained_cxr_weights: forbidden

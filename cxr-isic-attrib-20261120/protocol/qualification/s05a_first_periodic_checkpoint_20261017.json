@@ -1,0 +1,48 @@
+{
+  "observed_utc": "2026-10-17T18:56:16.839808+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "fit_id": "resnet50_seed17",
+  "container": "cxr-s05-resnet50-s17",
+  "checkpoint": "ckpt-0000633.pt",
+  "sha256": "eabe3a42194f7371001bd62cb4193775968bade034136cccf4b011a9c8b32e5c",
+  "save_reason": "periodic",
+  "saved_utc": "2026-10-17T18:55:17Z",
+  "global_step": 633,
+  "total_steps": 8955,
+  "training_seconds": 901.3429450170054,
+  "sidecar_matches": true,
+  "progress_matches": true,
+  "cpu_deserialization_passed": true,
+  "identity_matches_running_fit": true,
+  "recipe_lock_sha256": "c7f6d1acc6446b24bd3e3bf768f92cbedf93f6a4e76305786f69d5268d16d8c6",
+  "canvas_manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+  "model_state_present": true,
+  "optimizer_state_present": true,
+  "rng_state_present": true,
+  "scheduler_step_matches": true,
+  "resume_state_note": "Verified checkpoint readability and stored state; did not interrupt or resume the live fit.",
+  "retained_verified_checkpoints": [
+    {
+      "file": "ckpt-0000000.pt",
+      "sha256": "4f1486a76e7e38a89ae818c865bca092b2c080eed10722cec4ed491ba98a2a64",
+      "bytes": 94482619
+    },
+    {
+      "file": "ckpt-0000633.pt",
+      "sha256": "eabe3a42194f7371001bd62cb4193775968bade034136cccf4b011a9c8b32e5c",
+      "bytes": 282911861
+    }
+  ],
+  "monitor": {
+    "id": "monitor-s05a-and-start-convnext",
+    "interval_minutes": 5,
+    "status": "ACTIVE"
+  },
+  "windows_update": {
+    "pi_reported_pause_date": "25.10.2026",
+    "verified_expiry_utc": "2026-10-25T19:46:21Z",
+    "verified_utc": "2026-10-17T18:53:17Z",
+    "reboot_pending": false
+  },
+  "uploads": "blocked_until_HG-9"
+}

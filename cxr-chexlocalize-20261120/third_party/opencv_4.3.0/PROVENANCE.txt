@@ -1,0 +1,12 @@
+Verbatim copy of the LICENSE file of the public repository opencv/opencv at tag 4.3.0, commit
+01b2c5a77ca6dbef3baef24ebc0a5984579231d9 (tree 07e4a06b23787b6adcf7ff0f93015edcc41a7a2e), BSD-3-Clause license.
+
+- LICENSE  sha256 a5a7cf90fe5ac9763baad852cf69cf9d9b89bff934a679fdc5c8fcecaeba9a25
+
+Fetched 2026-11-20 19:53:24Z-19:53:26Z for NEW LANE 2 under Claude main's 20261120-195233Z fetch go
+(__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/evidence/new_lane2_20261120T185736Z_CHEXLOCALIZE_PROTOCOL_RECORD/cv2_diag/public_source/,
+FETCH_LOG.json ea70feda6784ba2e3fc0812730846f07acd8dc222a76aa95d09b75d610286786).
+
+Kept because pilot/cxr_attrib/chexlocalize_eval.py ports OpenCV 4.3.0's border following (findContours with
+RETR_TREE and CHAIN_APPROX_SIMPLE, modules/imgproc/src/contours.cpp) to numpy. No OpenCV code is copied into this
+repository and no pipeline code imports third_party/.

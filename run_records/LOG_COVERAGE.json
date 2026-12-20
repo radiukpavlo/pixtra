@@ -1,0 +1,77 @@
+{
+  "administrative_log_members": [
+    "run_records/E0/REMOTE_PREFLIGHT.log",
+    "run_records/E0/SUBMIT_WAIT.log",
+    "run_records/K1/REMOTE_PREFLIGHT.log",
+    "run_records/K1/SUBMIT_WAIT.log",
+    "run_records/K2/REMOTE_PREFLIGHT.log",
+    "run_records/K2/SUBMIT_WAIT.log",
+    "run_records/P6/SUBMIT_WAIT.log"
+  ],
+  "agent_thread_extraction": false,
+  "all_available_named_control_receipts_present": true,
+  "authority": "PI FINAL20261220-2206",
+  "authority_sha256": "be50ddd9e60a486f9715eb688b1fe95480b83f9128a80c56630fb63b822515ea",
+  "legacy_S16_excluded_sha256": "28f1c59c9283bb164a7aa67cc62e94766aefefefcc8e61e15974716e45946211",
+  "raw_scientific_stdout_stderr_included": false,
+  "raw_stream_exclusions": [
+    {
+      "member": "run_records/P7_retry/launch.stderr.log",
+      "reason": "raw stdout/stderr excluded under FINAL2206"
+    },
+    {
+      "member": "run_records/P7_retry/launch.stdout.log",
+      "reason": "raw stdout/stderr excluded under FINAL2206"
+    }
+  ],
+  "terminal_receipts": [
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/P1_P2_P7_initial/P1_RESULT.json",
+      "run": "P1_P2_P7_initial",
+      "source_sha256": "6e70ae5d6f6c061494523eeb6dcb255cdd74ab9fbe03956f373e16befa978cb7"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/P1_P2_P7_initial/P2_RESULT.json",
+      "run": "P1_P2_P7_initial",
+      "source_sha256": "6c27e0f826e1f41eed42c74117bbdb8500ff4aa371d0809d8b520193b55487bc"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/P1_P2_P7_initial/P7_RESULT.json",
+      "run": "P1_P2_P7_initial",
+      "source_sha256": "c94332744bb52cfecebf85f2c93800e5f11c4a912742f8b62391dd5b8276eede"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/P7_retry/P7_RESULT.json",
+      "run": "P7_retry",
+      "source_sha256": "39b70ec2a34a585001169c658db10e3ca1fd6cbc77ee1476f922f24c17996438"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/P6/P6_RESULT.json",
+      "run": "P6",
+      "source_sha256": "ce3d1bca282728f6ad459537b81dfe76d3a71e2dec5dc2f2ef6cb1b58f0d0816"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/E0/E0_RESULT.json",
+      "run": "E0",
+      "source_sha256": "94410df33fb4f6363da865b976d620be1ca80eaa61dd3eba011a29c5a96c96a4"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/K1/K1_RESULT.json",
+      "run": "K1",
+      "source_sha256": "a36f124713b2fe704a2d3da453108e97e7cf7bd5f6149b6a95a5eb60647b806f"
+    },
+    {
+      "label": "terminal status receipt; not raw stdout",
+      "member": "run_records/K2/K2_RESULT.json",
+      "run": "K2",
+      "source_sha256": "cbee8d468ef77a73840ffe56a08dbbba33e852e59a2423f79ede78804d34a729"
+    }
+  ]
+}

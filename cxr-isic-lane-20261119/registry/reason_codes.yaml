@@ -1,0 +1,82 @@
+# Reason codes for computational abstention and route accounting (SPECIFICATION.md 3.0.0, Section 11.7).
+# A reason-coded abstention states that no eligible rule evidence verifies the case; it is not evidence
+# of clinically safe deferral (P5 Section 3.5). Codes are project definitions; P5 names "reason-coded
+# abstention" without enumerating codes, and P6 lists four abstention outputs.
+
+version: "3.0.0"
+
+routes:
+  - EXACT_ACCEPT
+  - CONFLICT_ABSTAIN
+  - SOFT_ABSTAIN
+  - NO_MATCH_ABSTAIN
+  - QC_ABSTAIN
+  - EMPTY_RULEBOOK_ABSTAIN
+partition_invariant: "Over attempted inputs the six routes sum to one; EXCLUDED_UPSTREAM inputs are counted in the flow diagram only."
+
+codes:
+  - code: INPUT_DECODE_FAILURE
+    scope: input
+    route: QC_ABSTAIN
+    meaning: "Pixel data unreadable or non-finite"
+    counted_in: [abstention_rate, qc_report]
+  - code: INPUT_INVALID_VIEW
+    scope: input
+    route: QC_ABSTAIN
+    meaning: "View contract not met (lateral, or unknown where a frontal view is required)"
+    counted_in: [abstention_rate, qc_report]
+  - code: INPUT_QC_BLOCKED
+    scope: input
+    route: QC_ABSTAIN
+    meaning: "Critical QC severity (Section 12.4)"
+    counted_in: [abstention_rate, qc_report]
+  - code: RULEBOOK_EMPTY
+    scope: rulebook
+    route: EMPTY_RULEBOOK_ABSTAIN
+    meaning: "No eligible rule survived discovery and the independent gate"
+    counted_in: [abstention_rate, global_report]
+  - code: CLASS_INELIGIBLE
+    scope: rulebook
+    route: EMPTY_RULEBOOK_ABSTAIN
+    meaning: "Consequent class failed the support gates; rules for that class were not induced"
+    counted_in: [abstention_rate, global_report]
+  - code: FEATURE_TARGET_INELIGIBLE
+    scope: feature
+    route: NO_MATCH_ABSTAIN
+    meaning: "A required antecedent failed the eligibility gates for this cohort"
+    counted_in: [abstention_rate, feature_report]
+  - code: FEATURE_DOMAIN_BLOCKED
+    scope: feature
+    route: NO_MATCH_ABSTAIN
+    meaning: "Reconstructed value outside the numeric guard (more than 5% of the domain width outside the domain, or below -0.1 for counts)"
+    counted_in: [abstention_rate, feature_report]
+  - code: FEATURE_UNSTABLE
+    scope: feature
+    route: NO_MATCH_ABSTAIN
+    meaning: "Per-object stability test failed (fewer than 4 of 5 fold mappers agree with the final symbol)"
+    counted_in: [abstention_rate, feature_report]
+  - code: MATCH_MISSING_REQUIRED_SYMBOL
+    scope: match
+    route: NO_MATCH_ABSTAIN
+    meaning: "An exact rule needed a symbol that is unavailable for this object"
+    counted_in: [abstention_rate]
+  - code: MATCH_CONFLICTING_CONSEQUENTS
+    scope: match
+    route: CONFLICT_ABSTAIN
+    meaning: "Exact rules with different consequents fired; no label is emitted"
+    counted_in: [conflict_rate]
+  - code: MATCH_SOFT_ONLY
+    scope: match
+    route: SOFT_ABSTAIN
+    meaning: "Only soft candidates exist (similarity >= 0.75, at most one mismatching or unavailable antecedent); candidates are evidence, never a label"
+    counted_in: [soft_match_rate, abstention_rate]
+  - code: MATCH_NONE
+    scope: match
+    route: NO_MATCH_ABSTAIN
+    meaning: "No exact or soft candidate"
+    counted_in: [abstention_rate]
+  - code: EXCLUDED_UPSTREAM
+    scope: flow
+    route: null
+    meaning: "Removed by the split or QC manifest before inference"
+    counted_in: [flow_diagram]

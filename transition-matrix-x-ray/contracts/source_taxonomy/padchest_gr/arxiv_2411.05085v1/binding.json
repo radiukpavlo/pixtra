@@ -1,0 +1,38 @@
+{
+  "schema": "cxr_audit.public_taxonomy_binding/1",
+  "status": "PUBLIC_NORMATIVE_REFERENCE_NOT_RELEASE_AUTHENTICATION",
+  "normative_version": "arXiv:2411.05085v1 Table A.1",
+  "source_url": "https://arxiv.org/html/2411.05085v1#A1.T1",
+  "source_html_sha256": "75d43fbfc040b729a65672ece850f7eb51a916e21a113165141857b1adb2246c",
+  "table": {
+    "path": "Table_A1.html",
+    "sha256": "f78c1191c77a6cf4fb104459a9d772f2ddeb0a204fe458fd30aff43185119e58",
+    "bytes": 44853
+  },
+  "decoder": {
+    "format": "arxiv_2411.05085v2_table_A1_html",
+    "module": "src/cxr_audit/data/taxonomy_table.py",
+    "sha256": "927af17cdf24eb8f9c2f87d2c55aa3d85d6358fe0c9bda6c2ba0f3c64adf61e5"
+  },
+  "cross_check": {
+    "path": "expected_memberships.json",
+    "sha256": "41f8b0fea80698222660788fa4832fdbcf3bd697161d5072bc9baadfaa8973d5",
+    "source_extraction_sha256": "66585eb5a2bc9f23267e82deaffff272b96b8a0dfd2c57b6ce80143490ddc958"
+  },
+  "normal_study_rule": {
+    "tier": "E2N_NORMAL_STUDY",
+    "binding_key": "bindings.negative_category_key",
+    "expected_bound": "master_table.label_group == 'Normal'",
+    "release_group_literal": "Normal",
+    "paper_group_literal": "Negative",
+    "not_applicable_literal": "N/A",
+    "use": "study_class_consistency_only"
+  },
+  "operational_amendment": {
+    "date": "2026-10-22",
+    "commit": "ed1821911fd0d43a5b22ee4231c5428eb2aa0d9d"
+  },
+  "v2_figure_equality_checked": true,
+  "journal_version_compared": false,
+  "original_release_authenticated": false
+}

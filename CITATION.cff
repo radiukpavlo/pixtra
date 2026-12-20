@@ -1,0 +1,30 @@
+{
+  "abstract": "Code and aggregate audit records for the PIXTRA approach. Portable release copies use named path parameters; source and release hashes are recorded separately.",
+  "authors": [
+    {
+      "affiliation": "Khmelnytskyi National University",
+      "family-names": "Radiuk",
+      "given-names": "Pavlo",
+      "orcid": "https://orcid.org/0000-0003-3609-112X"
+    },
+    {
+      "affiliation": "Khmelnytskyi National University",
+      "family-names": "Barmak",
+      "given-names": "Oleksander",
+      "orcid": "https://orcid.org/0000-0003-0739-9678"
+    },
+    {
+      "affiliation": "Taras Shevchenko National University of Kyiv; V.M. Glushkov Institute of Cybernetics",
+      "family-names": "Krak",
+      "given-names": "Iurii",
+      "orcid": "https://orcid.org/0000-0002-8043-0785"
+    }
+  ],
+  "cff-version": "1.2.0",
+  "doi": "10.5281/zenodo.24528907",
+  "license": "MIT",
+  "message": "If you use this software or the aggregate audit records, please cite this archive.",
+  "title": "PIXTRA code and aggregate archive",
+  "type": "software",
+  "version": "v4.0.2"
+}

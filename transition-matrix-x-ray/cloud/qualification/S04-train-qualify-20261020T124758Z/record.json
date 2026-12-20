@@ -1,0 +1,66 @@
+{
+  "authorization": "PI 2026-10-20 (request 20261020-1025): 'I authorize up to two more S04 qualification runs on Modal, after Codex approves the corrected code, up to $5 of credit in total, credits only.' Codex APPROVE review 20261020-1420 on 3db6aea; prerequisite confirmed in request 20261020-1433.",
+  "evidence": [
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T124758Z/report.json",
+      "role": "report",
+      "sha256": "66854c38a26e039dafe4bb537efd135bd0f826a751952b2debeeeb262ae10e88"
+    },
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T124758Z/submission.json",
+      "role": "submission",
+      "sha256": "c6058e1b24cf360d80e81e265b865d2544342abba48f31b1bf2ae79c328a5532"
+    },
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T124758Z/collection.json",
+      "role": "collection",
+      "sha256": "ffb477de2017a5f0e0171e28abf325305c31c4d9a669e3c5af9c204a2f78ce42"
+    }
+  ],
+  "max_worst_case_fit_usd": null,
+  "measured": {
+    "call_id": "REDACTED-MODAL-ID",
+    "collection_app_id": "REDACTED-MODAL-ID",
+    "cross_app_collect_verified": false,
+    "detached_survival_verified": true,
+    "fit_wall_seconds_by_backbone": {
+      "convnext_tiny": 2695.12844618503,
+      "detector": 3003.5956403872665,
+      "resnet50": 1844.718629779058
+    },
+    "fit_wall_seconds_max": 3003.5956403872665,
+    "gpu": "L40S",
+    "gpu_name": "NVIDIA L40S",
+    "microbatch_by_backbone": {
+      "convnext_tiny": 16,
+      "detector": 8,
+      "resnet50": 16
+    },
+    "plan": {
+      "classifier": {
+        "max_epochs": 40,
+        "train_rows": 3185,
+        "validation_select_rows": 455
+      },
+      "detector": {
+        "max_epochs": 30,
+        "train_rows": 3185,
+        "validation_select_rows": 455
+      }
+    },
+    "proposed_timeout_s": 7509,
+    "strict_fp32_verified": true,
+    "submission_app_id": "REDACTED-MODAL-ID"
+  },
+  "proposal": {
+    "configured_timeout_s": 7200.0,
+    "hourly_usd": 2.2672,
+    "retries": 3,
+    "rule": "modal.timeout_s = ceil(2.5 x fit_wall_seconds_max); (retries + 1) x timeout x hourly rate is the worst case of one fit",
+    "timeout_s": 7509,
+    "worst_case_fit_usd": 18.916005333333334
+  },
+  "review": null,
+  "schema": "cxr_audit.training_step_qualification/1",
+  "status": "measured_pending_review"
+}

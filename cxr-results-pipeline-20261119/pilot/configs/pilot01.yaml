@@ -1,0 +1,174 @@
+# Pilot batch 01 (preliminary experiments) for CXR-TRANS-AUDIT.
+# Authority: SPECIFICATION.md 3.0.0 (not yet frozen by the protocol-v3.0.0 tag). Every departure from the
+# protocol is listed in pilot/NOTES.md. PI decisions of 2026-09-28: only the official PadChest-GR `train`
+# split is read; validation, test, RSNA and MIMIC stay sealed; 5-fold patient-grouped cross-fitting.
+run_id: pilot01
+created: "2026-09-28"
+protocol_reference: "SPECIFICATION.md 3.0.0 (pre-freeze working copy)"
+
+scope:
+  cohort: padchest_gr
+  official_split_used: train
+  sealed_partitions: [validation, test, external_rsna, external_mimic]
+  note: "Rows of sealed partitions are dropped right after the split column is read; no finding, box, label, mask or pixel of a sealed study is processed."
+
+paths:                                   # container paths (docker compose service `cxr`)
+  release_json: /workspace/data/restricted/padchest_gr/grounded_reports_20240819.json
+  master_table: /workspace/data/restricted/padchest_gr/master_table.csv
+  images: /workspace/data/restricted/padchest_gr/images/PadChest_GR
+  projection: /workspace/data/manifests/padchest_gr_projection.csv
+  chexmask_csv: /workspace/data/restricted/chexmask/1.0.0/OriginalResolution/Padchest.csv
+  # executed snapshot: the registry at commit dc875bb (sha256 13d8860c...), the file hashed in cohort/MANIFEST.s01.json;
+  # the live registry/semantic_registry.yaml was amended afterwards (pre-freeze revision R2, 2026-09-29)
+  registry: /workspace/pilot/configs/registry_pilot01.yaml
+  deterministic_ops: /workspace/scripts/stress/deterministic_ops.py
+  imagenet_v2: /cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+  cache: /cache/pilot01                  # canvas cache and CheXmask subset (cxr_cache volume)
+  artifacts: /workspace/artifacts/pilot01   # per-image artifacts (cxr_artifacts volume; never in git)
+  results: /workspace/pilot/results/pilot01 # aggregate results only (bind mount; no per-image rows)
+
+imagenet_v2_sha256: "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca"
+
+cohort:
+  core_tokens: ["alveolar pattern", "consolidation", "infiltrates"]
+  normal_label_group: Normal
+  aux_min_positive_train_studies: 100
+  sample_id_prefix: "padchest_gr/"
+
+folds:
+  n_outer: 5
+  outer_salt: "pilot01-outer|"
+  role_salt: "pilot01-role|"
+  role_modulus: 10          # within each outer-development part: rank % 10 == 0 -> select, == 1 -> gate, else fit
+  select_ranks: [0]
+  gate_ranks: [1]
+  anchor_salt: "anchor-v3|"
+
+imaging:
+  canvas: 512
+  percentiles: [0.5, 99.5]
+  resample: bilinear_antialias_pil
+  letterbox: centered_zero_pad
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+
+classifier:
+  architecture: resnet50
+  init: IMAGENET1K_V2
+  seed: 17
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  effective_batch: 32
+  microbatch: 8             # measured by the 2026-09-26 stress test (peak 4.4 GiB reserved)
+  max_epochs: 30            # pilot budget (protocol: 40)
+  patience: 6               # pilot budget (protocol: 8)
+  min_delta: 1.0e-4
+  intensity_scale: [0.95, 1.05]
+  num_workers: 6
+  prefetch_factor: 2
+  eval_batch: 32
+
+transition:
+  pca_variance: 0.99
+  pca_cap: 128
+  lambda_grid: [0.0, 1.0e-6, 1.0e-4, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  n_inner: 4
+  min_observed_fit_rows: 10
+  mlp: {hidden: [128, 64], dropout: 0.1, lr: [1.0e-4, 1.0e-3], weight_decay: [1.0e-5, 1.0e-3], seeds: [0, 1, 2, 3, 4], max_epochs: 400, patience: 20, batch: 256}
+
+semtra:
+  profile_primary: wedd_gaussian_mm_v1
+  comparators: [entropy_only_v1, three_quantile_v1, wedd_uniform_mm_v1]
+  n_boot_stability: 500
+  beta: 0.10
+  min_antecedent: 30
+  min_conf: 0.90
+  max_len: 4
+  max_rules: 50
+  gate_min_matched: 30
+  gate_min_wilson: 0.75
+  q_primary: 8
+
+evaluation:
+  n_boot: 2000
+  boot_seed: 20260906
+  smallest_effect: 0.10
+
+# Gate replay (post hoc sensitivity, frozen 2026-09-30 before any replay output existed; `s06_semtra.py --gate-replay`).
+# It applies the amended reconstruction gate of SPECIFICATION.md 11.2 (pre-freeze revision R1) to the saved fold
+# artifacts: encoders, transitions, Boolean decoders and support gates are unchanged; only the reconstruction gate and
+# the feature ranking move from the inner out-of-fold ledger of encoder-training (`fit`) rows to each fold's `select`
+# rows, which never trained that fold's encoder (they did steer its early stopping and calibration). WEDD cuts, rule
+# discovery, the one-time `gate` part and the held-out routes are rerun unchanged; nothing is relaxed afterwards.
+gate_replay:
+  run_id: pilot01_gate_replay
+  partition: select
+  baseline: observed_fit_mean            # mean of the observed fit-row references of the target
+  min_relative_mae_improvement: 0.05      # patient-weighted MAE on observed select rows
+  lower_bound_gt: 0.0                     # 95 % percentile bound of the paired patient-cluster bootstrap
+  n_boot: 2000
+  boot_seed: 20260906
+  boolean_brier_below_prevalence: true    # raw ridge score versus the observed fit prevalence, on select
+  ranking: select_relative_mae_improvement_ties_by_registry_order
+  outputs: {fold_subdir: semtra_gate_replay, results_subdir: gate_replay}
+
+# Six per-case audit traces for the paper (post hoc illustration, frozen 2026-09-30 before selection;
+# `s11_case_traces.py`). PI decision 2026-09-30: real, ID-free traces without pixels (no radiograph is rendered or
+# viewed); the PI confirmed that the PadChest RUA permits publishing these per-image derived values.
+# Candidates: held-out anchor studies (one per patient, fold model that never saw the patient). Rare roles first;
+# a chosen patient is removed from later roles; within a role the lowest salted SHA-256 of the sample ID wins
+# (outcome-independent). An empty role falls back to the declared nearest alternative.
+visual_cases:
+  salt: pilot01-visual-cases-v1
+  order: [E, F, C, D, B, A]
+  roles:
+    E: "core positive whose core finding has no official box (NOT_LOCALIZABLE); fallback: core positive without an observed side label"
+    F: "positive model decision accepted by a negative rule of the original primary book (contradicted acceptance)"
+    C: "core positive with complete boxes and an observed bilateral label"
+    D: "abnormal study without a core finding (opacity_core NOT_MENTIONED) with a reported support device; fallback: without the device condition"
+    B: "core positive with complete boxes and exactly one observed side label (unilateral)"
+    A: "reference-supported negative (opacity_core observed 0), negative model decision, faithfully accepted by the original primary book"
+  gradcam_grid_long_side: 48
+  mask_grid_long_side: 64          # CheXmask outlines (CC BY 4.0) for anatomical context; added 2026-09-30, selection unchanged
+
+# Pilot negative-sentence whitelist (tier E2L) v0: exact, unhedged, single-clause negations from TRAIN
+# sentences only, each mapped to the registry features it names. "condensation" is the release's
+# English rendering of Spanish "condensacion" and is mapped to consolidation. Hedged ("significant",
+# "of pathological significance", "clear") and generic sentences are excluded. This is NOT the frozen
+# protocol whitelist, which is written at milestone M2.
+negative_whitelist_version: "pilot01-negwl-v0"
+negative_whitelist:
+  "No infiltrates or lung condensations are appreciated.": [infiltrates, consolidation]
+  "No infiltrates or pulmonary condensations are appreciated.": [infiltrates, consolidation]
+  "No infiltrates or lung condensations are visualized.": [infiltrates, consolidation]
+  "No pulmonary infiltrates or condensations are appreciated.": [infiltrates, consolidation]
+  "No infiltrates or consolidations are observed.": [infiltrates, consolidation]
+  "No infiltrates or consolidations are appreciated.": [infiltrates, consolidation]
+  "No consolidations or pulmonary infiltrates are visualized.": [consolidation, infiltrates]
+  "Pulmonary parenchyma without infiltrates or consolidations.": [infiltrates, consolidation]
+  "No pulmonary infiltrates are appreciated.": [infiltrates]
+  "I do not appreciate pulmonary infiltrates.": [infiltrates]
+  "No infiltrates are visualized.": [infiltrates]
+  "No consolidations are observed.": [consolidation]
+  "No consolidations are appreciated.": [consolidation]
+  "No condensations are visualized.": [consolidation]
+  "No condensations.": [consolidation]
+  "No lung consolidations.": [consolidation]
+  "No lung consolidations are observed.": [consolidation]
+  "No lung condensations are observed.": [consolidation]
+  "No pulmonary consolidations are appreciated.": [consolidation]
+  "No pulmonary condensations are appreciated.": [consolidation]
+  "No consolidations, nodules or masses are observed.": [consolidation, nodule]
+  "Lungs and pleura: No consolidations, nodules or masses are observed.": [consolidation, nodule]
+  "No nodules or areas of consolidation in the lung parenchyma.": [nodule, consolidation]
+  "No nodules or areas of lung parenchyma consolidation.": [nodule, consolidation]
+  "There is no evidence of effusion.": [pleural_effusion]
+  "No pleural effusion.": [pleural_effusion]
+  "No pleural effusion is appreciated.": [pleural_effusion]
+  "There is no evidence of pleural effusion or thickening.": [pleural_effusion, pleural_thickening]
+  "No signs of pneumothorax.": [pneumothorax]
+  "No signs of pneumothorax are appreciated.": [pneumothorax]
+  "Normal cardiothoracic index.": [cardiomegaly]
+  "Normal cardiothoracic index": [cardiomegaly]
+  "Cardiothoracic index within normal limits.": [cardiomegaly]

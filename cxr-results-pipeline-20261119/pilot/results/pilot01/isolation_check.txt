@@ -1,0 +1,15 @@
+﻿checked_utc: 2026-09-29T10:33:06Z
+exit_code: 0
+GPU 3D-engine use by process over 20 s (non-zero only):
+
+  Pid Process  MeanPct MaxPct
+  --- -------  ------- ------
+20588 chrome       0,1   0,66
+ 9160 explorer    0,01   0,04
+ 1396 dwm            0   0,01
+
+
+
+Running containers: none
+ISOLATED: no other program above 5 % and no running container. Start the GPU job now.
+

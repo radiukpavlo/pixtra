@@ -1,0 +1,16 @@
+# The S10 cross-hardware tolerance (SPEC section 8.1.4, D32), frozen at Freeze 1 as a derivation rule, not as values:
+# row A7-REC-20261117-XHW-TOLERANCE-RULE; PI FINALs 20261117-1933 item 1 (P2a = A), 20261117-1938 items 1-2 (the
+# constants; the cap limits the DERIVED tolerance) and 20261117-2004 Q-H = B (this overlay file, so configs/v4/cloud.yaml
+# and its pinned whole-file hash stay unchanged). Read by src/cxr_audit/stageio/checkpoints.py (load_tolerance_overlay,
+# resolve_tolerances), which validates this rule form strictly and holds every real S10 at PENDING_XHW_TOLERANCE until
+# the values are computed once, by code, from the S04 synthetic L40S-versus-GTX-1080 comparison. There is no default.
+cross_hardware_tolerance:
+  status: RULE_FROZEN_VALUES_PENDING   # values come from the S04 synthetic comparison, before S10; no default
+  rule: floor_or_multiple_with_cap     # tol = max(floor, k * observed); derived tol above cap => comparison fails
+  multiplier_k: 10
+  ap_abs: {floor: 0.001, cap: 0.005}
+  logit_abs: {floor: 1.0e-3, cap: 1.0e-2}
+  rank_statistic: spearman_rho
+  rank_gap: {floor: 1.0e-4, cap: 1.0e-3}  # rank_min = 1 - max(floor, k * (1 - observed_min)); derived gap above cap => fails
+  backbones: [convnext_tiny, resnet50]
+  amendment_row: A7-REC-20261117-XHW-TOLERANCE-RULE

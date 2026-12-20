@@ -1,0 +1,74 @@
+{
+  "schema": "cxr_audit.s05b_post_completion_backup/1",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "status": "verified_export_weekly_enabled_container_hold_released",
+  "recorded_utc": "2026-10-20T14:13:09.625631+00:00",
+  "fit_backups": {
+    "receipt": "protocol/qualification/s05b_completion_backup_20261020.json",
+    "sha256": "c73880aa15b8dc4fe304043939ffc6941ce09f0a706866ecd858a8f3a5a37bef"
+  },
+  "authority": {
+    "desktop_exception": "PI permits positively identified interactive desktop contexts; every running container, training/inference job and unknown process still refuses",
+    "elevated_export_and_entire_weekly_action": "PI direct async answer: Allow export and elevated weekly backup (Recommended)",
+    "guard_commit": "98947721807d8c717b4da674a4999cb9022fe40b",
+    "source_review": "20261020-1553_artifact_idle_guard_desktop_policy.md",
+    "supplemental_review": "20261020_artifact_elevated_export_and_weekly_proposal.md"
+  },
+  "export": {
+    "archive": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\volumes\\cxr-audit_cxr_artifacts-20261020-170029.tar",
+    "bytes": 6304696320,
+    "sha256": "2e40f162d0fedfeb5a4a4315e68f318ef0c22000d2f6eb5407ebccfb15790b80",
+    "image_id": "sha256:5734d71c34450556292213df1394977cf13bdefa31c8bc89afec5557c2455062",
+    "tar_bound_seconds": 900,
+    "export_and_independent_verification_seconds": 351.64964169999996,
+    "export_exit": 0,
+    "check_only_exit": 0,
+    "actual_export_invocations": 1,
+    "archive_report_sha256": "9076b0aae69d6bc79b3b98e534b3d9692fe644c58c3b92727ca13ad036605b0d",
+    "wrapper_receipt_sha256": "c6486b34a27ed80979ea8511f48eeea9d5abd3ee2a242562f4331fe30ccf9f0f",
+    "verified_utc": "2026-10-20T14:06:21.1261468Z",
+    "accepted_desktop_context_count": 20,
+    "desktop_policy_sha256": "28181ea8ac9d84e757b8c327a55b4180a683b5a312b7e962cdd30eba20d7bdea",
+    "prior_refused_preflight_actual_exports": 0,
+    "no_guard_bypass_or_bound_extension": true
+  },
+  "historical_partial_deletion": {
+    "path": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\volumes\\cxr-audit_cxr_artifacts-20261018-205810.tar.partial",
+    "bytes": 3824896000,
+    "deleted_utc": "2026-10-20T14:08:02.0928110Z",
+    "evidence_sha256": "7c85f42ec4cee44e00b2ad476baf912b85f5cb40aa9ba5a7dcfd34a9e3fc2421",
+    "only_after_verified_new_export": true
+  },
+  "weekly_task": {
+    "name": "CXR Artifacts Weekly",
+    "enabled": true,
+    "run_level": "Highest",
+    "logon_type": "Interactive",
+    "next_run_local": "2026-10-25T23:45:00.0000000+02:00",
+    "schedule": "Sunday 23:45 local time, offset-free start boundary 2026-10-25T23:45:00",
+    "xml": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\task-definitions\\CXR Artifacts Weekly_enabled_20261020.xml",
+    "xml_sha256": "92c958cdee0684307bbf03681e75e60e0e7b1a44efafbf1ab2b5120a2446bc55",
+    "activation_evidence_sha256": "d29de36abd4da80d6ab13cd8fc8fbc8ddb42678a827e259d71e60d22085ca288",
+    "enabled_utc": "2026-10-20T14:09:28.2889753Z",
+    "other_tasks_modified": false,
+    "busy_behavior": "logged skip when any container or unverified/non-desktop GPU process is present; no pull or build"
+  },
+  "container_release": {
+    "request": "20261020-1710_s05b_artifact_export_EXPORT_RELEASE.md",
+    "sha256": "acf797f346f5a2ca90a0fa82d54a841709ce4b8f1042500c3f3a3fd13de53f9f",
+    "scope": "isolated CPU synthetic checks only; no new real stage, paid run or upload approval"
+  },
+  "monitor": {
+    "automation_id": "monitor-s05b-and-advance-to-seed-42",
+    "status": "PAUSED"
+  },
+  "scientific_holds": {
+    "HG_7": "OPEN",
+    "HG_8": "OPEN",
+    "HG_9": "OPEN",
+    "new_study_stages_authorized": false,
+    "uploads_performed": false,
+    "sealed_outcome_access": false
+  },
+  "preservation": "S05a backups, nightly bundles and daily backup task were not modified by these operations. Failed preflight and earlier proposal/review evidence remain retained."
+}

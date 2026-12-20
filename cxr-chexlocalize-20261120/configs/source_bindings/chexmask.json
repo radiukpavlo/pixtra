@@ -1,0 +1,30 @@
+{
+  "layer": "chexmask",
+  "release": "1.0.0",
+  "license": "CC BY 4.0",
+  "status": "joins_verified_on_mount",
+  "documented_on": "2026-09-24",
+  "observed_on_mount": "2026-09-26",
+  "acquired_via": "PhysioNet's AWS access point for this project (the address appears on the project page after 'Enable AWS access'; docs/DATA_ACQUISITION_AGENTS_PROMPT.md 2.3), after linking an AWS IAM user to the PI's PhysioNet account; every file matched the release SHA256SUMS.txt",
+  "files": {
+    "padchest_gr": {"file": "OriginalResolution/Padchest.csv", "id_column": "ImageID", "sha256": "89e8aed4ea92befdd394a4b5c6423cb8d895f3e24bd3092dd150938082922fed", "bytes": 4602675095, "records": 96184},
+    "rsna": {"file": "OriginalResolution/ChestX-Ray8.csv", "id_column": "Image Index", "sha256": "48766ab0268235d63666bb2bacbd9f642b33fce7c1be40b9e1ecb381605545fa", "bytes": 2192460565, "records": 112120},
+    "mimic": {"file": "OriginalResolution/MIMIC-CXR-JPG.csv", "id_column": "dicom_id", "sha256": "3700b5502e4733b9665b8f071dedb833ab449006caa1dc4ecb2a42eef716346c", "bytes": 12982555253}
+  },
+  "columns": ["<id>", "Dice RCA (Mean)", "Dice RCA (Max)", "Landmarks", "Left Lung", "Right Lung", "Heart", "Height", "Width"],
+  "columns_verified": {"Padchest.csv": true, "ChestX-Ray8.csv": true, "MIMIC-CXR-JPG.csv": "not yet read"},
+  "mask_encoding": "run-length encoding at source image resolution; decode with the CheXmask repository script (start index and ordering not assumed)",
+  "decoder_code": {"repository": "https://github.com/ngaggion/CheXmask-Database", "commit": "8ae0c338caced10869f8be1860e320146c40d096", "license": "GPL-3.0", "location": "/cache/tools/CheXmask-Database (outside the repository)"},
+  "landmark_serialization": "two formats observed (NumPy-array string; flat comma list)",
+  "quality": {"column": "Dice RCA (Mean)", "threshold": 0.70},
+  "joins": {
+    "padchest_gr": {"rule": "PadChest-GR image key == PadChest ImageID", "status": "verified_on_mount",
+                    "observed": "4310 of 4555 PadChest-GR ImageID values have a record; for all 4310, Height and Width equal the PNG dimensions; the other 245 images have no mask (E3M cells QC_BLOCKED, reason MASK_MISSING)"},
+    "rsna": {"rule": "mapping img_id == Image Index", "status": "verified_on_mount",
+             "observed": "all 30000 mapping img_id values have a record, all 1024 x 1024",
+             "geometry_preservation_png_to_dicom": "verified_on_mount: the NIH-PNG-based masks are 1024 x 1024, and all 30000 RSNA DICOMs have Rows = Columns = 1024; mirroring is still checked on two landmark cases (orientation_contract)"},
+    "mimic": {"rule": "dicom_id == dicom_id", "coverage": "PA/AP images only", "status": "pending PhysioNet access to MIMIC-CXR-JPG"}
+  },
+  "orientation_contract": {"left_lung_column_is_patient_left": true, "check": "heart centroid on the same side as the mask labelled Left Lung; DICOM orientation and photometric handling must not mirror", "landmark_cases_per_cohort": 2},
+  "landmark_cases": {"padchest_gr": [], "rsna": [], "mimic": []}
+}

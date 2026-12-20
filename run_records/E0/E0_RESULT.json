@@ -1,0 +1,13 @@
+{
+  "F_floor": "PASS",
+  "containers": 0,
+  "job_id": "5574059",
+  "mode": "E0",
+  "operator_sha256": "0665f34c62f4f9292af6b67270dbda44e51a1a33cf5eb567cdc9e1e97465d394",
+  "pinset_sha256": "b3b21a6cbee13d0ae7245811d86a5df4ce3b6c74d7cb8af303752c3ac6a2d7c0",
+  "precheck_sha256": "db2054c228454c0d0ecaa1643d83fa9632f1082b85f3a9d353880b15278b05d5",
+  "remote": "__PIXTRA_HPC_HOME_FF3048533811__/__PIXTRA_HPC_ACCOUNT_965B93152EC6__/isic2017/records/r1_k1_k2_e0_20261213T224647Z",
+  "state": "PASS",
+  "submit_wait_exit": 0,
+  "utc": "2026-12-13T23:09:53.383561+00:00"
+}

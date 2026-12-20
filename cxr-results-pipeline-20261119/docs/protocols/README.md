@@ -1,0 +1,15 @@
+# Operating procedures (v4)
+
+These standard operating procedures (SOPs) put [`SPECIFICATION.md`](../../SPECIFICATION.md) 4.0.0 and its binding interview record [ADR-0004](../adr/0004-v4-semantic-ready-network-and-cloud-compute.md) into practice. They change no protocol value: where an SOP disagrees with the SPEC, ADR-0004 or the frozen files under `configs/` and `registry/`, those win. Start every session at [`docs/knowledge_base/00_SESSION_START.md`](../knowledge_base/00_SESSION_START.md); the glossary is [`CONTEXT.md`](../../CONTEXT.md).
+
+| SOP | Covers |
+|---|---|
+| [SOP-01 Compute](SOP-01_COMPUTE.md) | The compute tiers (Modal L40S for the full-train fine-tunes and the detector, the Colab L4 for the cross-fitted fine-tunes and the synthetic sandbox, and the GTX 1080 workstation; ADR-0004 decision 35), where each stage runs, settings, cost guard, $100 cap and Modal credits, the Colab compute-unit guard and the use rule for Colab's AI features, ledgers, workstation GPU use at any hour with power and operation under power cuts (checkpoints, safe stop, resume; decision 36), the cross-hardware check, and the PI's one-time setup |
+| [SOP-02 Data governance](SOP-02_DATA_GOVERNANCE.md) | The cloud-processing exception CPE-CXR-1: dataset × partition × location rules, agreement excerpts, the upload procedure, retention, incidents, and the rule that no restricted data go to any LLM service, Colab's and Drive's generative AI features included (decision 36) |
+| [SOP-03 MIMIC activation](SOP-03_MIMIC_ACTIVATION.md) | From PhysioNet credentialing to frozen inference (S18), workstation only, with the 6 November 2026 access cut-off (MIMIC optional for this paper) |
+| [SOP-04 Freezes and preregistration](SOP-04_FREEZE_AND_PREREGISTRATION.md) | The S05 recipe lock (`protocol/S05_RECIPE_LOCK.json`, which lets CheXpert pretraining start before Freeze 1; decision 36), Freeze 1 (signed tag `protocol-v4.0.0` and embargoed OSF registration), Freeze 2 (`FROZEN_ENCODERS.json`), the rules freeze (`FROZEN_RULES.json`), Freeze 3 (`FROZEN.json`), and amendments after each |
+| [SOP-05 Run provenance](SOP-05_RUN_PROVENANCE.md) | Run ids, stage and fit records, rulebook provenance and determinism, ledgers, freeze markers, the blocked-artifact protocol and the replay boundary |
+| [SOP-06 Execution sequence](SOP-06_EXECUTION_SEQUENCE.md) | The readiness-gated stages S00–S20 with acceptance checks, and the human-gate checklist; supersedes the v3 execution plan |
+| [SOP-07 Manuscript bundle](SOP-07_MANUSCRIPT_BUNDLE.md) | The *Journal of Imaging* paper and MDPI bundle (S20): venue, structure, the primary rulebook card, tier wording, statements, checklists, cover letter and QA |
+
+**Conventions.** Human steps are numbered, with one command per block, the expected output marked ✅, stop conditions marked ⛔, click paths before commands, and a closing "paste back" block. Commands follow the CLI contract `python -m cxr_audit.cli <stage> [options]`; options are provisional until each stage exists. Facts read from the accounts are marked with their observation date; unknowns are marked [TO VERIFY] and appear in the human-gate checklist of SOP-06.

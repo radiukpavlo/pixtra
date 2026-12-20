@@ -1,0 +1,98 @@
+# Production rulebooks (ADR-0004 decisions 18-21, D36-D39). Implemented by src/cxr_audit/semtra/production_rules.py;
+# RulePolicy.from_config reads candidate_ladder, list_learner, certification.tiers and legibility. All criteria are
+# prespecified here and never tuned on evaluation data.
+guarantee: every_in_scope_head_gets_an_ordered_production_rulebook_with_an_explicit_default_rule
+empty_rulebook_for_in_scope_head: not_acceptable           # BLOCKED_DATA_ACCESS and NE still apply when inputs do not exist
+substrate:                                   # decision 19 (D37)
+  discovery_rows: crossfitted_out_of_fold_train_rows
+  discovery_decisions: d_model_of_E_k_at_its_own_validation_select_max_f1
+  certification_rows: pooled_validation      # validation_select U validation_gate, 455 studies
+  certification_bundle: full_train_seed17
+  test_role: final_evaluation_of_frozen_tier_labelled_rulebooks
+  primary_seed: 17
+  stability_seeds: [23, 42, 101, 202]
+candidate_ladder:                            # variable-precision rough sets, searched per consequent class
+  beta: 0.10
+  search_per_consequent_class: [positive, negative]
+  levels:
+    - {level: L1, min_confidence: 0.90, min_support: 30}   # v3 D11
+    - {level: L2, min_confidence: 0.80, min_support: 30}
+    - {level: L3, min_confidence: 0.70, min_support: 20}
+  record_level_per_rule: true
+  max_candidates_per_class: 50               # SPEC §11.5; A7-CFG-20261018, R27; PI decision recorded 2026-10-22 (A7-CFG-20261022-K11); HG-8 approved 2026-10-28
+list_learner:                                # deterministic sequential covering
+  selection: highest_ladder_level_among_candidates_still_supported_on_uncovered_rows
+  still_supported: uncovered_matches_at_least_the_level_min_support      # implementation reading; see production_rules.py
+  tie_break: [wilson_lower_bound_of_precision_on_uncovered_rows, support, fewer_conditions, lexical_predicate_names]
+  stop: [cap_reached, no_candidate_qualifies]
+  default_rule: majority_consequent_of_uncovered_rows
+  default_tie: negative
+  positive_class: 1
+  negative_class: 0
+  class_coverage_guarantee: true             # append the best positive candidate below the cap; replace the last rule at the cap
+certification:                               # decision 18 (D36), on the pooled validation split
+  matched_counts: first_fire_decision_list
+  wilson_confidence: 0.95
+  tiers:
+    CERTIFIED: {min_matched: 30, min_wilson_lower_bound: 0.75}        # the v3 D11 values
+    PROVISIONAL: {min_matched: 10, min_point_precision: 0.75}
+    UNCERTIFIED: everything_else_including_the_default_unless_it_meets_a_criterion
+  routes: [certified, provisional, uncertified, default]
+  default_route_accounting: no_certified_rule_evidence    # v3 reason codes kept for accounting
+  cross_validated: {fit_folds: 4, evaluate_fold: 1, report: [fidelity_per_tier, coverage_per_tier, rule_set_jaccard_across_folds_and_seeds]}
+  certified_minority:                        # D55 (amendment 2026-10-18): a label, not a tier; SPEC §11.8 E34
+    consequent_class: positive               # list_learner.positive_class; negative rules never carry it
+    min_matched: 15
+    min_wilson_lower_bound: 0.60
+    counting: first_fire_decision_list       # the same m_i and k_i as the tiers
+    applies_to: positive_rules_not_certified_under_E29_including_a_positive_default
+    counts_toward: adequacy_criterion_1_minority_sensitivity_only
+legibility:                                  # decision 21 (D39)
+  max_rules: 12                              # plus the default rule
+  max_conditions: 3
+  predicate_forms: [state_equals_named_level, value_at_most_threshold, value_above_threshold, value_in_right_closed_interval, integer_count_at_most_or_at_least]   # right-closed bins (SPEC §11.3.2; decision 21)
+  negated_compounds: forbidden
+  absent_is_a_state: true
+  display_fields: [display_name, display_unit, display_levels]   # registry fields
+  snap_significant_figures: 2
+  snap_alternative: registered_named_level
+  snap_before_certification: true
+  published_per_rule: [english_sentence, formal_boolean_form, tier, ladder_level, support_confidence_wilson_on_discovery_crossvalidated_validation, coverage, fidelity]
+  example_traces:                            # decision 23 (D41); PI decision of 2026-09-30
+    per_rule: one_id_free_trace_in_the_restricted_rulebook_json_only
+    published_total_max: 6                   # across manuscript and supplement; one per prespecified case role
+    selection: salted_hash_outcome_independent
+  determinism: byte_identical_files_for_identical_inputs
+adequacy:                                    # reported as met or not met; not hypothesis tests
+  - at_least_one_certified_rule_per_consequent_class
+  - {test_balanced_fidelity_to_d_model_lower_bound_95: 0.70}
+  - certified_coverage_reported_with_ci
+adequacy_sensitivities:                      # D55: reported beside the primary criteria, never replacing them
+  criterion_1_minority: positive_class_met_by_a_certified_or_certified_minority_rule_negative_class_by_a_certified_rule
+baselines:                                   # same predicates
+  cart: {max_leaves: 12, min_samples_leaf: 20}   # minimum leaf PI-confirmed 2026-10-14 (decision 26; the L3 minimum support)
+  one_r: true
+  majority_class: true
+scope:                                       # decision 20 (D38)
+  core_head: {head: Y_pcgr_core, cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap], seed: 17}
+  reference_core_head: {head: Y_pcgr_core, cells: [rn50_gap_v3ref], seed: 17, role: secondary_descriptive}   # decision 22 (D40)
+  auxiliary_heads: {heads: as_D14, cells: [cnxt_grid], seed: 17, role: secondary_descriptive}
+  companions: {cell: cnxt_grid, head: Y_pcgr_core, rulebooks: [label, measured_b_oracle], form: ordered_list}
+predicate_set:                               # SPEC §11.1; mask-tier exclusion PI-confirmed 2026-10-14 (decision 24, D42)
+  primary: registry_rule_role_antecedents_in_blocks_a_b_and_c_except_centroids
+  block_d_E3M_mask_tier: excluded_from_every_primary_rulebook
+  named_sensitivities: [with_E3M_mask_features, shared_geometry_v3_set]   # SPEC §13.3 mask-tier row; §11.1
+tautology_exclusions:
+  Y_pcgr_core: [opacity_core, alveolar_pattern, consolidation, infiltrates]
+  auxiliary_head: own_finding_assertion_and_its_location_tokens
+outputs_per_head: [rulebook.json, rulebook.md, latex_table, rulebook_card]   # rulebook.json is canonical
+
+eligibility:                                # SPEC §11.2; A7-CFG-20261018, R27; PI decision recorded 2026-10-22 (A7-CFG-20261022-K11); HG-8 approved 2026-10-28
+  min_consequent_class_support_train_anchors: 20
+  max_post_discretization_object_disagreement: 0.10
+near_miss:                                  # SPEC §11.9 (E16); A7-CFG-20261018; PI decision recorded 2026-10-22 (A7-CFG-20261022-K08); HG-8 approved 2026-10-28
+  min_antecedents: 2
+  satisfied: all_but_one
+  max_listed: 5
+  ranking: [similarity, discovery_support, rule_id]
+  changes_decision_or_route: false

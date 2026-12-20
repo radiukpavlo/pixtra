@@ -1,0 +1,88 @@
+% Value-free build prefix (PI FINAL 20261211-2002). Loaded by build_article.ps1 before the document
+% unless -WithValues is given. It keeps every results file out of the build, so the PDF shows slot
+% names only: a results file counts as absent and is neither probed nor read, a built table becomes a
+% stand-in that still defines its label, and a results figure becomes an empty frame. It changes no
+% source file and no results file. Every blocked attempt writes one line LANE-VALUEFREE-BLOCKED with
+% the route and the path to the log. The build script then checks the file-access trace of the run.
+\makeatletter
+% Patterns as plain characters. A file name is a results file when it holds one of these.
+\edef\lanevf@p@a{\detokenize{rp_out}}
+\edef\lanevf@p@b{\detokenize{/evidence/}}
+\edef\lanevf@p@c{\detokenize{results_values}}
+\edef\lanevf@p@d{\detokenize{r1_values_bind}}
+\edef\lanevf@p@e{\detokenize{/artifacts/}}
+% The same when it starts with one of these (the bar marks the start of the name).
+\edef\lanevf@p@f{\detokenize{|r1/}}
+\edef\lanevf@p@g{\detokenize{|./r1/}}
+\edef\lanevf@bar{\detokenize{|}}
+\edef\lanevf@slash{\detokenize{/}}
+% \lanevf@has{pattern}: sets \ifin@ when the name holds the pattern; keeps a true answer.
+\def\lanevf@has#1{%
+  \ifin@\else
+    \edef\lanevf@tmp{\noexpand\in@{#1}{\lanevf@bar\lanevf@path}}\lanevf@tmp
+  \fi}
+% \lanevf@under\macro: the same when the name starts with the folder that \macro holds, if it is defined.
+\def\lanevf@under#1{%
+  \ifin@\else\ifdefined#1%
+    \protected@edef\lanevf@dir{#1}%
+    \edef\lanevf@dir{\detokenize\expandafter{\lanevf@dir}}%
+    \ifx\lanevf@dir\@empty\else
+      \edef\lanevf@tmp{\noexpand\in@{\lanevf@bar\lanevf@dir\lanevf@slash}{\lanevf@bar\lanevf@path}}\lanevf@tmp
+    \fi
+  \fi\fi}
+% \lanevf@check{name}: true (\ifin@) when the expanded file name is a results file.
+\def\lanevf@check#1{%
+  \protected@edef\lanevf@path{#1}%
+  \edef\lanevf@path{\detokenize\expandafter{\lanevf@path}}%
+  \in@false
+  \lanevf@has\lanevf@p@a\lanevf@has\lanevf@p@b\lanevf@has\lanevf@p@c\lanevf@has\lanevf@p@d
+  \lanevf@has\lanevf@p@e\lanevf@has\lanevf@p@f\lanevf@has\lanevf@p@g
+  \lanevf@under\rpout\lanevf@under\rOneOut\lanevf@under\caserel\lanevf@under\selrel}
+\def\lanevf@pick{\ifin@\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
+\def\lanevf@note#1{\typeout{LANE-VALUEFREE-BLOCKED #1 \lanevf@path}}
+% 1. \IfFileExists: a results file counts as absent and is not probed. This also closes the routes that
+%    sit behind such a test in the documents: the round-1 bind file, the table bodies read by the
+%    primitive input, and the figure slots.
+\let\lanevf@IFE\IfFileExists
+\protected\long\def\IfFileExists#1#2#3{%
+  \lanevf@check{#1}%
+  \lanevf@pick{\lanevf@note{exists}#3}{\lanevf@IFE{#1}{#2}{#3}}}
+% 2. \InputIfFileExists: the same.
+\let\lanevf@IIFE\InputIfFileExists
+\protected\long\def\InputIfFileExists#1#2#3{%
+  \lanevf@check{#1}%
+  \lanevf@pick{\lanevf@note{inputifexists}#3}{\lanevf@IIFE{#1}{#2}{#3}}}
+% 3. \input{...}: a built table becomes a stand-in with its label; any other results file is skipped.
+\let\lanevf@iinput\@iinput
+\def\@iinput#1{%
+  \lanevf@check{#1}%
+  \lanevf@pick{\lanevf@note{input}\expandafter\lanevf@standin\expandafter{\lanevf@path}}{\lanevf@iinput{#1}}}
+\edef\lanevf@p@t{\detokenize{/tables/}}
+\edef\lanevf@p@x{\detokenize{.tex}}
+\def\lanevf@standin#1{% #1 is the name as plain characters
+  \edef\lanevf@tmp{\noexpand\in@{\lanevf@p@t}{#1}}\lanevf@tmp
+  \ifin@
+    \edef\lanevf@tmp{\noexpand\in@{\lanevf@p@x}{#1}}\lanevf@tmp
+    \ifin@
+      \def\lanevf@tmp{\lanevf@table#1\@nil}%
+    \else
+      \edef\lanevf@tmp{\noexpand\lanevf@table#1\lanevf@p@x\noexpand\@nil}%
+    \fi
+    \expandafter\lanevf@tmp
+  \fi}
+% \lanevf@table<folder>/tables/<name>.tex<rest>\@nil, with the two delimiters as plain characters.
+\edef\lanevf@x{\def\noexpand\lanevf@table##1\lanevf@p@t##2\lanevf@p@x##3\noexpand\@nil}
+\lanevf@x{%
+  \typeout{LANE-VALUEFREE-TABLE-OFF #2}%
+  \begin{table}[H]\caption[Display off]{\textbf{[Built table not shown in this build: #2]}}\label{tab:#2}\end{table}}
+% 4. \includegraphics: a results figure becomes an empty frame.
+\AtBeginDocument{%
+  \@ifundefined{includegraphics}{}{%
+    \let\lanevf@IG\includegraphics
+    \renewcommand\includegraphics[2][]{%
+      \lanevf@check{#2}%
+      \lanevf@pick
+        {\lanevf@note{graphics}\typeout{LANE-VALUEFREE-FIGURE-OFF}\fbox{\parbox[c][3cm][c]{0.6\linewidth}{\centering\textbf{[Results figure not shown in this build]}}}}%
+        {\lanevf@IG[#1]{#2}}}}}
+\makeatother
+\typeout{LANE-VALUEFREE-BUILD}

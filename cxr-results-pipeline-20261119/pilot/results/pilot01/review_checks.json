@@ -1,0 +1,141 @@
+{
+  "denominators": {
+    "opacity_core_observed_rows": 1247,
+    "positives": 224,
+    "negatives_by_tier": {
+      "E2N_NORMAL_STUDY": 939,
+      "E2L_REPORT_LLM": 84
+    },
+    "not_mentioned_rows": 1938,
+    "transition_auroc_observed_rows": 0.8647928012847368,
+    "classifier_auroc_observed_rows": 0.8391984359726296,
+    "transition_score_auroc_vs_Y_all_rows": 0.7601422661263086,
+    "classifier_auroc_vs_Y_all_rows": 0.7672329570125923,
+    "transition_score_auroc_vs_Y_all_rows_ci": [
+      0.7214274066917209,
+      0.7954364962242344
+    ],
+    "classifier_auroc_observed_rows_ci": [
+      0.8046351104827939,
+      0.8703456252471051
+    ]
+  },
+  "per_class_coverage": {
+    "primary_shared_geometry": {
+      "acc0": 2825,
+      "n0": 2947,
+      "acc1": 77,
+      "n1": 238,
+      "acc1_contradicted": 77,
+      "coverage_model_negative": 0.9586019681031558,
+      "coverage_model_positive": 0.3235294117647059
+    },
+    "internal_rich": {
+      "acc0": 1368,
+      "n0": 2947,
+      "acc1": 32,
+      "n1": 238,
+      "acc1_contradicted": 32,
+      "coverage_model_negative": 0.46420088225313877,
+      "coverage_model_positive": 0.13445378151260504
+    },
+    "label_companion_shared_geometry": {
+      "acc0": 2587,
+      "n0": 2947,
+      "acc1": 81,
+      "n1": 238,
+      "acc1_contradicted": 81,
+      "coverage_model_negative": 0.8778418730912793,
+      "coverage_model_positive": 0.3403361344537815
+    },
+    "label_companion_internal_rich": {
+      "acc0": 1330,
+      "n0": 2947,
+      "acc1": 32,
+      "n1": 238,
+      "acc1_contradicted": 32,
+      "coverage_model_negative": 0.4513064133016627,
+      "coverage_model_positive": 0.13445378151260504
+    },
+    "primary_entropy_only_v1": {
+      "acc0": 2641,
+      "n0": 2947,
+      "acc1": 77,
+      "n1": 238,
+      "acc1_contradicted": 77,
+      "coverage_model_negative": 0.8961655921275874,
+      "coverage_model_positive": 0.3235294117647059
+    },
+    "primary_three_quantile_v1": {
+      "acc0": 2906,
+      "n0": 2947,
+      "acc1": 77,
+      "n1": 238,
+      "acc1_contradicted": 77,
+      "coverage_model_negative": 0.9860875466576179,
+      "coverage_model_positive": 0.3235294117647059
+    },
+    "primary_wedd_uniform_mm_v1": {
+      "acc0": 2824,
+      "n0": 2947,
+      "acc1": 77,
+      "n1": 238,
+      "acc1_contradicted": 77,
+      "coverage_model_negative": 0.9582626399728538,
+      "coverage_model_positive": 0.3235294117647059
+    },
+    "measured_oracle_model": {
+      "acc0": 2857,
+      "n0": 2947,
+      "acc1": 161,
+      "n1": 238,
+      "acc1_contradicted": 161,
+      "coverage_model_negative": 0.9694604682728198,
+      "coverage_model_positive": 0.6764705882352942
+    }
+  },
+  "constant_negative_fidelity_all_images": 0.9252747252747253,
+  "eligible_only_primary": {
+    "eligible_in_all_folds": {
+      "box_union_fraction": 5,
+      "box_centroid_x": 0,
+      "box_centroid_y": 0,
+      "box_band_top_fraction": 0,
+      "box_band_middle_fraction": 5,
+      "box_band_bottom_fraction": 1
+    },
+    "families": [
+      "union_area",
+      "bands"
+    ],
+    "rho": -0.020673249096072488,
+    "ci": [
+      -0.054524717668038285,
+      0.012878731717038764
+    ],
+    "per_family": {
+      "union_area": -0.02530801873183508,
+      "bands": -0.016038479460309896
+    }
+  },
+  "pointing_image_level": {
+    "gradcam_argmax_hits": 9,
+    "n": 216,
+    "transition_centroid_hits": 40,
+    "transition_band_tv_n": 195
+  },
+  "bh_F1": {
+    "n_comparisons": 67,
+    "significant_favouring_ridge": [
+      "opacity_core",
+      "pleural_effusion",
+      "cardiomegaly",
+      "support_devices_any",
+      "aux_aortic_elongation",
+      "core_bilateral",
+      "core_zone_hilar",
+      "mask_lung_area_fraction"
+    ],
+    "significant_favouring_mean": 44
+  }
+}

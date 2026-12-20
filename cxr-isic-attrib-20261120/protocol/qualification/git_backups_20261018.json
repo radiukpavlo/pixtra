@@ -1,0 +1,43 @@
+{
+  "verified_utc": "2026-10-18T18:12:14.0688258Z",
+  "bundles": [
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\transition-matrix-x-ray",
+      "bundle": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\git\\transition-matrix-x-ray-20261018.bundle",
+      "bytes": 62383462,
+      "sha256": "212d2bf8dcaab4a9921e6c9ef8e1b4c91bb7b14079fae4c1a7dc6b4a29e9775a"
+    },
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-stream1",
+      "bundle": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\git\\cxr-stream1-20261018.bundle",
+      "bytes": 61953049,
+      "sha256": "8fd1ff173b24891bb8b49a5696d2fbe4787186809633b88842ccddd996740af0"
+    },
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-stream2",
+      "bundle": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\git\\cxr-stream2-20261018.bundle",
+      "bytes": 61942952,
+      "sha256": "830661f1e53ba018399e632f63032643e0c08477b6c0e6ebe4fa87733135fefe"
+    },
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-stream3",
+      "bundle": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\git\\cxr-stream3-20261018.bundle",
+      "bytes": 61934290,
+      "sha256": "689e5b575a0dfa18b38b26068309a3b5dab6cc32ff72543cc9349e720fa5d41f"
+    },
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-s05b-run",
+      "bundle": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\git\\cxr-s05b-run-20261018.bundle",
+      "bytes": 61934282,
+      "sha256": "5bf19309938cae1d4b9fd62c87681aae4a868dbf4ce272c6951df8911498b1c5"
+    }
+  ],
+  "skipped": [
+    {
+      "repository": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-manuscript",
+      "reason": "not yet created"
+    }
+  ],
+  "retention": 7,
+  "scope": "all Git refs; uncommitted and ignored files are not in bundles"
+}

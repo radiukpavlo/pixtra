@@ -1,0 +1,51 @@
+# Transition estimator and comparators (SPECIFICATION.md 3.0.0, Section 9).
+latent_preprocessing:
+  zero_variance_removal: true
+  standardize: training_mean_sd
+  pca: {variance_retained: 0.99, rank_cap: 128, rank_cap_sensitivities: [32, 64], also_cap_at_n_fit_minus_1: true}
+target_transforms:
+  bool: {transform: identity, standardize: {mu: 0, s: 1}}
+  fraction: {transform: identity, standardize: observed_training, sensitivity: logit_clipped}
+  count: {transform: identity_count, standardize: observed_training, sensitivity: log1p}
+  min_observed_fitting_rows: 10
+  imputation: none
+estimator:
+  primary: masked_ridge_unpenalized_intercept
+  objective_convention: mean_loss                  # penalty enters as |O_j| * lambda in the SVD shrinkage
+  svd_cutoff: "max(|O_j|, r) * eps_machine * sigma_1"
+  lambda_grid: [0.0, 1.0e-6, 1.0e-4, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  lambda_selection: per_target_inner_folds        # single global lambda = sensitivity
+  selection_metric: {continuous: mae_original_units, bool: brier_raw_score}
+  tie_break: larger_lambda
+nested_folds:
+  outer: 5
+  inner: 4
+  grouping: patient
+  stratification: Y_pcgr_core_anchor
+comparators:
+  mean_baseline: observed_training_mean
+  pseudoinverse: same_columns_masks_centering_intercept_as_ridge
+  nonlinear:
+    architecture: [128, 64]
+    activation: gelu
+    dropout: 0.1
+    loss: masked_mse_standardized_plus_brier_for_bool_normalized_by_observed_count
+    learning_rates: [1.0e-4, 1.0e-3]
+    weight_decays: [1.0e-5, 1.0e-3]
+    seeds_per_outer_fold: 5
+    early_stopping: inner_folds
+linearity_criterion:
+  relative_pooled_masked_mae_improvement_min: 0.02
+  folds_required: 4_of_5
+  core_subset: [box_union_fraction, box_centroid_x, box_centroid_y, box_band_top_fraction, box_band_middle_fraction, box_band_bottom_fraction, core_left, core_right, opacity_core]
+  executed_pipeline_stays_affine: true
+decoders:
+  fraction_projection: clip_to_domain
+  fraction_domain_guard_relative_width: 0.05
+  count_zero_floor: true
+  count_negative_guard: -0.1
+  round_counts_before_wedd: false
+bool_calibrator:
+  form: "sigmoid(a*score + b), a >= 0"
+  fit_on: validation_select
+  stored_separately_from_T: true

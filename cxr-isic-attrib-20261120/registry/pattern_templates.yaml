@@ -1,0 +1,45 @@
+# Radiographic pattern templates (SPECIFICATION.md 3.0.0, Section 11.8).
+# Research templates written from Fleischner terminology by the research team; no clinician authorship.
+# A template is "matched" when an eligible rule's antecedent set structurally implies the template
+# (exact inclusion of the listed conditions); no numeric alignment score is used in this study.
+
+version: "3.0.0"
+authorship: "research team; not physician-authored; descriptive only"
+
+templates:
+  - id: PT_focal_opacity_single_band
+    conditions: {opacity_core: present, box_band_count: "1"}
+    rulebooks: [shared_geometry, internal_rich]
+    support_status: supported
+    note: "Image-frame band, not an anatomical zone"
+  - id: PT_bilateral_opacity
+    conditions: {opacity_core: present, mask_box_bilateral: "1"}
+    rulebooks: [internal_rich]
+    support_status: supported_if_mask_tier_eligible
+    note: "Requires the E3M tier to pass eligibility"
+  - id: PT_opacity_with_same_side_effusion
+    conditions: {opacity_core: present, pleural_effusion: present, same_side: "core_left and effusion location left, or core_right and effusion location right"}
+    rulebooks: [internal_rich]
+    support_status: supported_padchest_only
+    note: "Requires effusion location labels; UNSUPPORTED on RSNA and MIMIC"
+  - id: PT_no_opacity
+    conditions: {opacity_core: absent, box_union_fraction: lowest_bin}
+    rulebooks: [shared_geometry, internal_rich]
+    support_status: supported
+  - id: PT_cavitary_opacity
+    conditions: {cavitation: present, opacity_core: present}
+    rulebooks: [internal_rich]
+    support_status: supported_padchest_only_expected_ineligible
+    note: "Cavitation has 14 images in PadChest-GR; likely fails the support gate"
+  - id: PT_lobar_consolidation
+    conditions: {}
+    support_status: unsupported
+    note: "No lobar-extent reference exists; report-derived lobe labels do not establish lobar consolidation"
+  - id: PT_air_bronchogram
+    conditions: {}
+    support_status: unsupported
+    note: "Two images in PadChest-GR; no reference"
+  - id: PT_central_vs_peripheral
+    conditions: {}
+    support_status: unsupported
+    note: "No peripheral token in the published location vocabulary; centroid is not anatomy"

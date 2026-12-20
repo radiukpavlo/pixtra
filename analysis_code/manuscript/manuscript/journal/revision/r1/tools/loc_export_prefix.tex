@@ -1,0 +1,182 @@
+% Location export prefix for the round-1 response letters (README.md, section "Location export").
+% Load it before the document on the pdflatex command line, as scripts/lane_valuefree.tex is loaded:
+%   pdflatex "\input{<tools>/loc_export_prefix.tex}\input{main_clean.tex}"
+% In a lane build, load scripts/lane_valuefree.tex first. The prefix changes no source file and, by design,
+% no printed text and no line or page break. It writes labels to the .aux file that hold two numbers only,
+% a vertical position and a page number:
+%   rloc:<doc>:<tag>:<index>:s   start of a change      rloc:<doc>:<tag>:<index>:e   its end
+%   rloc:<doc>:line:<n>          baseline of printed line number <n>
+% <doc> is the job name without a trailing _clean (or \rlocdoc if defined), <tag> is r.c or X, and <index>
+% counts tag executions in the order TeX meets them (trial typesetting passes leave gaps). The reader
+% (read_loc_labels.py) gives a change the line number whose baseline sits at the same position on the
+% same page; a change outside numbered lines (table cells, captions, floats, footnotes) gets a page only.
+% The change of a tag is the argument of the wrapper (\Rone, \Rtwo, \Rthree, \RX) that follows it, after
+% spaces and further tags; for a tag inside a wrapper and not followed by one, it runs from the tag to the
+% end of that wrapper; any other tag is a point and gets the :s label only.
+% Every label is a \pdfsavepos whatsit and a \write whatsit: both have no size, are no break points, and
+% TeX skips whatsits when it looks for a word to hyphenate (lineno's \linelabel is not used, because its
+% \vadjust node stops TeX from hyphenating the word that follows it). A start in vertical mode waits for
+% the next paragraph start; an end goes before trailing glue and after characters that directly follow
+% the wrapper, so that no kern or ligature is split. Define \rlocdiag before loading for one RLOC-DIAG
+% log line per label (label names and modes only).
+\makeatletter
+\ifx\rloc@loaded\@undefined
+\def\rloc@loaded{}
+% Document name.
+\ifx\rlocdoc\@undefined
+  \edef\rloc@tmp{\noexpand\rloc@setdoc\jobname\detokenize{_clean}\noexpand\rloc@nil}
+  \begingroup\edef\rloc@tmpb{\endgroup
+    \def\noexpand\rloc@setdoc##1\detokenize{_clean}##2\noexpand\rloc@nil{\def\noexpand\rloc@doc{##1}}}%
+  \rloc@tmpb
+  \rloc@tmp
+\else
+  \edef\rloc@doc{\rlocdoc}
+\fi
+\newcount\rloc@idx \newcount\rloc@nsp \newcount\rloc@depth \newcount\rloc@clines
+\newcount\rloc@chpar \newcount\rloc@cother \newcount\rloc@cdefer \newcount\rloc@cvmain \newcount\rloc@clate
+\newskip\rloc@skip
+\newif\ifrloc@clean \newif\ifrloc@endlike
+\let\rloc@i\relax \let\rloc@s\relax \let\rloc@Q\relax \let\rloc@E\relax
+\gdef\rloc@pending{}\gdef\rloc@frame{}\gdef\rloc@stack{}\gdef\rloc@deferred{}
+\def\rloc@diag#1{\ifx\rlocdiag\@undefined\else\typeout{RLOC-DIAG #1}\fi}
+% --- Writer: position and page, both expanded at shipout.
+\def\rloc@poslabel#1{\pdfsavepos
+  \edef\rloc@w{\write\@auxout{\string\newlabel{#1}{{\noexpand\the\noexpand\pdflastypos}{\noexpand\thepage}}}}%
+  \rloc@w}
+% Baseline record of each printed line number (made in lineno's output routine, inside the number box).
+\def\rloc@linepos{\global\advance\rloc@clines\@ne\rloc@poslabel{rloc:\rloc@doc:line:\the\c@linenumber}}
+% Write now, in the current mode.
+\def\rloc@now#1{%
+  \ifhmode
+    \ifinner \global\advance\rloc@cother\@ne\rloc@poslabel{#1}\rloc@diag{#1 hbox}%
+    \else \global\advance\rloc@chpar\@ne\rloc@poslabel{#1}\rloc@diag{#1 par}\fi
+  \else
+    \global\advance\rloc@cother\@ne
+    \ifmmode \rloc@poslabel{#1}\rloc@diag{#1 math}%
+    \else
+      \ifinner
+        \ifnum\lastnodetype=11 \rloc@skip\lastskip\unskip\rloc@poslabel{#1}\vskip\rloc@skip
+        \else \rloc@poslabel{#1}\fi
+        \rloc@diag{#1 vbox}%
+      \else \global\advance\rloc@cvmain\@ne\rloc@poslabel{#1}\rloc@diag{#1 vmain}\fi
+    \fi
+  \fi}
+% A start or point label: in vertical mode it waits for the next paragraph start.
+\def\rloc@start#1{\ifvmode \rloc@defer{#1}\else \rloc@now{#1}\fi}
+\def\rloc@defer#1{\global\advance\rloc@cdefer\@ne\g@addto@macro\rloc@deferred{\rloc@now{#1}}\rloc@diag{#1 deferred}}
+\def\rloc@flush{\let\rloc@tmpl\rloc@deferred\global\let\rloc@deferred\@empty\rloc@tmpl}
+\AddToHook{para/begin}[rloc]{\ifx\rloc@deferred\@empty\else\rloc@flush\fi}
+% An end label goes before trailing glue, so a line break there leaves it on the line it ends.
+\def\rloc@end#1{%
+  \ifhmode
+    \ifnum\lastnodetype=11 \rloc@skip\lastskip\unskip\rloc@now{#1}\hskip\rloc@skip
+    \else \rloc@now{#1}\fi
+  \else \rloc@now{#1}\fi}
+% --- Tags. Each tag joins the pending list; a look-ahead over spaces decides whether a wrapper follows.
+\def\rloc@tag#1{\global\advance\rloc@idx\@ne
+  \edef\rloc@tmpn{rloc:\rloc@doc:#1:\the\rloc@idx}%
+  \expandafter\g@addto@macro\expandafter\rloc@pending\expandafter{\expandafter\rloc@i\expandafter{\rloc@tmpn}}%
+  \rloc@nsp\z@\rloc@look}
+\def\rloc@look{\futurelet\rloc@nx\rloc@lookchk}
+\def\rloc@lookchk{%
+  \let\rloc@do\rloc@nowrap
+  \ifx\rloc@nx\@sptoken\let\rloc@do\rloc@eatsp\fi
+  \ifx\rloc@nx\revtag\let\rloc@do\rloc@chain\fi
+  \ifx\rloc@nx\revtagX\let\rloc@do\rloc@chain\fi
+  \ifx\rloc@nx\Rone\let\rloc@do\rloc@chain\fi
+  \ifx\rloc@nx\Rtwo\let\rloc@do\rloc@chain\fi
+  \ifx\rloc@nx\Rthree\let\rloc@do\rloc@chain\fi
+  \ifx\rloc@nx\RX\let\rloc@do\rloc@chain\fi
+  \rloc@do}
+\def\rloc@eatsp@{\advance\rloc@nsp\@ne\rloc@look}
+\expandafter\def\expandafter\rloc@eatsp\space{\rloc@eatsp@}
+% Put the consumed spaces back (the same tokens, so the same glue), then run \rloc@after.
+\def\rloc@putsp{\ifnum\rloc@nsp>\z@\advance\rloc@nsp\m@ne\expandafter\rloc@putsp@\else\expandafter\rloc@after\fi}
+\expandafter\def\expandafter\rloc@putsp@\expandafter{\space\rloc@putsp}
+\def\rloc@chain{\let\rloc@after\relax\rloc@putsp}
+% No wrapper follows: the pending tags become points, or changes that end with the enclosing wrapper.
+% Their start goes after the spaces, unless a paragraph or group end follows (then at the tag itself).
+\def\rloc@nowrap{%
+  \rloc@endlikefalse
+  \ifx\rloc@nx\par\rloc@endliketrue\fi
+  \ifx\rloc@nx\rloc@endwrap\rloc@endliketrue\fi
+  \ifx\rloc@nx\end\rloc@endliketrue\fi
+  \ifx\rloc@nx\egroup\rloc@endliketrue\fi
+  \ifrloc@endlike\rloc@points\let\rloc@after\relax\else\let\rloc@after\rloc@points\fi
+  \rloc@putsp}
+\def\rloc@points{\let\rloc@tmpl\rloc@pending\global\let\rloc@pending\@empty
+  \let\rloc@i\rloc@pt\rloc@tmpl\let\rloc@i\relax}
+\def\rloc@pt#1{\rloc@start{#1:s}\ifnum\rloc@depth>\z@\g@addto@macro\rloc@frame{\rloc@i{#1}}\fi}
+% --- Wrappers. The argument is read first, then the characters that directly follow the closing brace
+% are taken along, so that the end label never splits a kern or ligature (it goes after them). In the
+% clean build, paragraph ends at the very end of the argument are put back after the end label.
+\long\def\rloc@wrap#1#2{%
+  \def\rloc@w@cs{#1}\long\def\rloc@w@body{#2}\def\rloc@w@pars{}\def\rloc@w@run{}%
+  \ifrloc@clean\rloc@strippar\fi
+  \ifx\rloc@w@pars\@empty\expandafter\rloc@runloop\else\expandafter\rloc@wgo\fi}
+% (The leading \rloc@Q keeps TeX from stripping the braces of an argument that is a single group.)
+\def\rloc@strippar{\expandafter\rloc@sp@\expandafter\rloc@Q\rloc@w@body\rloc@Q\par\rloc@Q\rloc@E}
+\long\def\rloc@sp@#1\par\rloc@Q#2\rloc@E{\def\rloc@t{#2}%
+  \ifx\rloc@t\@empty\else
+    \expandafter\long\expandafter\def\expandafter\rloc@w@body\expandafter{\@gobble#1}%
+    \edef\rloc@w@pars{\rloc@w@pars\noexpand\par}\expandafter\rloc@strippar
+  \fi}
+\def\rloc@runloop{\futurelet\rloc@nx\rloc@runchk}
+\def\rloc@runchk{%
+  \let\rloc@do\rloc@wgo
+  \ifcat\noexpand\rloc@nx a\let\rloc@do\rloc@runtake\fi
+  \ifcat\noexpand\rloc@nx .\let\rloc@do\rloc@runtake\fi
+  \rloc@do}
+\def\rloc@runtake#1{\g@addto@macro\rloc@w@run{#1}\rloc@runloop}
+\def\rloc@wgo{%
+  \global\advance\rloc@depth\@ne
+  \xdef\rloc@stack{\noexpand\rloc@s{\unexpanded\expandafter{\rloc@frame}}\unexpanded\expandafter{\rloc@stack}}%
+  \gdef\rloc@frame{}%
+  \let\rloc@tmpl\rloc@pending\global\let\rloc@pending\@empty
+  \let\rloc@i\rloc@ws\rloc@tmpl\let\rloc@i\relax
+  \edef\rloc@tmp{\unexpanded\expandafter{\rloc@w@cs}{\unexpanded\expandafter{\rloc@w@body}}%
+    \unexpanded\expandafter{\rloc@w@run}\noexpand\rloc@endwrap\unexpanded\expandafter{\rloc@w@pars}}%
+  \rloc@tmp}
+\def\rloc@ws#1{\rloc@start{#1:s}\g@addto@macro\rloc@frame{\rloc@i{#1}}}
+\def\rloc@endwrap{%
+  \ifx\rloc@deferred\@empty\else\global\advance\rloc@clate\@ne\rloc@flush\fi
+  \let\rloc@tmpl\rloc@frame\let\rloc@i\rloc@we\rloc@tmpl\let\rloc@i\relax
+  \global\advance\rloc@depth\m@ne
+  \ifx\rloc@stack\@empty\PackageWarning{rloc}{Wrapper end without a start}\else
+    \expandafter\rloc@pop\rloc@stack\rloc@nil\fi}
+\def\rloc@we#1{\rloc@end{#1:e}}
+% Each stack entry is \rloc@s{frame}, so the rest (#2) never is a single brace group that TeX would strip.
+\def\rloc@pop\rloc@s#1#2\rloc@nil{\gdef\rloc@frame{#1}\gdef\rloc@stack{#2}}
+% --- Installation after the preamble: keep each original inner macro and call it unchanged.
+\def\rloc@save#1{%
+  \expandafter\ifx\csname #1 \endcsname\relax
+    \expandafter\let\csname rloc@o@#1\expandafter\endcsname\csname #1\endcsname
+  \else
+    \expandafter\let\csname rloc@o@#1\expandafter\endcsname\csname #1 \endcsname
+  \fi}
+% Line-number hooks: \linenumbers lets \makeLineNumber to \makeRunningLineNumber (or the pagewise one),
+% so those are wrapped too; the record goes first in the zero-width number box.
+\def\rloc@hookln#1{\@ifundefined{#1}{}{%
+  \expandafter\let\csname rloc@o@#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\edef\csname #1\endcsname{\noexpand\rloc@linepos\expandafter\noexpand\csname rloc@o@#1\endcsname}}}
+\def\rloc@install{%
+  \ifx\SHOWREVISIONMARKUP\@undefined\rloc@cleantrue\else\rloc@cleanfalse\fi
+  \rloc@hookln{makeRunningLineNumber}\rloc@hookln{makePagewiseLineNumber}\rloc@hookln{makeLineNumber}%
+  \rloc@save{revtag}\rloc@save{revtagX}\rloc@save{Rone}\rloc@save{Rtwo}\rloc@save{Rthree}\rloc@save{RX}%
+  \DeclareRobustCommand{\revtag}[2]{\rloc@o@revtag{##1}{##2}\rloc@tag{##1.##2}}%
+  \DeclareRobustCommand{\revtagX}{\rloc@o@revtagX\rloc@tag{X}}%
+  \DeclareRobustCommand{\Rone}[1]{\rloc@wrap\rloc@o@Rone{##1}}%
+  \DeclareRobustCommand{\Rtwo}[1]{\rloc@wrap\rloc@o@Rtwo{##1}}%
+  \DeclareRobustCommand{\Rthree}[1]{\rloc@wrap\rloc@o@Rthree{##1}}%
+  \DeclareRobustCommand{\RX}[1]{\rloc@wrap\rloc@o@RX{##1}}%
+  \typeout{RLOC-EXPORT doc=\rloc@doc\space clean=\ifrloc@clean yes\else no\fi}}
+\AddToHook{begindocument/before}[rloc]{\rloc@install}
+% Summary in the log (counts only), in lines short enough not to be wrapped. RLOC-CHECK must show all 0.
+\AddToHook{enddocument/afterlastpage}[rloc]{%
+  \typeout{RLOC-SUMMARY doc=\rloc@doc\space executions=\the\rloc@idx\space line-records=\the\rloc@clines}%
+  \typeout{RLOC-LABELS paragraph=\the\rloc@chpar\space other=\the\rloc@cother\space
+    deferred=\the\rloc@cdefer\space late=\the\rloc@clate\space vmain=\the\rloc@cvmain}%
+  \typeout{RLOC-CHECK depth=\the\rloc@depth\space
+    unflushed=\ifx\rloc@deferred\@empty 0\else 1\fi\space pending=\ifx\rloc@pending\@empty 0\else 1\fi}}
+\fi
+\makeatother

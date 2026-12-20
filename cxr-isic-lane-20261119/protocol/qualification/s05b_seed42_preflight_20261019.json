@@ -1,0 +1,48 @@
+{
+  "verified_utc": "2026-10-19T05:39:50.2535209Z",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "next_fit": "convnext_tiny_seed42",
+  "status": "blocked_host_readiness",
+  "seed23_completion": "completed_and_verified",
+  "seed23_backup": "sha256_verified",
+  "pause_expiry_utc": {
+    "updates": "2026-10-25T19:46:21Z",
+    "feature": "2026-10-25T19:46:21Z",
+    "quality": "2026-10-25T19:46:21Z"
+  },
+  "windows_update_reboot_pending": false,
+  "component_servicing_reboot_pending": false,
+  "pending_file_rename": {
+    "registry_value_present": true,
+    "raw_entry_count": 30,
+    "nonempty_entry_count": 16,
+    "value_json_sha256": "2acb432a61a1ea2cb352ad463246d7cb51fea9d89fec3747d8bdece1d0cbce6d"
+  },
+  "failed_checks": [
+    "no_pending_reboot: PendingFileRenameOperations contains queued operations"
+  ],
+  "running_containers": [],
+  "disks": [
+    {
+      "Name": "C",
+      "Free": 312993071104,
+      "Used": 315195174912
+    },
+    {
+      "Name": "E",
+      "Free": 60024688640,
+      "Used": 311032799232
+    },
+    {
+      "Name": "F",
+      "Free": 180632711168,
+      "Used": 318413963264
+    }
+  ],
+  "gpu_isolation": "not_attempted_because_reboot_readiness_is_blocked",
+  "nvidia_compute_query_note": "The earlier query included desktop processes under WDDM; no GPU-isolation pass is inferred from this list. The authorized resume script must perform its fresh measured isolation check after host readiness passes.",
+  "weekly_artifact_task_state": "Disabled",
+  "preserved_partial_bytes": 3824896000,
+  "actions": "No seed42 launch, restart, registry change, lock change, export or upload performed",
+  "next_action": "Resolve pending restart state, recheck readiness, then invoke authorized resume script only if every gate passes"
+}

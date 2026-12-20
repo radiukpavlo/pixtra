@@ -1,0 +1,30 @@
+{
+  "cohort": "mimic",
+  "status": "verify_on_mount",
+  "documented_on": "2026-09-24",
+  "releases": {"mimic_cxr": "2.1.0", "mimic_cxr_jpg": "2.1.0", "chest_imagenome": "1.0.0", "ms_cxr": "1.1.0"},
+  "files": {
+    "jpg_images": "files/p1X/p<subject_id>/s<study_id>/<dicom_id>.jpg (8-bit, histogram-equalized, original resolution)",
+    "metadata": {"file": "mimic-cxr-2.0.0-metadata.csv.gz", "columns": ["dicom_id", "PerformedProcedureStepDescription", "ViewPosition", "Rows", "Columns", "StudyDate", "StudyTime", "ProcedureCodeSequence_CodeMeaning", "ViewCodeSequence_CodeMeaning", "PatientOrientationCodeSequence_CodeMeaning"], "subject_and_study_id_present": "verify_on_mount"},
+    "split": {"file": "mimic-cxr-2.0.0-split.csv.gz", "columns": ["dicom_id", "study_id", "subject_id", "split"]},
+    "chexpert": {"file": "mimic-cxr-2.0.0-chexpert.csv.gz", "columns": ["subject_id", "study_id", "Atelectasis", "Cardiomegaly", "Consolidation", "Edema", "Enlarged Cardiomediastinum", "Fracture", "Lung Lesion", "Lung Opacity", "Pleural Effusion", "Pneumonia", "Pneumothorax", "Pleural Other", "Support Devices", "No Finding"], "encoding": {"1.0": "positive", "0.0": "negative", "-1.0": "uncertain", "blank": "unmentioned"}},
+    "negbio": {"file": "mimic-cxr-2.0.0-negbio.csv.gz", "columns": "same as chexpert"},
+    "test_set_labeled": {"file": "mimic-cxr-2.1.0-test-set-labeled.csv", "columns": "study_id + 14 categories; the parser permits source blank/1.0/0.0 and masks -1.0 if present (a parser policy, not a claim that -1.0 occurs in this release); actual source encoding verify_on_mount under the existing access gates; only the selected opacity column defines the radiologist endpoint; the other 13 columns have no role", "row_count": "verify_on_mount"},
+    "reports": {"archive": "mimic-cxr-reports.zip or .tar.gz (verify_on_mount)", "path_pattern": "files/p1X/p<subject_id>/s<study_id>.txt"},
+    "image_list": {"file": "IMAGE_FILENAMES or RECORDS", "status": "verify_on_mount"},
+    "imagenome": {"silver": "silver_dataset/scene_graph.zip (one JSON per image)", "gold": "gold_dataset/* (500 patients, 1000 images)", "scene_graph_keys": ["image_id", "viewpoint", "patient_id", "study_id", "gender", "age_decile", "objects", "attributes", "relationships"], "object_coordinates": {"padded_224": ["x1", "y1", "x2", "y2", "width", "height"], "original": ["original_x1", "original_y1", "original_x2", "original_y2", "original_width", "original_height"]}, "attribute_format": "category|relation|label", "zone_objects": ["left lung", "right lung", "left upper lung zone", "right upper lung zone", "left mid lung zone", "right mid lung zone", "left lower lung zone", "right lower lung zone", "left apical zone", "right apical zone", "left hilar structures", "right hilar structures", "left costophrenic angle", "right costophrenic angle"], "splits_columns": "verify_on_mount"},
+    "ms_cxr": {"json": "MS_CXR_Local_Alignment_v1.1.0.json", "csv": "MS_CXR_Local_Alignment_v1.1.0.csv", "images_keys": ["id", "file_name", "width", "height", "num_annotations", "path"], "annotation_keys": "verify_on_mount (COCO: category_id, bbox, area, sentence field)", "box_frame": "presumed original JPG pixels; verify_on_mount with two landmark cases", "join": "file_name stem = dicom_id; never rely on path"}
+  },
+  "bindings": {
+    "frontal_rule": "ViewPosition in {PA, AP}",
+    "endpoint": "CheXpert Lung Opacity 1/0; -1 and blank masked",
+    "no_finding_backfill": false,
+    "imagenome_tier_field": "gold_dataset vs silver_dataset origin",
+    "imagenome_coordinate_choice": "original_* after landmark check against Rows/Columns",
+    "laterality_evidence": "opacity or consolidation attribute with relation yes on left/right lung or left/right zone objects",
+    "ms_cxr_category_whitelist": ["Pneumonia", "Consolidation", "Lung opacity"],
+    "age_source": "MIMIC-IV hosp.patients.anchor_age by subject_id (separate authorization) else UNKNOWN",
+    "patient_hash_salt": "cxr-trans-audit-mimic-v1|"
+  },
+  "landmark_cases": {"imagenome_original_frame": [], "ms_cxr_frame": []}
+}

@@ -1,0 +1,42 @@
+# Discretization (SPECIFICATION.md 3.0.0, Sections 11.3-11.4). Decision D15.
+precedence: [native_states, registry_cuts, semantic_supervised_binary_thresholds, wedd]
+binary_thresholds:
+  rule: youden_on_validation_select_against_reference_presence
+  uncertain_band: central_20_percent_of_validation_select_scores
+primary_profile: wedd_gaussian_mm_v1
+profiles:
+  wedd_gaussian_mm_v1:
+    kernel: gaussian
+    bandwidth: "0.9 * min(sd, IQR/1.349) * n^(-1/5)"
+    bandwidth_iqr_zero_fallback: "0.9 * sd * n^(-1/5)"
+    entropy_base: 2
+    weight_entropy: 0.65
+    weight_density: 0.35
+    normalization: candidate_wise_minmax_zero_range_to_zero
+    candidates: midpoints_adjacent_unique_values
+    min_leaf: "max(10, ceil(0.02 * N_anchor_train))"
+    min_gain_bits: 0.001
+    max_depth: 2
+    max_bins: 3
+    growth: best_first
+    tie_break: [larger_child_min_support, smaller_cut, lexicographic_node_path]
+    bins: right_closed
+  wedd_uniform_mm_v1: {inherits: wedd_gaussian_mm_v1, kernel: uniform_counting, role: sensitivity}
+  entropy_only_v1: {inherits: wedd_gaussian_mm_v1, weight_entropy: 1.0, weight_density: 0.0, role: comparator, name_rule: "not MDLP unless an MDL stopping rule is implemented and tested"}
+  three_quantile_v1: {role: comparator, duplicate_cuts_removed: true}
+substrate: reconstructed_training_anchor_values_from_oof_ledger_after_decoder
+measured_oracle_learns_own_thresholds: true
+stability_gate:
+  replicates: 500
+  resampling_unit: patient_anchor
+  match_tolerance: 0.10_training_iqr_fallback_0.10_training_sd
+  recurrence_min: 0.60
+per_object_stability:
+  fold_mappers: 5
+  agreement_required: 4_of_5
+  failure_state: UNSTABLE_ESTIMATE
+sensitivity_grid:
+  weight_entropy: [0.0, 0.25, 0.5, 0.65, 0.75, 1.0]
+  bandwidth_multiplier: [0.5, 1.0, 2.0]
+  max_bins: [2, 3, 4]
+  design: one_factor_at_a_time_around_primary

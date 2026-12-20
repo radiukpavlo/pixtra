@@ -1,0 +1,143 @@
+{
+  "date": "2026-10-18",
+  "method": "git ls-files --eol; SHA-256 reference scan across all tracked working files before LF-only conversion",
+  "normalized": [
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017.log",
+      "before_sha256": "dc782c76fe666732e20b4d3738a2a442bc87d595e49cc1acc21ab91d74fc27b1",
+      "after_sha256": "c3b8a2080d00bd8661d5df06f0c192f4e12c9ca71d5b8d6d551b218e23ab47b1",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_attempt1.log",
+      "before_sha256": "302dd6af5a417756b9333dc70f004316e82ac5ce3aeaad816b6eb8990cf618d8",
+      "after_sha256": "90cbcb0d37ee1841e54f5ff25c838a7eb7a18f403999e123408ff3d7ac6d1f7a",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_attempt1_isolation.txt",
+      "before_sha256": "95e2af9e60ca037d33eb39b67a952868c95a862a47bb68afdec73c607ed32522",
+      "after_sha256": "b2d2ee83bcc871a36a2cb1b5c4c68678f4b58bd45131c72874c23973b9387d3a",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_attempt2.log",
+      "before_sha256": "b0b1ad21d557161417f753bd4f506f11b1349359960f7e835620a2916a1bcb05",
+      "after_sha256": "24615ecd0d787303264a5dadc9e21799fa177191cbf58da9a0f2995b5d6c44cc",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix.log",
+      "before_sha256": "a619348bf777274cd7b700b7eeff0c2940f2252b0ccc01bbf95aeac1825d433b",
+      "after_sha256": "fcc8d194b59c289e14b8cb757dc1fb63a02a9d0e90e3c897382bb8af94a138e0",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "docs/knowledge_base/S05_IMPLEMENTATION_REVIEW.md",
+      "before_sha256": "8ac433dc33c7cbf9b589aac48dcc519eed842149da90fc3e77154a9dd716171d",
+      "after_sha256": "b2ee670a2e49924425618bcb8d6dd2358a15eed12f24847e63dea94bbde98f68",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "docs/knowledge_base/S05_QC_ELIGIBILITY_PROPOSAL.md",
+      "before_sha256": "b85b2a97f3300210175e97eb5027d6b2983844ff3b3e67f6a24f250e9a0e834c",
+      "after_sha256": "7f0ca62dbc938c28db2ab8eebafa969b80c4fc6998db2192f621d3f3d508f53f",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "docs/protocols/SOP-04_FREEZE_AND_PREREGISTRATION.md",
+      "before_sha256": "4c43ccee1c00e843b8c409993d91f5b2d3873e446f24d04a39b6bfdddb15ed2b",
+      "after_sha256": "9cf9b4fc9ad0a5e28d599fccef42fe80bb82c7ba2fa0a5966d8409d65e8ed730",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/journalnames.tex",
+      "before_sha256": "dd58820ddece8b026a88e69268d0f436d15163aea71d7faf0441b5c102825a0e",
+      "after_sha256": "ccaf96f7259240b6f1b2c61c3748b1f40c4d3b0935c560c458ccce07ffd4128d",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/mdpi.bst",
+      "before_sha256": "80620f2bf33ceb4e19187f1ba34896bd0a1f41efec792f7e53ca994694d2e562",
+      "after_sha256": "3b747eee144173c46a43562ead905c26322c7cb394e350a925d36dcf63884680",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/mdpi.cls",
+      "before_sha256": "9d9d4ccbacad8ad81674116b14d1a413c4c8f78484fb72f70c58eccf07280aab",
+      "after_sha256": "7f55a74510b1192ed040160731cdbd7e4060b6b5eef6db4192a0b1468c84215d",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/mdpi_apacite.bst",
+      "before_sha256": "ed0673fa74dd08882f004e9690b1371138d4c87445f4983e386d1d9d239a9c21",
+      "after_sha256": "c7fffe0231922e5521dc360889fafe941ee26d154c1ce4e167e4ec9f2d13498f",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/mdpi_apacite.sty",
+      "before_sha256": "5d2f891c17df541083b46cc21b2fa3a9459754833e8fb6f2fcc340254e2cdb7f",
+      "after_sha256": "9e9bb23ded45f7f76236ad304d4bda2c066fb48041b272cebc20f940c17865a7",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/journal/article/Definitions/mdpi_chicago.bst",
+      "before_sha256": "f49fab045df47412e898b622917263c6850942bef3176adbe4c1550c9e499047",
+      "after_sha256": "4a73faf6e0cf1a225d1b9a41a6955d3cc29a55c5fdce662177d00eee3946ce36",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "manuscript/knowledge_base/00_SESSION_START.md",
+      "before_sha256": "82a65f62439beae3f8211273233214b8478bbddecfd5d5e2297067c46b27969f",
+      "after_sha256": "e669fececf6a9250810e43c79f317067f44ae61de463cf994359d691dbcafb16",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "protocol/qualification/s05_resnet50_20261017_startup_error.log",
+      "before_sha256": "64ee5913d12c4c60d29ccd91ba0ab2c3195e7c0a60f7d9df6f30c99fbe5126d3",
+      "after_sha256": "5df1f9fdfcca5b6295c242fcaef4c81265c1772fca86dc0681aee1119e26c2e5",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "protocol/qualification/s05a_convnext_completion_20261018.json",
+      "before_sha256": "4fc88e18366eda999c22f7fe8b2cf1674fdbf074619b8d92aa078d447ba370c2",
+      "after_sha256": "63e99a9e88d726b77329ba2e99370096f31a17152af5d7f6a8596a933ebe2525",
+      "tracked_hash_citations": []
+    },
+    {
+      "path": "protocol/qualification/s05a_readiness_20261017.json",
+      "before_sha256": "85e9355f2ce8882fc85014e8d6f0ef832dbc6308b26a7d4f9b003a8512b48373",
+      "after_sha256": "0c373ee90162e210b2d019d3c487081da741ce801823551c85a1f7681d9cff09",
+      "tracked_hash_citations": []
+    }
+  ],
+  "byte_exact_evidence_unchanged": [
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017.json",
+      "sha256": "a4a437eb76e42236ae9594f6c9a7d2405392bf59cdba7c22aaab556f73d65c7b"
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_attempt2_isolation.txt",
+      "sha256": "822d452e86f0205e0413a0cc6d7b3f68cabc5b0a3497324e461778f6f1f8980f"
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_isolation.txt",
+      "sha256": "a64659742f38fe527e30507ab97d6dbe8f600b5dfeecfd5692cb54fda8074816"
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix.json",
+      "sha256": "f0bd1b6fdc0ccd12c884134a5d97ca0f61578e2bd4ff7e2a08216b5c64a41ebb"
+    },
+    {
+      "path": "cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix_isolation.txt",
+      "sha256": "9c815779ea214b9d3e18c26bf78208760b608be5f5cd40e201a40898d443dbe8"
+    }
+  ],
+  "later_generated_receipt_normalization": {
+    "path": "protocol/qualification/s05a_backup_20261018.json",
+    "before_sha256": "50904404a9a5ee506e50b6bc137d6d7f5e68046ed82adc676fd8677ec1fedbfe",
+    "after_sha256": "8b51a1308904b119c24dae8d76be5ed19ea9706cf546de063416da998918b9b4",
+    "tracked_hash_citations": [],
+    "reason": "regenerated receipt; CRLF removed; recorded before hash retained, but the pre-normalization bytes were not archived and a CRLF-to-LF-only claim is not reproducible"
+  }
+}

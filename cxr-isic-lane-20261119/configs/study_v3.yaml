@@ -1,0 +1,44 @@
+# CXR-TRANS-AUDIT study configuration, frozen with SPECIFICATION.md 3.0.0 (2026-09-24).
+# Every value marked PRESPEC in the specification lives in this directory. Changing any value after the
+# protocol-v3.0.0 tag requires an entry in protocol/amendments.md and a new tag.
+study_id: cxr-trans-audit
+specification_version: "3.0.0"
+registry_version: "3.0.0"
+freeze:
+  record: git_tag
+  tag: protocol-v3.0.0
+  external_preregistration: none            # Decision D21
+cohorts: [padchest_gr, rsna, mimic]         # Decision D1
+deferred_cohorts: [mimic]                   # BLOCKED_DATA_ACCESS; SPECIFICATION.md 4.6 (amended 2026-10-13)
+auxiliary_layers: [chexmask]                # Decision D7
+partitions: [train, validation_select, validation_gate, test, external_rsna, external_mimic, mimic_mscxr_selected_positive]
+unit_of_analysis: frontal_image
+cluster_unit: patient
+seeds:
+  primary_model: 17
+  training_variability: [23, 42]
+  bootstrap: 20260906
+  synthetic_controls: 20260924
+determinism:
+  torch_deterministic_algorithms: true
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  pythonhashseed: 0
+  record_thread_counts_and_blas_backend: true
+runtime:                                    # Decision D18
+  os: linux_or_wsl2
+  python: "3.12"
+  lockfile: uv.lock
+  container: optional_dockerfile_pinned_by_digest
+  execution_host: windows11_pro_workstation_single_gtx1080_8gb             # ADR-0003
+  realization_on_execution_host: linux_container_docker_desktop_wsl2_backend  # D18 satisfied inside the container
+  environment_spec: docs/EXECUTION_ENVIRONMENT_SPEC.md
+  line_endings: lf                                                         # .gitattributes; frozen-file hashes
+  hardware: single_gpu_8_to_24gb
+  primary_precision: fp32
+  gpu_isolation: one_gpu_job_at_a_time_no_concurrent_gpu_activity                # §15.3; stress test 2026-09-26
+  execution_plan: docs/EXPERIMENT_EXECUTION_PLAN.md
+artifact_root: artifacts/<run_id>
+run_id_policy: content_addressed_staging_then_atomic_promotion
+blocked_status_values: [BLOCKED_DATA_ACCESS, BLOCKED_COMPUTE]
+venue: journal_of_imaging_mdpi              # Decision D4

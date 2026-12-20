@@ -1,0 +1,122 @@
+# S05 pretrain-chexpert (ADR-0004 decisions 5, 25, 31, 33 and 34; D25, D43, D49, D51, D52; amends the v3 §0 cohort rule).
+# CheXpert-v1.0 is a pretraining-only source: never evaluated, never in A, B or T, not a study cohort. Its images and
+# canvases stay on the workstation (decision 31); only the trained trunk weights may go to the private Modal workspace and the private Drive folder (decision 35).
+source:
+  name: chexpert_v1_0                        # Stanford AIMI; full-resolution release (listed as CheXpert-v1.0.zip, 471 GB); the small release is no longer distributed
+  archive_dir: "__PIXTRA_DRIVE_ROOT_4EAC808749FA__/cxr-chexpert"             # the portal's container copied verbatim with AzCopy; read-only; zips read directly, never unpacked
+  archive_files:                             # decision 33 (D51): four batch zips plus label files; SHA-256 of each recorded at S02
+    - "CheXpert-v1.0 batch 1 (validate & csv).zip"   # valid/ images, valid.csv, train.csv (CheXpert labeler)
+    - "CheXpert-v1.0 batch 2 (train 1).zip"
+    - "CheXpert-v1.0 batch 3 (train 2).zip"
+    - "CheXpert-v1.0 batch 4 (train 3).zip"
+    - "train_cheXbert.csv"
+    - "train_visualCheXbert.csv"
+    - "README.md"
+  container_dir: /chexpert                   # compose.yaml: read-only bind mount of archive_dir
+  archive_sha256:                            # pinned 2026-10-15 (scripts/data/verify_chexpert_release.py --full); S02 refuses other bytes
+    "CheXpert-v1.0 batch 1 (validate & csv).zip": "ce7828f695ef4367fe99e8e433568ca0ae7b2bfe0d2788e61ca90c9219c00560"
+    "CheXpert-v1.0 batch 2 (train 1).zip": "e703857aa74fbc46109352c31bc08f892d7f912739025ce785e2985f57e1ecdc"
+    "CheXpert-v1.0 batch 3 (train 2).zip": "fce35f6869c449b65044c5eab8e275a17a01889dceca232b5edd17c2096b85ef"
+    "CheXpert-v1.0 batch 4 (train 3).zip": "5f2349a83b5b4d75df1db2958cb539598fe9e1597e15404ed6d927967e4f2954"
+    "train_cheXbert.csv": "fb5694e8f1a00233e213bd70335a6da8c6f370521fad191b5bbfcaf6131d39cd"
+    "train_visualCheXbert.csv": "f27df407e44d68cdee4c3a1ce6479a00410544bccece0e48a173c644ccdb8cc6"
+    "README.md": "93c3313d8cf40bebb5c818740ce524952c9de2bb5ca63d31b1c8c33a6d5e5686"
+  expected_counts:                           # measured 2026-10-15; S02 refuses a release that differs
+    train_images: 223414
+    valid_images: 234
+    train_frontal_ap_pa: 191010
+    train_frontal_ap_pa_patients: 64534
+    valid_frontal_ap_pa: 202
+  location: workstation_only                 # decision 31: images and canvases never go to Modal, Colab or Drive
+  citation: ["Irvin et al., AAAI 2019 (arXiv:1901.07031)", "doi:10.71718/y7pj-4v93"]
+  role: pretraining_only
+  agreement_gate: Stanford Research Use Agreement accepted by the PI (verbatim personal copy; no distribution; no link sharing)
+  leakage: no patients shared with PadChest-GR, RSNA or MIMIC
+data:
+  split: train
+  labels: train_cheXbert.csv                 # decision 33 (D51): CheXbert labeler (Smit et al., EMNLP 2020), the provider's recommendation; coded 1/0/-1/blank like train.csv
+  label_columns: by_name                     # train_cheXbert.csv puts No Finding last, unlike train.csv (measured 2026-10-15)
+  views: [AP, PA]                            # frontal only, from the label file's Frontal/Lateral and AP/PA columns
+  observations: [No Finding, Enlarged Cardiomediastinum, Cardiomegaly, Lung Opacity, Lung Lesion, Edema,
+                 Consolidation, Pneumonia, Atelectasis, Pneumothorax, Pleural Effusion, Pleural Other, Fracture,
+                 Support Devices]
+  uncertain_minus_one: masked_U_Ignore
+  blank: negative_zero                       # decision 34 (D52): not mentioned -> 0, as in Irvin et al. 2019; pretraining only
+  qc_eligibility: confirmed_existing_input_qc_failures_excluded  # PI clarification approved 2026-10-17; raw counts stay above
+input:
+  canvas: 384
+  pipeline: same_as_finetune                 # per-image 0.5/99.5 percentile scaling, long-side letterbox, zero pad
+  channels: replicate_gray_to_3
+  normalization: imagenet_mean_std
+head: gap_plus_linear_14
+loss: bce_with_logits_masked
+runs:
+  - {backbone: resnet50, seed: 17, init: ResNet50_Weights.IMAGENET1K_V2, role: primary, part: S05a}
+  - {backbone: convnext_tiny, seed: 17, init: ConvNeXt_Tiny_Weights.IMAGENET1K_V1, role: primary, part: S05a}
+  - {backbone: convnext_tiny, seed: 23, init: ConvNeXt_Tiny_Weights.IMAGENET1K_V1, role: pretraining_variance_sensitivity, part: S05b}
+  - {backbone: convnext_tiny, seed: 42, init: ConvNeXt_Tiny_Weights.IMAGENET1K_V1, role: pretraining_variance_sensitivity, part: S05b}
+parts:                                       # decision 36 (D54): S06 needs only S05a; only the W2b sensitivity fine-tunes wait for S05b
+  S05a: {before: S06, upload_when_done: true}
+  S05b: {before: S07_W2b, may_run_beside: [S06, S07, S08], upload_when_done: true}
+lock:                                        # decision 36 (D54): S05 may start before Freeze 1, never before this marker
+  marker: protocol/S05_RECIPE_LOCK.json
+  requires: [s04_probe_values_entered_here, pi_approval_HG-8a, dated_amendment_row]
+  hashes: [configs/v4/pretraining.yaml, s05_code_files, source.archive_sha256]
+  signed_tag: s05-recipe-lock-v4             # recommended, not required
+  on_hash_mismatch: refuse
+  change_after_first_step: amendment_row_and_restart_affected_runs_from_imagenet
+  disclosed_in: osf_registration_at_freeze_1
+precision: fp32_strict                       # decision 31: GTX 1080 (Pascal) has no bf16; no bf16 anywhere in the study
+device: workstation_gtx1080                  # any hour with power unless the MRI project needs it (decision 36), gpu_isolation_check.ps1 exit 0
+checkpointing:                                # decision 36 (D54): power cuts without backup power; was every_epoch only
+  every_minutes_of_training: 15              # at the next optimizer-step boundary
+  at_epoch_end: true
+  contents: [model, optimizer, scheduler, rng_state, epoch, position_in_epoch]
+  write: temp_file_flush_rename_then_sha256_sidecar
+  keep_last: 2
+  resume: newest_verified_else_previous
+  safe_stop: sigterm_writes_checkpoint_at_next_step   # docker stop; scripts/host/safe_stop.ps1
+  destination: "/ckpt/<run_id>/pretrain/"     # host NTFS folder __PIXTRA_DRIVE_ROOT_82179DA17054__/cxr-work/ckpt bind-mounted at /ckpt, outside Docker's virtual disk
+  archive_copy_of_final_trunk: "__PIXTRA_DRIVE_ROOT_82179DA17054__/cxr-archive"
+output: {artifact: trunk_weights, hashed: true, recorded_in: configs/v4/models.yaml chexpert_pretrained_init,
+         cloud: private_modal_workspace_and_drive_folder_for_finetuning_only, publication: never}   # decisions 31 and 35
+# Recipe: PI decisions of 2026-10-14 (second interview round; ADR-0004 decision 25, D43). One recipe for both backbones.
+optimizer: adamw                             # torch AdamW, betas (0.9, 0.999), eps 1e-8; weight decay on every parameter, as in fine-tuning
+learning_rate: 1.0e-4                        # peak; the CheXpert paper's value and the 3.0.0 fine-tuning value
+weight_decay: 1.0e-4                         # the 3.0.0 fine-tuning value
+schedule: {warmup: linear_from_zero, warmup_fraction_of_steps: 0.05, decay: cosine_to_zero, unit: optimizer_step}
+batch_size:                                  # S04 measured 2026-10-17; 32 and 64 OOM for both backbones
+  effective: 64
+  microbatch: {resnet50: 16, convnext_tiny: 16}
+  accumulation: {resnet50: 4, convnext_tiny: 4}
+  loss_divided_by_actual_accumulation_count: true
+  s04_report: cloud/qualification/s04_pretraining_gtx1080_20261017_scheduler_fix.json
+epochs: 3                                    # every QC-eligible frontal train image once per epoch; same locked exclusions for all four runs
+early_stopping: none
+checkpoint_selection: last_epoch             # the hashed artifact is the end-of-epoch-3 trunk; no epoch, run or setting is selected
+monitoring:
+  set: chexpert_valid_official_frontal_images        # the radiologist-labelled CheXpert validation split, frontal images only
+  metric: mean_auroc_over_competition_observations   # Atelectasis, Cardiomegaly, Consolidation, Edema, Pleural Effusion
+  every: epoch
+  role: reporting_and_sanity_floor_only      # never selects anything, here or downstream
+  sanity_floor: {final_mean_auroc_at_least: 0.80, on_failure: stop_and_debug_as_a_defect_never_retune}
+augmentation: {intensity_scale_uniform: [0.95, 1.05], geometric: none, flips: forbidden}   # identical to fine-tuning
+augmentation_rng: per_image_from_seed_epoch_index   # decision 36: a resumed run draws the same scales
+stochastic_depth_prob: {convnext_tiny: 0.1, resnet50: not_applicable}
+loss_weighting: unweighted
+gradient_clipping: none
+ema: none
+numerics:
+  autocast: none                             # decision 31: strict FP32
+  tf32: not_available                        # Pascal
+  deterministic_algorithms: false            # cuDNN speed under the workstation compute budget; seeded but not bitwise reproducible; the hashed trunk is the artifact of record
+  cudnn_benchmark: true
+  seeded: [python, numpy, torch, dataloader_order]
+workstation:                                 # decision 31 (replaces the Colab A100 plan and its 100 CU cap)
+  gpu: "GTX 1080 (8 GiB, compute capability 6.1)"
+  slots: any_hour_with_power_unless_mri_needs_gpu   # decision 36 (D54); was night_or_weekend_mri_priority
+  isolation_check: scripts/host/gpu_isolation_check.ps1 must exit 0
+  estimated_gpu_hours_total: "42.17 plus IO, validation and checkpoint overhead"  # S04 synthetic projection, 2026-10-17; replaces 20-25
+  sessions: resume_from_newest_verified_checkpoint_with_rng_state_and_epoch_position   # decision 36
+  data_staging: canvases_built_locally_from_the_sha256_verified_archive
+  canvas_store: workstation_only

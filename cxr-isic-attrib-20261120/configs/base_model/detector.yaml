@@ -1,0 +1,28 @@
+# Required separate localization baseline (SPECIFICATION.md 3.0.0, Section 8.4). Decision D10.
+architecture: fasterrcnn_resnet50_fpn
+builder_args: {weights: null, weights_backbone: ResNet50_Weights.IMAGENET1K_V1, trainable_backbone_layers: 3, num_classes: 2}
+base_class_kwargs: {min_size: 512, max_size: 512, box_score_thresh: 0.05, box_nms_thresh: 0.5, box_detections_per_img: 100}
+resolved_defaults_file: configs/detector.resolved.yaml   # written at M5
+input: letterboxed_rgb_0_1_detector_transform_normalizes_once
+targets: official_core_finding_boxes_mapped_to_letterbox_frame
+exclusions: positives_with_any_unlocalized_core_finding_excluded_and_counted
+training:
+  seed_primary: 17
+  optimizer: sgd
+  learning_rate: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+  effective_batch: 8
+  epochs: 30
+  schedule: constant
+  microbatch_selection: measured_memory_probe_100_images
+  execution_form:                            # §8.4; scripts/stress/deterministic_ops.py
+    roi_align_backward: sorted_index_put_accumulate
+    strided_1x1_downsample: subsample_then_conv1x1_stride1
+  dataloader: {num_workers: 6, persistent_workers: true, pin_memory: false}   # env spec §10.3 (stress test P07)
+  gpu_isolation: required                    # §15.3
+score_threshold_selection: validation_select_only
+evaluation:
+  padchest_gr_and_rsna: [ap_iou_0_50, ap_iou_0_50_0_95, froc_fp_per_image_0_5_1_2, center_point_hit]
+  mimic: mscxr_selected_positive_matched_box_recall_only
+shared_weights_with_classifier: false

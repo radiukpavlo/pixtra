@@ -1,0 +1,72 @@
+# Cohort definitions and eligibility (SPECIFICATION.md 3.0.0, Sections 4, 7, 12.4).
+padchest_gr:
+  role: development_and_internal_test
+  release_files_expected: [grounded_reports_20240819.json, master_table.csv.zip, "Padchest_GR_files/PadChest_GR.zip.001-037"]
+  never_read: ["PadChest_GR_progression_prior_studies/*"]
+  image_format: png_original_resolution
+  projections_allowed: [PA, AP, AP_HORIZONTAL]
+  projection_source: original_padchest_table_Projection_joined_by_ImageID   # configs/source_bindings/padchest_gr.json
+  projection_observed_methods: ["Manual review of DICOM fields"]            # 4,539 of 4,555 images
+  projection_other_methods: unknown_in_primary   # 16 resnet-50.t7 values; used only in sensitivity padchest_projection_classifier
+  age_rule: adults_over_18_by_release_construction
+  official_split: preserve
+  box_set: official_arbitrated           # extra sets = sensitivity
+  negative_policy: tiered_negatives_v3   # Decision D8
+  core_tokens: ["alveolar pattern", "consolidation", "infiltrates"]
+  core_tokens_narrow_sensitivity: ["alveolar pattern", "consolidation"]
+  excluded_from_core: ["cavitation", "abscess", "air bronchogram"]
+rsna:
+  role: external_test_A
+  sources_preferred: [adjudicated_annotations_json, adjudicated_image_zip, mapping_json, nih_data_entry_v2020]
+  sources_crosscheck: [kaggle_stage_2_train_labels_csv, kaggle_stage_2_detailed_class_info_csv]
+  class_strings: ["Normal", "No Lung Opacity / Not Normal", "Lung Opacity"]
+  target_rule: "Target = 1 iff at least one Lung Opacity box in the Calculated label group"
+  age_rule: adults_over_18_from_nih_metadata
+  exclude_unannotated_examinations: 106
+  expected_image_size: [1024, 1024]
+  patient_grouping: official_mapping_img_id_to_nih_patient_id
+mimic:
+  role: external_test_B
+  status: reactivated_pending_label_blind_sample   # PI 2026-10-20; access probe OK; no S18 results
+  releases: {mimic_cxr: "2.1.0", mimic_cxr_jpg: "2.1.0", chest_imagenome: "1.0.0", ms_cxr: "1.1.0", mimiciv: "3.1"}
+  universe: all_patients_with_frontal_jpg_and_report
+  frontal_rule: "ViewPosition in {PA, AP}"
+  one_image_per_study: ascending_verified_dicom_id
+  patient_sample:
+    n_patients: 2000
+    namespaced_id_format: "mimic:{subject_id}"
+    hash_salt: "cxr-trans-audit-mimic-v1|"
+    order: sha256_ascending_ties_by_namespaced_id
+    label_blind: true
+  age_rule: mimiciv_anchor_age_gt_18   # required before hashing; MIMIC-IV 3.1; no age-UNKNOWN fallback
+  endpoint: chexpert_lung_opacity_state
+  second_label_source: official_test_split_single_radiologist_labels_where_available
+  no_finding_backfills_negatives: false      # named sensitivity mimic_nofinding_negatives
+  imagenome_tiers: [E2A_SCENEGRAPH_GOLD, E2B_SCENEGRAPH_SILVER]
+  imagenome_coordinates: original_star_fields_after_landmark_check
+  ms_cxr:
+    stratum: mimic_mscxr_selected_positive
+    category_whitelist: ["Pneumonia", "Consolidation", "Lung opacity"]
+    join_key: file_name_stem_dicom_id
+    whole_image_geometry: UNSUPPORTED
+chexmask:
+  release: "1.0.0"
+  license: CC-BY-4.0
+  files: {padchest_gr: "OriginalResolution/Padchest.csv", rsna: "OriginalResolution/ChestX-Ray8.csv", mimic: "OriginalResolution/MIMIC-CXR-JPG.csv"}
+  join_keys: {padchest_gr: ImageID, rsna: "Image Index", mimic: dicom_id}
+  quality_index: "Dice RCA (Mean)"
+  quality_threshold: 0.70
+  decoder: chexmask_repository_script
+  zone_threshold: 0.10
+  zone_threshold_sensitivity: [0.05, 0.20]
+  side_threshold: 0.01
+  orientation_check: heart_centroid_same_side_as_left_lung_mask_plus_dicom_orientation
+qc_severity:
+  critical: [decode_failure, nonfinite_pixels, identifier_mismatch, annotation_frame_mismatch]
+  high: [mask_missing, mask_qc_fail, lung_area_fraction_lt_0.05, lung_area_fraction_gt_0.70, lung_asymmetry_gt_0.60]
+  moderate: [monochrome1_inverted, letterbox_padding_gt_0.25, view_AP, view_AP_HORIZONTAL]
+  informational: [pixel_spacing_absent, age_or_sex_unavailable]
+qc_panels:
+  random_per_split_per_cohort: 60
+  include_all_high_and_critical: true
+  adjudication_default: pending_review

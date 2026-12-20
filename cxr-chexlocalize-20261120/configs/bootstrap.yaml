@@ -1,0 +1,40 @@
+# Uncertainty, tests and multiplicity (SPECIFICATION.md 3.0.0, Sections 3.3, 13). Decision D12.
+primary_test:
+  estimand: family_mean_relative_mae_reduction_ridge_vs_mean
+  families: {union_area: [box_union_fraction], centroid: [box_centroid_x, box_centroid_y], bands: [box_band_top_fraction, box_band_middle_fraction, box_band_bottom_fraction]}
+  normalization: training_sd
+  weighting: patient
+  min_estimable_families: 2
+  min_estimable_targets: 2
+  smallest_effect_of_interest: 0.10
+  success: "95% percentile lower bound of rho > 0.10"
+  also_report: [plain_superiority_lower_bound_gt_0, point_estimate]
+secondary_test:  # pre-freeze revision 2026-09-29 (SPECIFICATION.md 3.3); reported next to the primary, never replaces it
+  estimand: family_mean_relative_rmse_reduction_ridge_vs_mean
+  families: same_as_primary_test
+  weighting: patient
+  estimability: same_as_primary_test
+  bootstrap: fixed_model_bootstrap
+  success: none
+  report: [point_estimate, percentile_95_interval]
+fixed_model_bootstrap:
+  replicates: 2000
+  seed: 20260906
+  unit: patient_cluster
+  interval: percentile_95
+  paired: same_patient_draw
+  sensitivity_replicates: 10000
+  min_valid_fraction: 0.95
+threshold_bootstrap: {replicates: 500, unit: patient_anchor}
+downstream_refit_bootstrap: {replicates: 200, prespecified_reduction_allowed_before_unblinding: 100, encoder: frozen}
+proportions: wilson_95_including_zero_events
+multiplicity:
+  method: benjamini_hochberg
+  q: 0.05
+  families: [F1_reconstruction_ridge_vs_mean, F2_ridge_vs_nonlinear, F3_external_transport, F4_discretizers, F5_rule_policy]
+  merged_ranking: forbidden
+calibration:
+  ece_bins: 10
+  ece_binning: equal_mass
+  report_realized_bins: true
+subgroup_reporting_thresholds: {min_patients: 30, min_outcomes: 10}

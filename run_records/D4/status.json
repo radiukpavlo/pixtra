@@ -1,0 +1,12 @@
+{
+  "apply_legacy_substitutions": false,
+  "legacy_manifest_sha256": "7296971c4b634ae80741304dc2b5f1bf70250a348873e8a7de44ee0092a45811",
+  "letters": {
+    "response_editor.tex": "6292169b908709cde3a082d0f07577fd85d380acc8ddd53f3623c247bac1fc4f",
+    "response_reviewer1.tex": "d431119b10ea4ac87c11f88b3e537ff93d39dd3ddea7776585e37406e11e2b94",
+    "response_reviewer2.tex": "0b510c423de4c89b10015f19b06d71dc01c6a3b0c50bac2137157da68d46d7da",
+    "response_reviewer3.tex": "f2af12c2d1c6544a4a16199c231649c1f27cc6615c0c910eda3d67e4aa7800c8"
+  },
+  "replacements": [],
+  "state": "planned_literal"
+}

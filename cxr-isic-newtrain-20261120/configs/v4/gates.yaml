@@ -1,0 +1,40 @@
+# Sealing and unblinding preconditions (ADR-0004 decisions 14, 18-19; annex "Freeze markers").
+# Enforced in code by src/cxr_audit/provenance/gating.py (tests/test_configs_v4.py checks that this file matches).
+marker_root: "artifacts/<run_id>/"
+freezes:                                     # a hash-linked chain; each marker is written once and never edited
+  - {id: F1, label: Freeze 1, marker: PROTOCOL_TAG.json, kind: human, after: [S00, S01, S02, S03, S04], content: signed annotated tag protocol-v4.0.0 commit and embargoed OSF registration id}
+  - {id: F2, label: Freeze 2, marker: FROZEN_ENCODERS.json, kind: automatic, after: [S10], content: checkpoint hashes of all fine-tuned encoders}
+  - {id: FR, label: Rules freeze, marker: FROZEN_RULES.json, kind: automatic, after: [S14], content: "encoders, transitions, cut-points, ordered rulebooks and tier criteria; written before validation_gate opens"}
+  - {id: F3, label: Freeze 3, marker: FROZEN.json, kind: automatic, after: [S12, S13, S14, S15, S16], content: audit bundle with thresholds and certification outcomes}
+partition_access:                            # last marker of the chain required; every earlier marker is required too
+  train: {outcomes: null, latents: null}
+  validation_select: {outcomes: PROTOCOL_TAG.json, latents: PROTOCOL_TAG.json, certification: FROZEN_RULES.json}
+  validation_gate: {outcomes: FROZEN_RULES.json, latents: FROZEN_ENCODERS.json, certification: FROZEN_RULES.json}
+  test: {outcomes: FROZEN.json, latents: FROZEN_ENCODERS.json}
+  external_rsna: {outcomes: FROZEN.json, latents: FROZEN_ENCODERS.json}
+  external_mimic: {outcomes: FROZEN.json, latents: FROZEN_ENCODERS.json}
+  mimic_mscxr_selected_positive: {outcomes: FROZEN.json, latents: FROZEN_ENCODERS.json}
+validation_select_roles: [learning_rate_selection, early_stopping, temperature, decision_threshold, pooled_certification_after_rules_freeze]
+validation_gate_role: pooled_certification_only
+cloud:
+  may_leave_workstation: {padchest_gr: [train, validation_select], pretrained_trunk_weights: [chexpert_s05]}   # decision 31
+  never_leave_workstation: [validation_gate, test, external_rsna, external_mimic, mimic_mscxr_selected_positive, chexpert]
+mimic:
+  access_cutoff: "2026-11-06"                # ADR-0004 decision 28 (was 2027-02-28)
+  also_requires: s18_finished_before_s19_results_freeze
+  otherwise: BLOCKED_DATA_ACCESS
+  deferred_to: follow_up_paper
+  status: moved_to_follow_up_paper_2026_10_18   # D55: PhysioNet application under review; BLOCKED_DATA_ACCESS here
+  reversal: dated_amendment_if_access_archived_by_cutoff_and_s18_can_finish_before_s19
+  s18_code: not_written_unless_reversed
+  where: workstation_only
+human_gates:
+  - CheXpert registration and reading its agreement for cloud storage
+  - OSF account and the embargoed registration
+  - signed protocol tag protocol-v4.0.0
+  - PhysioNet credentialing and the per-dataset DUAs
+  - confirmation of the Modal spending limit in the dashboard
+  - private Drive folder, 2-Step Verification on, and the use rule for Colab's generative AI features (HG-4; decisions 35 and 36)
+  - PI approval of the S05 recipe before protocol/S05_RECIPE_LOCK.json (HG-8a; decision 36)
+  - Colab sessions or Colab CLI sign-in for S08, and the compute-unit balance before each wave (HG-11; decision 35)
+  - dated CPE-CXR-1 row in protocol/amendments.md

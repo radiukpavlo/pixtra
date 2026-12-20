@@ -1,0 +1,13 @@
+Verbatim copy of the LICENSE file of the public repository python-pillow/Pillow at tag 7.1.2, commit
+4f6145655b6fa35ec8dd3600041418087e399758 (tree c881e03acf608b58d0ae9eb6c99585db64a3dea4), HPND license.
+The copy contains non-ASCII characters (the copyright sign); it is kept verbatim on purpose.
+
+- LICENSE  sha256 37de42abe33a247e8f03d2313657a0f174a239a198f526add6544ff3e2643b81
+
+Fetched 2026-11-20 19:53:24Z-19:53:26Z for NEW LANE 2 under Claude main's 20261120-195233Z fetch go
+(__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/evidence/new_lane2_20261120T185736Z_CHEXLOCALIZE_PROTOCOL_RECORD/cv2_diag/public_source/,
+FETCH_LOG.json ea70feda6784ba2e3fc0812730846f07acd8dc222a76aa95d09b75d610286786).
+
+Kept because pilot/cxr_attrib/chexlocalize_eval.py ports Pillow 7.1.2's ImageDraw.polygon scan fill (src/PIL/ImageDraw.py
+and src/libImaging/Draw.c) to numpy. No Pillow code is copied into this repository and no pipeline code imports
+third_party/.

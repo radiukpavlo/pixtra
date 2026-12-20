@@ -1,0 +1,2544 @@
+{
+  "pooled": {
+    "internal_rich": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 1400,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 1785
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.43956043956043955,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.5604395604395604
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.43956043956043955,
+      "coverage": 0.43956043956043955,
+      "abstention": 0.5604395604395604,
+      "faithful_coverage": 0.4295133437990581,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 1400,
+      "n_faithful": 1368,
+      "fid_cov": 0.9771428571428571,
+      "fid_cov_wilson": [
+        0.9679112270184359,
+        0.9837631885987249
+      ],
+      "n_accepted_y_observed": 1400,
+      "acc_cov": 0.9585714285714285,
+      "acc_cov_wilson": [
+        0.9468169397223273,
+        0.9678162561253033
+      ],
+      "audit_tax": {
+        "n": 1400,
+        "rule_reference_accuracy": 0.9585714285714285,
+        "base_reference_accuracy": 0.9528571428571428,
+        "audit_tax": 0.005714285714285672,
+        "coverage": 0.43956043956043955
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 845,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.2653061224489796
+        },
+        "MATCH_NONE": {
+          "n": 940,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.29513343799058084
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 1368,
+          "coverage": 0.46420088225313877,
+          "n_faithful": 1368,
+          "n_accepted_as_class": 1400
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 32,
+          "coverage": 0.13445378151260504,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 1400,
+        "reference_available_outputs": 1400
+      },
+      "coverage_patient_weighted_ci": [
+        0.4250720461095101,
+        0.4599743836055075
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9691091954022989,
+        0.9843772069209039
+      ],
+      "accepted_consequents": {
+        "0": 1400,
+        "1": 0
+      }
+    },
+    "label_companion_internal_rich": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 1358,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 1827
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.42637362637362636,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.5736263736263736
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.42637362637362636,
+      "coverage": 0.42637362637362636,
+      "abstention": 0.5736263736263736,
+      "faithful_coverage": 0.4163265306122449,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 1358,
+      "n_faithful": 1326,
+      "fid_cov": 0.9764359351988218,
+      "fid_cov_wilson": [
+        0.9669244581024894,
+        0.9832595677700777
+      ],
+      "n_accepted_y_observed": 1358,
+      "acc_cov": 0.959499263622975,
+      "acc_cov_wilson": [
+        0.9476533852502121,
+        0.9687528468123566
+      ],
+      "audit_tax": {
+        "n": 1358,
+        "rule_reference_accuracy": 0.959499263622975,
+        "base_reference_accuracy": 0.9536082474226805,
+        "audit_tax": 0.00589101620029453,
+        "coverage": 0.42637362637362636
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 869,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.2728414442700157
+        },
+        "MATCH_NONE": {
+          "n": 958,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.3007849293563579
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 1326,
+          "coverage": 0.4499491007804547,
+          "n_faithful": 1326,
+          "n_accepted_as_class": 1358
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 32,
+          "coverage": 0.13445378151260504,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 1358,
+        "reference_available_outputs": 1358
+      },
+      "coverage_patient_weighted_ci": [
+        0.41146333653538264,
+        0.44701008645533136
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9681794003868471,
+        0.983873074145402
+      ],
+      "accepted_consequents": {
+        "0": 1358,
+        "1": 0
+      }
+    },
+    "measured_oracle_model": {
+      "N_attempted": 3185,
+      "N": 3185,
+      "route_counts": {
+        "QC_ABSTAIN": 0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0,
+        "EXACT_ACCEPT": 3018,
+        "CONFLICT_ABSTAIN": 0,
+        "SOFT_ABSTAIN": 0,
+        "NO_MATCH_ABSTAIN": 167
+      },
+      "route_shares": {
+        "QC_ABSTAIN": 0.0,
+        "EMPTY_RULEBOOK_ABSTAIN": 0.0,
+        "EXACT_ACCEPT": 0.9475667189952904,
+        "CONFLICT_ABSTAIN": 0.0,
+        "SOFT_ABSTAIN": 0.0,
+        "NO_MATCH_ABSTAIN": 0.05243328100470958
+      },
+      "route_has_empirical_support": {
+        "QC_ABSTAIN": false,
+        "EMPTY_RULEBOOK_ABSTAIN": false,
+        "EXACT_ACCEPT": true,
+        "CONFLICT_ABSTAIN": false,
+        "SOFT_ABSTAIN": false,
+        "NO_MATCH_ABSTAIN": true
+      },
+      "empty_policy": false,
+      "activation": 0.9475667189952904,
+      "coverage": 0.9475667189952904,
+      "abstention": 0.052433281004709564,
+      "faithful_coverage": 0.8970172684458398,
+      "conflict_rate": 0.0,
+      "conflict_encounter_rate": 0.0,
+      "soft_rate": 0.0,
+      "n_accepted": 3018,
+      "n_faithful": 2857,
+      "fid_cov": 0.9466534128561962,
+      "fid_cov_wilson": [
+        0.9380531481283672,
+        0.9541180781536616
+      ],
+      "n_accepted_y_observed": 3018,
+      "acc_cov": 0.9811133200795229,
+      "acc_cov_wilson": [
+        0.9756098899978743,
+        0.9853935377183761
+      ],
+      "audit_tax": {
+        "n": 3018,
+        "rule_reference_accuracy": 0.9811133200795229,
+        "base_reference_accuracy": 0.9330682571239232,
+        "audit_tax": 0.04804506295559974,
+        "coverage": 0.9475667189952904
+      },
+      "abstention_by_reason": {
+        "MATCH_MISSING_REQUIRED_SYMBOL": {
+          "n": 8,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.002511773940345369
+        },
+        "MATCH_NONE": {
+          "n": 159,
+          "route": "NO_MATCH_ABSTAIN",
+          "share_of_attempted": 0.049921507064364205
+        }
+      },
+      "per_class_coverage": {
+        "0": {
+          "n": 2947,
+          "n_accepted": 2857,
+          "coverage": 0.9694604682728198,
+          "n_faithful": 2857,
+          "n_accepted_as_class": 3018
+        },
+        "1": {
+          "n": 238,
+          "n_accepted": 161,
+          "coverage": 0.6764705882352942,
+          "n_faithful": 0,
+          "n_accepted_as_class": 0
+        }
+      },
+      "reconciliation": {
+        "attempted": 3185,
+        "qc_exclusions": 0,
+        "processed": 3185,
+        "accepted": 3018,
+        "reference_available_outputs": 3018
+      },
+      "coverage_patient_weighted_ci": [
+        0.9409542106948446,
+        0.9562928274095421
+      ],
+      "fid_cov_patient_weighted_ci": [
+        0.9393115727544755,
+        0.9556994654233198
+      ],
+      "accepted_consequents": {
+        "0": 3018,
+        "1": 0
+      }
+    }
+  },
+  "eligibility_summary": {
+    "opacity_core": {
+      "eligible_in_folds": 2,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.6845278465149329,
+      "select_improvement_per_fold": [
+        0.06391075341968466,
+        0.18058533026974788,
+        0.21547645546289929,
+        0.1341855213854204,
+        0.16486378401715296
+      ]
+    },
+    "alveolar_pattern": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5585780013764159,
+      "select_improvement_per_fold": [
+        -0.29268089876337444,
+        0.02210956496829586,
+        0.0462417052287899,
+        -0.046184441993534886,
+        -0.1531843228658618
+      ]
+    },
+    "consolidation": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.012704599554767992,
+      "select_improvement_per_fold": [
+        -0.5928072578567909,
+        -0.8163900714049834,
+        -0.4172733578926944,
+        -0.8290412053757812,
+        -0.3850037492109375
+      ]
+    },
+    "infiltrates": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.39671850475014947,
+      "select_improvement_per_fold": [
+        -0.11863727092887677,
+        -0.09014458020778782,
+        -0.14191478609765285,
+        -0.361559384719365,
+        -0.4223428942708678
+      ]
+    },
+    "interstitial_pattern": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5720687128400086,
+      "select_improvement_per_fold": [
+        -0.09682772023079633,
+        0.028756715785115183,
+        -0.030242738807938263,
+        -0.1985980448201461,
+        -0.047607517904561414
+      ]
+    },
+    "pleural_effusion": {
+      "eligible_in_folds": 3,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5344522069471204,
+      "select_improvement_per_fold": [
+        0.16898170286263714,
+        0.2953850115308396,
+        0.28155016812939015,
+        -0.11339935344595364,
+        0.11256208421495917
+      ]
+    },
+    "atelectasis": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5218992876691457,
+      "select_improvement_per_fold": [
+        -0.058785832254536485,
+        0.004638211879259502,
+        -0.10326956818641486,
+        -0.2098867207261672,
+        -0.14613915518545784
+      ]
+    },
+    "cardiomegaly": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.6861103377570961,
+      "select_improvement_per_fold": [
+        0.2371644742988518,
+        0.33185684755731526,
+        0.37328002414451444,
+        0.292525661637014,
+        0.35055286262301644
+      ]
+    },
+    "pneumothorax": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -1.1004071169134133,
+      "select_improvement_per_fold": [
+        -8.76667000667927,
+        -7.1650761479021305,
+        -4.677071233450053,
+        -6.348020161079526,
+        -5.455401544122289
+      ]
+    },
+    "cavitation": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -1.0763467216356633,
+      "select_improvement_per_fold": [
+        -3.55745132564393,
+        -1.5756614244653129,
+        -2.644018355327189,
+        -3.537794529948272,
+        -2.9170481748004042
+      ]
+    },
+    "nodule": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5360849618427661,
+      "select_improvement_per_fold": [
+        -0.12926664284376144,
+        0.0056543384766912785,
+        -0.3145467294359394,
+        -0.2980292434280327,
+        -0.12024084057512519
+      ]
+    },
+    "pleural_thickening": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5272651891751072,
+      "select_improvement_per_fold": [
+        -0.07733007337155384,
+        -0.02136105859916082,
+        -0.24176998383781556,
+        -0.34666176248688063,
+        -0.22299621243364576
+      ]
+    },
+    "fracture": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.38291997889629026,
+      "select_improvement_per_fold": [
+        -0.5054041175107022,
+        -0.7892512712669846,
+        -0.6129192131845813,
+        -0.8047290707173995,
+        -0.703380651385701
+      ]
+    },
+    "support_devices_any": {
+      "eligible_in_folds": 4,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5277809492668634,
+      "select_improvement_per_fold": [
+        -0.019583594657341497,
+        0.2397918679303911,
+        0.4173888505422074,
+        0.2651881493475102,
+        0.3723051400437003
+      ]
+    },
+    "device_electrical": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.28168109029748845,
+      "select_improvement_per_fold": [
+        -0.6225080886082512,
+        -0.5956893105616643,
+        0.2361094266021857,
+        0.0709213983656013,
+        0.28589036303390314
+      ]
+    },
+    "device_central_venous_catheter": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.2360164200403454,
+      "select_improvement_per_fold": [
+        -0.7285733873333495,
+        0.017704042018057975,
+        -0.3834916486115105,
+        -0.5695337055743668,
+        -0.08819181657780861
+      ]
+    },
+    "device_endotracheal_tube": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.07316153764571198,
+      "select_improvement_per_fold": [
+        -1.240580195667464,
+        -0.07546416512451226,
+        -0.3666256277287263,
+        -0.47164584670861087,
+        -0.700422540775246
+      ]
+    },
+    "device_nsg_tube": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.1196381891468683,
+      "select_improvement_per_fold": [
+        -1.069036623109254,
+        -0.3386060719908779,
+        0.08019503693423757,
+        -1.0900506304090203,
+        -0.6375148464276377
+      ]
+    },
+    "aux_aortic_elongation": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.7257209080110187,
+      "select_improvement_per_fold": [
+        0.2213209079949633,
+        0.23625625178199983,
+        0.2712560569608954,
+        0.24404529345513892,
+        0.32511029808577097
+      ]
+    },
+    "aux_scoliosis": {
+      "eligible_in_folds": 1,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.6448259910326254,
+      "select_improvement_per_fold": [
+        0.09539279512097498,
+        0.07734921408372819,
+        0.02897059761439691,
+        -0.04146032541333122,
+        0.053910124264615944
+      ]
+    },
+    "aux_vertebral_degenerative_changes": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.605149065068155,
+      "select_improvement_per_fold": [
+        -0.03367571947240888,
+        -0.0567650310792196,
+        -0.02179345164665425,
+        -0.12112637478614707,
+        -0.019476090856092476
+      ]
+    },
+    "aux_hyperinflated_lung": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5410030175854781,
+      "select_improvement_per_fold": [
+        -0.029707994250611547,
+        0.002283104163397609,
+        -0.2617500346567774,
+        -0.15838732447188675,
+        -0.10446835575897562
+      ]
+    },
+    "aux_vascular_hilar_enlargement": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.5686223626060708,
+      "select_improvement_per_fold": [
+        -0.008627216610928468,
+        0.13473035955821155,
+        -0.03843388008712578,
+        -0.08967401123432261,
+        -0.06326712312618499
+      ]
+    },
+    "aux_aortic_atheromatosis": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.6253948847847057,
+      "select_improvement_per_fold": [
+        -0.021549210683881048,
+        0.00037531391532175107,
+        -0.017482245019300402,
+        -0.1618201821615004,
+        -0.04269891804018289
+      ]
+    },
+    "aux_hemidiaphragm_elevation": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.37337303663403465,
+      "select_improvement_per_fold": [
+        -0.29969810719076184,
+        -0.17894378125942967,
+        -0.5731186758188938,
+        -0.5244984953173084,
+        -0.20733391620996877
+      ]
+    },
+    "aux_hypoexpansion": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.034528492692709634,
+      "select_improvement_per_fold": [
+        -1.0577157587320203,
+        -0.7360778136152168,
+        -1.0042100638377254,
+        -0.7523785399497245,
+        -0.8880791886006485
+      ]
+    },
+    "aux_hiatal_hernia": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.07133900040194785,
+      "select_improvement_per_fold": [
+        -1.2025740398521259,
+        -0.9726594649211284,
+        -1.0101900341766923,
+        -1.1237064936469494,
+        -0.9900575843256907
+      ]
+    },
+    "aux_bronchiectasis": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.23868720931663612,
+      "select_improvement_per_fold": [
+        -2.778204875798534,
+        -3.034089300283867,
+        -3.2984852963899414,
+        -1.6425324090536706,
+        -1.098755364497368
+      ]
+    },
+    "aux_goiter": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.502131109837012,
+      "select_improvement_per_fold": [
+        -1.518395851153592,
+        -1.9348690154888057,
+        -1.9194897225478047,
+        -1.5015373288871685,
+        -1.0082489673340493
+      ]
+    },
+    "aux_osteopenia": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.7808578843719596,
+      "select_improvement_per_fold": [
+        -6.855913886838012,
+        -6.818066012310224,
+        -3.6892898585202634,
+        -6.328263271355571,
+        -2.7912054793709986
+      ]
+    },
+    "core_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.1147435243720345,
+      "select_improvement_per_fold": [
+        -0.06443633802931537,
+        0.14346172380636557,
+        -0.11060458775373294,
+        -0.05002481100936329,
+        0.019097898607360886
+      ]
+    },
+    "core_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.020747967449328386,
+      "select_improvement_per_fold": [
+        0.052390746310498226,
+        0.09717190793738639,
+        -0.0004614190431568854,
+        0.20738073765193588,
+        -0.08488611387730294
+      ]
+    },
+    "core_bilateral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.16203159615899132,
+      "select_improvement_per_fold": [
+        -0.0006730154158822721,
+        0.20227694552698516,
+        0.18306714491860243,
+        0.36485121255301,
+        -0.060231351623888596
+      ]
+    },
+    "core_zone_upper": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.3961053171414115,
+      "select_improvement_per_fold": [
+        -0.11763690856494713,
+        -0.49463264140693486,
+        -0.9865247398847312,
+        -1.4674843481475968,
+        -0.14466518327772881
+      ]
+    },
+    "core_zone_middle": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.15881178879373503,
+      "select_improvement_per_fold": [
+        -0.4580592163585606,
+        -0.23806077892597277,
+        -0.19495248014585354,
+        -0.18559601351852484,
+        -0.10478268518937295
+      ]
+    },
+    "core_zone_lower": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.19352745603820187,
+      "select_improvement_per_fold": [
+        -0.35980277438355257,
+        -0.15701738752562355,
+        -0.2810333463982142,
+        -0.24965409851911358,
+        0.04448342220488988
+      ]
+    },
+    "core_zone_hilar": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.03192684633062659,
+      "select_improvement_per_fold": [
+        0.153739708285079,
+        0.24776486057283864,
+        -0.010946084663216338,
+        0.15105640160382638,
+        0.2131489228560881
+      ]
+    },
+    "core_zone_count": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20",
+        "VARIABILITY_LT_3_VALUES"
+      ],
+      "oof_improvement_median": -0.29210801078573434,
+      "select_improvement_per_fold": [
+        -0.49193356994561843,
+        -0.08998171228732388,
+        -2.759391377821782,
+        -0.48918606542277554,
+        -0.058506527732383296
+      ]
+    },
+    "core_lobe_rul": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.0790405409132584,
+      "select_improvement_per_fold": [
+        -0.4962900962220318,
+        -0.09470951022585483,
+        0.0016059110603753313,
+        0.034199179550548076,
+        0.3355337708106506
+      ]
+    },
+    "core_lobe_rml": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.11126393509464227,
+      "select_improvement_per_fold": [
+        -1.2910048037654103,
+        0.046375518525015424,
+        -0.16098365903213452,
+        -0.6500923073272933,
+        0.15977272601448578
+      ]
+    },
+    "core_lobe_rll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.13472779252056655,
+      "select_improvement_per_fold": [
+        0.17209177574203327,
+        -0.08545524837626095,
+        -0.4028474769078172,
+        0.08638961720426341,
+        0.03841917466173761
+      ]
+    },
+    "core_lobe_lul": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.010857011606504319,
+      "select_improvement_per_fold": [
+        -0.9324837816271816,
+        -0.30911124026579806,
+        -3.435369458876788,
+        0.2726923590297404,
+        -0.04858979587515422
+      ]
+    },
+    "core_lobe_lll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT",
+        "REFERENCE_AVAILABILITY_LT_50_PATIENTS",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": -0.09979882627492787,
+      "select_improvement_per_fold": [
+        -0.6938757810003175,
+        0.34853876419405294,
+        0.7756193874452676,
+        -0.10337218287367911,
+        -0.21786838233195494
+      ]
+    },
+    "core_focal": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": NaN,
+      "select_improvement_per_fold": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    },
+    "core_multifocal": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": NaN,
+      "select_improvement_per_fold": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    },
+    "core_diffuse": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": NaN,
+      "select_improvement_per_fold": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    },
+    "core_central": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": NaN,
+      "select_improvement_per_fold": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    },
+    "core_peripheral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "NOT_FITTED",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": NaN,
+      "select_improvement_per_fold": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    },
+    "box_n": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.2378037072837479,
+      "select_improvement_per_fold": [
+        0.01200570338002016,
+        -0.0033999055082407637,
+        -0.010153378023577186,
+        0.046647204095504824,
+        0.021818983997019648
+      ]
+    },
+    "box_union_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.13654199005219236,
+      "select_improvement_per_fold": [
+        -0.04488570676784742,
+        -0.03367686589340235,
+        0.008011956122133124,
+        0.028752845873880495,
+        0.03199431590737567
+      ]
+    },
+    "box_centroid_x": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.020519027205023632,
+      "select_improvement_per_fold": [
+        -0.0443319305174632,
+        -0.00637626219749321,
+        -0.07491166341977018,
+        -0.009429986244139155,
+        -0.09022758747223536
+      ]
+    },
+    "box_centroid_y": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT",
+        "VALIDATION_SUPPORT_LT_20"
+      ],
+      "oof_improvement_median": 0.04027285034632422,
+      "select_improvement_per_fold": [
+        -0.2164963549441672,
+        0.10123702110452992,
+        -0.17583583385124246,
+        0.0064770063646758524,
+        0.1608027785984517
+      ]
+    },
+    "box_span_width": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.1744861247414451,
+      "select_improvement_per_fold": [
+        -0.017593016769231085,
+        0.017849304221925877,
+        -0.0009905862547838762,
+        0.04621984819849223,
+        0.03261952938365731
+      ]
+    },
+    "box_span_height": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.21436916432219066,
+      "select_improvement_per_fold": [
+        0.011194238013593982,
+        0.005986386082370898,
+        0.01975846737318776,
+        0.04237403928162109,
+        0.038681885076876754
+      ]
+    },
+    "box_band_top_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.25023825607481864,
+      "select_improvement_per_fold": [
+        -0.21214517476162675,
+        -0.22587833271450686,
+        -0.14284398326977366,
+        -0.11147668740696814,
+        -0.19755443910670545
+      ]
+    },
+    "box_band_middle_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.13018309222262048,
+      "select_improvement_per_fold": [
+        -0.02360547271296909,
+        -0.005581122084104884,
+        0.004307331017708194,
+        0.0350736040619799,
+        0.011348080936794402
+      ]
+    },
+    "box_band_bottom_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.0004095176452154625,
+      "select_improvement_per_fold": [
+        -0.136896218822959,
+        -0.05517394160607125,
+        -0.042318970494848784,
+        0.007253578998533405,
+        0.006029729030542774
+      ]
+    },
+    "box_band_count": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.2513344611899717,
+      "select_improvement_per_fold": [
+        0.030114379774974442,
+        -0.023659533782258046,
+        -2.2664886496936987e-05,
+        0.04250699155327897,
+        0.022210113357645445
+      ]
+    },
+    "mask_lung_area_fraction": {
+      "eligible_in_folds": 5,
+      "fail_codes": [],
+      "oof_improvement_median": 0.4764989756545146,
+      "select_improvement_per_fold": [
+        0.41319597432677646,
+        0.43107870835584716,
+        0.5320184748741408,
+        0.4957931096822289,
+        0.5496346010807363
+      ]
+    },
+    "mask_opacity_lung_fraction": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.00896141513194404,
+      "select_improvement_per_fold": [
+        -0.22305746784442992,
+        -0.2258250326445539,
+        -0.2795068618954022,
+        -0.07892512822424025,
+        -0.044891607731804006
+      ]
+    },
+    "mask_opacity_lung_fraction_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.14479329389043283,
+      "select_improvement_per_fold": [
+        -0.19759490648957345,
+        -0.2631840826125216,
+        -0.30640078886075095,
+        -0.08839775656316573,
+        -0.14038046253280556
+      ]
+    },
+    "mask_opacity_lung_fraction_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.11479115053701983,
+      "select_improvement_per_fold": [
+        -0.2829910379680365,
+        -0.2143962814886342,
+        -0.2824693070006181,
+        -0.10260130308814297,
+        -0.0867991243119739
+      ]
+    },
+    "mask_zone_frac_ru": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.3912369572664214,
+      "select_improvement_per_fold": [
+        -0.3213371513386234,
+        -0.2376649406707827,
+        -0.26826214457678654,
+        -0.12345397432084204,
+        -0.15652242665308846
+      ]
+    },
+    "mask_zone_frac_rm": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.18357045808824957,
+      "select_improvement_per_fold": [
+        -0.23142211211802888,
+        -0.15814796544867504,
+        -0.26717575308441255,
+        -0.12196108771981651,
+        -0.08961878456457195
+      ]
+    },
+    "mask_zone_frac_rl": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.16738427212900686,
+      "select_improvement_per_fold": [
+        -0.34904657969018293,
+        -0.2851884061320462,
+        -0.3188999846140168,
+        -0.1411296043450423,
+        -0.14470061349884245
+      ]
+    },
+    "mask_zone_frac_lu": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.5844942089291756,
+      "select_improvement_per_fold": [
+        -0.32120485220080797,
+        -0.20394022426095448,
+        -0.576849473231922,
+        -0.13805823132193407,
+        -0.8305911094972176
+      ]
+    },
+    "mask_zone_frac_lm": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.23617504229439534,
+      "select_improvement_per_fold": [
+        -0.26722781383040317,
+        -0.235774334192149,
+        -0.2769986532003179,
+        -0.10894693098192931,
+        -0.2179257430341166
+      ]
+    },
+    "mask_zone_frac_ll": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.17846788704981598,
+      "select_improvement_per_fold": [
+        -0.15723314926749077,
+        -0.3507780515327219,
+        -0.3242095523538555,
+        -0.07904804935424625,
+        -0.0920786817816801
+      ]
+    },
+    "mask_zone_count": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": 0.0838492479866001,
+      "select_improvement_per_fold": [
+        -0.20266221864058243,
+        -0.16362991953566564,
+        -0.2799578770485507,
+        -0.0693919169159003,
+        -0.047848663001949454
+      ]
+    },
+    "mask_box_side_left": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.19040668212689926,
+      "select_improvement_per_fold": [
+        -0.20713718894985855,
+        -0.20545781481721237,
+        -0.35882962661165463,
+        -0.08790790973015317,
+        -0.10839439242049553
+      ]
+    },
+    "mask_box_side_right": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.11109268374103176,
+      "select_improvement_per_fold": [
+        -0.2523556962019027,
+        -0.22284433399406245,
+        -0.3239959226883733,
+        -0.15392194250542102,
+        -0.10722603959608601
+      ]
+    },
+    "mask_box_bilateral": {
+      "eligible_in_folds": 0,
+      "fail_codes": [
+        "BINARY_SUPPORT_LT_20",
+        "BRIER_NOT_BELOW_PREVALENCE_SELECT",
+        "NO_SELECT_CALIBRATION",
+        "RECONSTRUCTION_GATE_SELECT"
+      ],
+      "oof_improvement_median": -0.6181655579733116,
+      "select_improvement_per_fold": [
+        -0.8896748386738413,
+        -0.5026176067180828,
+        -0.7301368282858895,
+        -0.33084583268673873,
+        -0.14636379045415504
+      ]
+    }
+  },
+  "eligible_rules": {
+    "internal_rich": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 928,
+        "confidence": 0.9827586206896551,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 94,
+          "validation_fidelity": 0.94,
+          "validation_wilson_lower": 0.8752318448839114,
+          "validation_wilson_upper": 0.9722138761993719
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 838,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 76,
+          "validation_faithful_n": 73,
+          "validation_fidelity": 0.9605263157894737,
+          "validation_wilson_lower": 0.8902521217639222,
+          "validation_wilson_upper": 0.9864853650106148
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 986,
+        "confidence": 0.9817444219066938,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 0.92,
+          "validation_wilson_lower": 0.8500189223072278,
+          "validation_wilson_upper": 0.9589065387268155
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "opacity_core absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 886,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 86,
+          "validation_faithful_n": 86,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9572418020685576,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 874,
+        "confidence": 0.9954233409610984,
+        "gate": {
+          "validation_matched_n_patients": 73,
+          "validation_faithful_n": 72,
+          "validation_fidelity": 0.9863013698630136,
+          "validation_wilson_lower": 0.9264026265348793,
+          "validation_wilson_upper": 0.997577748560291
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 842,
+        "confidence": 0.998812351543943,
+        "gate": {
+          "validation_matched_n_patients": 77,
+          "validation_faithful_n": 77,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.952481574003549,
+          "validation_wilson_upper": 1.0
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 905,
+        "confidence": 0.9834254143646409,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 94,
+          "validation_fidelity": 0.9591836734693877,
+          "validation_wilson_lower": 0.8997117882267462,
+          "validation_wilson_upper": 0.9840147509315533
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 815,
+        "confidence": 0.9975460122699387,
+        "gate": {
+          "validation_matched_n_patients": 70,
+          "validation_faithful_n": 70,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9479769368117258,
+          "validation_wilson_upper": 0.9999999999999999
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 931,
+        "confidence": 0.9838882921589689,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 97,
+          "validation_fidelity": 0.9897959183673469,
+          "validation_wilson_lower": 0.94444518950572,
+          "validation_wilson_upper": 0.9981964522631328
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 897,
+        "confidence": 0.9988851727982163,
+        "gate": {
+          "validation_matched_n_patients": 92,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9599186101074083,
+          "validation_wilson_upper": 0.9999999999999999
+        }
+      }
+    ],
+    "label_companion_internal_rich": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 928,
+        "confidence": 0.9870689655172413,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 97,
+          "validation_fidelity": 0.97,
+          "validation_wilson_lower": 0.9154806351014251,
+          "validation_wilson_upper": 0.9897454760557185
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "STRICT",
+        "antecedent_n": 838,
+        "confidence": 1.0,
+        "gate": {
+          "validation_matched_n_patients": 76,
+          "validation_faithful_n": 76,
+          "validation_fidelity": 1.0,
+          "validation_wilson_lower": 0.9518864142123544,
+          "validation_wilson_upper": 0.9999999999999998
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 986,
+        "confidence": 0.9878296146044625,
+        "gate": {
+          "validation_matched_n_patients": 100,
+          "validation_faithful_n": 95,
+          "validation_fidelity": 0.95,
+          "validation_wilson_lower": 0.8882495301258955,
+          "validation_wilson_upper": 0.9784563209820079
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 874,
+        "confidence": 0.9965675057208238,
+        "gate": {
+          "validation_matched_n_patients": 73,
+          "validation_faithful_n": 71,
+          "validation_fidelity": 0.9726027397260274,
+          "validation_wilson_lower": 0.905498517506993,
+          "validation_wilson_upper": 0.9924542413883135
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 842,
+        "confidence": 0.998812351543943,
+        "gate": {
+          "validation_matched_n_patients": 77,
+          "validation_faithful_n": 74,
+          "validation_fidelity": 0.961038961038961,
+          "validation_wilson_lower": 0.8916001805115145,
+          "validation_wilson_upper": 0.9866620500631865
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 905,
+        "confidence": 0.9878453038674033,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 92,
+          "validation_fidelity": 0.9387755102040817,
+          "validation_wilson_lower": 0.8728091276000752,
+          "validation_wilson_upper": 0.9716406764845223
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 815,
+        "confidence": 0.9987730061349693,
+        "gate": {
+          "validation_matched_n_patients": 70,
+          "validation_faithful_n": 68,
+          "validation_fidelity": 0.9714285714285714,
+          "validation_wilson_lower": 0.9016774380113607,
+          "validation_wilson_upper": 0.9921293881254095
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "aux_aortic_elongation absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 931,
+        "confidence": 0.9903329752953813,
+        "gate": {
+          "validation_matched_n_patients": 98,
+          "validation_faithful_n": 96,
+          "validation_fidelity": 0.9795918367346939,
+          "validation_wilson_lower": 0.9286178883365213,
+          "validation_wilson_upper": 0.9943853858954805
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "cardiomegaly absent"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 897,
+        "confidence": 0.9977703455964325,
+        "gate": {
+          "validation_matched_n_patients": 92,
+          "validation_faithful_n": 91,
+          "validation_fidelity": 0.9891304347826086,
+          "validation_wilson_lower": 0.9409721432543667,
+          "validation_wilson_upper": 0.9980786709811413
+        }
+      }
+    ],
+    "measured_oracle_model": [
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.007739]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1875,
+        "confidence": 0.9690666666666666,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 218,
+          "validation_fidelity": 0.9276595744680851,
+          "validation_wilson_lower": 0.8872156621322814,
+          "validation_wilson_upper": 0.9543467740605774
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9763567974207416,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01283]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9737406216505895,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.07689]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9758324382384532,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 0,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9763567974207416,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 216,
+          "validation_fidelity": 0.927038626609442,
+          "validation_wilson_lower": 0.8862739386108487,
+          "validation_wilson_upper": 0.9539505767251171
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.009014]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1878,
+        "confidence": 0.9691160809371672,
+        "gate": {
+          "validation_matched_n_patients": 234,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9487179487179487,
+          "validation_wilson_lower": 0.9125167406497399,
+          "validation_wilson_upper": 0.9704243621661852
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_band_bottom_fraction (measured) (-inf, 0.004635]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1912,
+        "confidence": 0.9518828451882845,
+        "gate": {
+          "validation_matched_n_patients": 237,
+          "validation_faithful_n": 224,
+          "validation_fidelity": 0.9451476793248945,
+          "validation_wilson_lower": 0.9084278300865014,
+          "validation_wilson_upper": 0.9676671785556608
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01283]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9753483386923901,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 1,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.08715]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1863,
+        "confidence": 0.9769189479334407,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9484978540772532,
+          "validation_wilson_lower": 0.9121504763721646,
+          "validation_wilson_upper": 0.9702963764178696
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008297]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1877,
+        "confidence": 0.9829515183803943,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 221,
+          "validation_fidelity": 0.9404255319148936,
+          "validation_wilson_lower": 0.9024991129173471,
+          "validation_wilson_upper": 0.9641845900275375
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01497]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1870,
+        "confidence": 0.9855614973262032,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 220,
+          "validation_fidelity": 0.9361702127659575,
+          "validation_wilson_lower": 0.8973696787370075,
+          "validation_wilson_upper": 0.9609402686238685
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9892530897367007,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.07689]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9887218045112782,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 2,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9892530897367007,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 219,
+          "validation_fidelity": 0.9399141630901288,
+          "validation_wilson_lower": 0.901683652330758,
+          "validation_wilson_upper": 0.963874265477649
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_bottom_fraction (measured) (-inf, 0.004635]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1905,
+        "confidence": 0.958005249343832,
+        "gate": {
+          "validation_matched_n_patients": 242,
+          "validation_faithful_n": 229,
+          "validation_fidelity": 0.9462809917355371,
+          "validation_wilson_lower": 0.9102741219477327,
+          "validation_wilson_upper": 0.968340904919217
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008953]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1876,
+        "confidence": 0.9717484008528785,
+        "gate": {
+          "validation_matched_n_patients": 236,
+          "validation_faithful_n": 224,
+          "validation_fidelity": 0.9491525423728814,
+          "validation_wilson_lower": 0.9132401856011525,
+          "validation_wilson_upper": 0.9706770528481203
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01327]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1866,
+        "confidence": 0.9758842443729904,
+        "gate": {
+          "validation_matched_n_patients": 234,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9487179487179487,
+          "validation_wilson_lower": 0.9125167406497399,
+          "validation_wilson_upper": 0.9704243621661852
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_span_height (measured) (-inf, 0.0892]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9774436090225563,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9779688339602365,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 3,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1861,
+        "confidence": 0.9779688339602365,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 222,
+          "validation_fidelity": 0.9527896995708155,
+          "validation_wilson_lower": 0.917454342953085,
+          "validation_wilson_upper": 0.9734369773277631
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_middle_fraction (measured) (-inf, 0.008781]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1874,
+        "confidence": 0.9087513340448239,
+        "gate": {
+          "validation_matched_n_patients": 238,
+          "validation_faithful_n": 217,
+          "validation_fidelity": 0.9117647058823529,
+          "validation_wilson_lower": 0.8688832620869754,
+          "validation_wilson_upper": 0.9415650411388311
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_union_fraction (measured) (-inf, 0.01468]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1870,
+        "confidence": 0.9106951871657754,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 215,
+          "validation_fidelity": 0.9148936170212766,
+          "validation_wilson_lower": 0.8722086343145627,
+          "validation_wilson_upper": 0.9442325351262704
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_band_count (measured) = 0"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9140708915145005,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 213,
+          "validation_fidelity": 0.9141630901287554,
+          "validation_wilson_lower": 0.8711432827422292,
+          "validation_wilson_upper": 0.9437478301212954
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_n (measured) (-inf, 0.5]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1862,
+        "confidence": 0.9140708915145005,
+        "gate": {
+          "validation_matched_n_patients": 233,
+          "validation_faithful_n": 213,
+          "validation_fidelity": 0.9141630901287554,
+          "validation_wilson_lower": 0.8711432827422292,
+          "validation_wilson_upper": 0.9437478301212954
+        }
+      },
+      {
+        "fold": 4,
+        "antecedents": [
+          "box_span_width (measured) (-inf, 0.08103]"
+        ],
+        "consequent": 0,
+        "tier": "VARIABLE_PRECISION",
+        "antecedent_n": 1863,
+        "confidence": 0.9135802469135802,
+        "gate": {
+          "validation_matched_n_patients": 235,
+          "validation_faithful_n": 215,
+          "validation_fidelity": 0.9148936170212766,
+          "validation_wilson_lower": 0.8722086343145627,
+          "validation_wilson_upper": 0.9442325351262704
+        }
+      }
+    ]
+  },
+  "per_fold_counts": [
+    {
+      "fold": 0,
+      "t_model": 0.21045483575642585,
+      "primary_shared_geometry": {},
+      "internal_rich": {
+        "n_rules": 4,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9827586206896551,
+        "confidence_median": 0.9913793103448276,
+        "confidence_max": 1.0
+      },
+      "label_companion_shared_geometry": {},
+      "label_companion_internal_rich": {
+        "n_rules": 4,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9870689655172413,
+        "confidence_median": 0.9935344827586207,
+        "confidence_max": 1.0
+      },
+      "measured_oracle_model": {
+        "n_rules": 10,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9690666666666666,
+        "confidence_median": 0.9758324382384532,
+        "confidence_max": 0.9763567974207416
+      }
+    },
+    {
+      "fold": 1,
+      "t_model": 0.2704057056357788,
+      "primary_shared_geometry": {},
+      "internal_rich": {
+        "n_rules": 4,
+        "n_eligible": 3,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2,
+          "STRICT": 1
+        },
+        "length_counts": {
+          "1": 3
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9817444219066938,
+        "confidence_median": 0.9954233409610984,
+        "confidence_max": 1.0
+      },
+      "label_companion_shared_geometry": {},
+      "label_companion_internal_rich": {
+        "n_rules": 3,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9878296146044625,
+        "confidence_median": 0.9921985601626431,
+        "confidence_max": 0.9965675057208238
+      },
+      "measured_oracle_model": {
+        "n_rules": 12,
+        "n_eligible": 6,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 6
+        },
+        "length_counts": {
+          "1": 6
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9518828451882845,
+        "confidence_median": 0.9761336433129154,
+        "confidence_max": 0.9774436090225563
+      }
+    },
+    {
+      "fold": 2,
+      "t_model": 0.37486980307029333,
+      "primary_shared_geometry": {},
+      "internal_rich": {
+        "n_rules": 4,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.998812351543943,
+        "confidence_median": 0.998812351543943,
+        "confidence_max": 0.998812351543943
+      },
+      "label_companion_shared_geometry": {},
+      "label_companion_internal_rich": {
+        "n_rules": 3,
+        "n_eligible": 1,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 1
+        },
+        "length_counts": {
+          "1": 1
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.998812351543943,
+        "confidence_median": 0.998812351543943,
+        "confidence_max": 0.998812351543943
+      },
+      "measured_oracle_model": {
+        "n_rules": 9,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9829515183803943,
+        "confidence_median": 0.9887218045112782,
+        "confidence_max": 0.9892530897367007
+      }
+    },
+    {
+      "fold": 3,
+      "t_model": 0.4122074350089957,
+      "primary_shared_geometry": {},
+      "internal_rich": {
+        "n_rules": 2,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9834254143646409,
+        "confidence_median": 0.9904857133172897,
+        "confidence_max": 0.9975460122699387
+      },
+      "label_companion_shared_geometry": {},
+      "label_companion_internal_rich": {
+        "n_rules": 2,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9878453038674033,
+        "confidence_median": 0.9933091550011863,
+        "confidence_max": 0.9987730061349693
+      },
+      "measured_oracle_model": {
+        "n_rules": 9,
+        "n_eligible": 6,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 6
+        },
+        "length_counts": {
+          "1": 6
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.958005249343832,
+        "confidence_median": 0.9766639266977734,
+        "confidence_max": 0.9779688339602365
+      }
+    },
+    {
+      "fold": 4,
+      "t_model": 0.1450788550233583,
+      "primary_shared_geometry": {},
+      "internal_rich": {
+        "n_rules": 2,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9838882921589689,
+        "confidence_median": 0.9913867324785925,
+        "confidence_max": 0.9988851727982163
+      },
+      "label_companion_shared_geometry": {},
+      "label_companion_internal_rich": {
+        "n_rules": 2,
+        "n_eligible": 2,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 2
+        },
+        "length_counts": {
+          "1": 2
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9903329752953813,
+        "confidence_median": 0.9940516604459069,
+        "confidence_max": 0.9977703455964325
+      },
+      "measured_oracle_model": {
+        "n_rules": 11,
+        "n_eligible": 5,
+        "tier_composition": {
+          "VARIABLE_PRECISION": 5
+        },
+        "length_counts": {
+          "1": 5
+        },
+        "mean_length": 1.0,
+        "confidence_min": 0.9087513340448239,
+        "confidence_median": 0.9135802469135802,
+        "confidence_max": 0.9140708915145005
+      }
+    }
+  ],
+  "discretizers_per_fold": [
+    {
+      "fold": 0,
+      "entropy_only_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "three_quantile_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      }
+    },
+    {
+      "fold": 1,
+      "entropy_only_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "three_quantile_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      }
+    },
+    {
+      "fold": 2,
+      "entropy_only_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "three_quantile_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      }
+    },
+    {
+      "fold": 3,
+      "entropy_only_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "three_quantile_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      }
+    },
+    {
+      "fold": 4,
+      "entropy_only_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "three_quantile_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      },
+      "wedd_uniform_mm_v1": {
+        "summary": null,
+        "retained_cuts": {}
+      }
+    }
+  ],
+  "gate_replay_criteria": {
+    "run_id": "pilot01_gate_replay",
+    "partition": "select",
+    "baseline": "observed_fit_mean",
+    "min_relative_mae_improvement": 0.05,
+    "lower_bound_gt": 0.0,
+    "n_boot": 2000,
+    "boot_seed": 20260906,
+    "boolean_brier_below_prevalence": true,
+    "ranking": "select_relative_mae_improvement_ties_by_registry_order",
+    "outputs": {
+      "fold_subdir": "semtra_gate_replay",
+      "results_subdir": "gate_replay"
+    }
+  }
+}

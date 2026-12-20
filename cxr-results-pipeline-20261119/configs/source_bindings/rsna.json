@@ -1,0 +1,64 @@
+{
+  "cohort": "rsna",
+  "status": "partially_bound_on_mount",
+  "documented_on": "2026-09-24",
+  "observed_on_mount": "2026-09-26",
+  "observation_scope": "file structure, field names, types and label definitions only; no label counts or outcomes were read (external cohort, SPECIFICATION.md 12.3)",
+  "sources": {
+    "adjudicated_annotations_json": {
+      "file": "pneumonia-challenge-annotations-adjudicated-kaggle_2018.json", "bytes": 52003071,
+      "schema_verified": true,
+      "observed_structure": "MD.ai project export: top-level {id, createdAt, updatedAt, name, description, isPrivate, labelGroups[7], datasets[1]}; datasets[0].studies[30000] {StudyInstanceUID, number, findings}; datasets[0].annotations[83809] {id, createdAt, createdById, updatedAt, updatedById, machineLearningModelId, StudyInstanceUID, SeriesInstanceUID, SOPInstanceUID, labelId, annotationNumber, height, width, data, note, radlexTagIds, reviewsPositiveCount, reviewsNegativeCount}",
+      "label_groups_observed": ["Default group", "QA", "Team 1", "Team 2", "Team 2a", "Calculated", "Adjudication"],
+      "label_group": "Calculated",
+      "labels": ["Normal", "No Lung Opacity / Not Normal", "Lung Opacity"],
+      "labels_verified": true,
+      "label_resolution": "annotation.labelId -> labelGroups[name == Calculated].labels[].id",
+      "box_format": "{x, y, width, height} float in 1024x1024 frame",
+      "box_format_observed": "annotation.data = {x: float, y: float, width: float, height: float} for local labels, null for global labels; annotation.height and annotation.width are int"
+    },
+    "adjudicated_image_zip": {"file": "pneumonia-challenge-dataset-adjudicated-kaggle_2018.zip", "bytes": 3978753654, "path_pattern": "<StudyInstanceUID>/<SeriesInstanceUID>/<SOPInstanceUID>.dcm", "entries": 30000,
+      "observed_path_pattern": "mdai_rsna_project_x9N20BZa_images_2018-07-20-153330/<StudyInstanceUID>/<SeriesInstanceUID>/<SOPInstanceUID>.dcm (one top-level folder)",
+      "observed_dicom": {"files": 30000, "Rows": 1024, "Columns": 1024, "BitsStored": 8, "PhotometricInterpretation": "MONOCHROME2", "Modality": "CR",
+                         "TransferSyntaxUID": "1.2.840.10008.1.2.4.50 (JPEG Baseline, decoded by Pillow through pydicom)", "all_uniform": true,
+                         "extracted_to": "restricted/rsna/adjudicated (staged and promoted, .extraction_complete)"}},
+    "mapping_json": {
+      "file": "pneumonia-challenge-dataset-mappings_2018.json", "bytes": 17587143,
+      "keys": ["img_id", "subset_img_id", "subset_group", "subset_init_label", "orig_labels", "StudyInstanceUID", "SeriesInstanceUID", "SOPInstanceUID", "studyId", "seriesId", "instanceId"],
+      "schema_verified": true,
+      "observed": "list of 30000 records; img_id str ending .png (NIH Image Index); subset_img_id str, UUID format (36 characters, 4 hyphens); subset_group int; subset_init_label int; orig_labels list; UIDs and MD.ai ids str"
+    },
+    "original_annotations_json": {"file": "pneumonia-challenge-annotations-original_2018.json", "bytes": 19556559, "role": "single-reader sensitivity only", "observed": "same MD.ai export top-level structure as the adjudicated file"},
+    "original_image_zip": {"file": "pneumonia-challenge-dataset-original_2018.zip", "bytes": 3410618175, "role": "single-reader sensitivity only"},
+    "nih_data_entry": {
+      "file": "Data_Entry_2017_v2020.csv", "bytes": 9003496,
+      "source_url": "https://nihcc.app.box.com/index.php?rm=box_download_shared_file&vanity_name=ChestXray-NIHCC&file_id=f_219760887468",
+      "header_2017": ["Image Index", "Finding Labels", "Follow-up #", "Patient ID", "Patient Age", "Patient Gender", "View Position", "OriginalImage[Width,Height]", "OriginalImagePixelSpacing[x,y]"],
+      "v2020_header": ["Image Index", "Finding Labels", "Follow-up #", "Patient ID", "Patient Age", "Patient Sex", "View Position", "OriginalImage[Width", "Height]", "OriginalImagePixelSpacing[x", "y]"],
+      "v2020_header_note": "the bracketed names contain unquoted commas, so a CSV reader sees 11 fields; every one of the 112120 data rows also has 11 fields; the sex column is 'Patient Sex', not 'Patient Gender'",
+      "age_encoding": "2017: like 058Y; v2020: integer years (every value an integer string), observed 2026-09-26",
+      "sex_values": ["F", "M"], "view_values": ["AP", "PA"], "rows": 112120
+    },
+    "kaggle_crosscheck": {"files": ["stage_2_train_labels.csv", "stage_2_detailed_class_info.csv"], "columns_expected": {"stage_2_train_labels.csv": ["patientId", "x", "y", "width", "height", "Target"], "stage_2_detailed_class_info.csv": ["patientId", "class"]},
+      "status": "columns_verified_on_mount",
+      "observed": {"stage_2_train_labels.csv": {"bytes": 1490034, "sha256": "bb40b7e956e9922a6b275ed4a158197568cf9ab618017d53db6159b1b624bb65", "rows": 30227, "distinct_patientId": 26684},
+                   "stage_2_detailed_class_info.csv": {"bytes": 1647396, "sha256": "c004c12dea2042cc23e3b848f65e8cb2e725799afaa90f13ee81f854bcc9614d", "rows": 30227, "distinct_patientId": 26684}},
+      "source": "Kaggle API competitions/data/download/rsna-pneumonia-detection-challenge, 2026-09-26",
+      "blank_target_encoding": "verify at M2 (needs the Target column, which this check did not read)"}
+  },
+  "bindings": {
+    "uuid_equals_kaggle_patientId": {"expected": true, "bound": true, "evidence": "all 26684 distinct Kaggle stage-2 training patientId values are subset_img_id values of the mapping (30000 entries; 3316 lie outside the Kaggle training release), checked 2026-09-26 on identifier columns only"},
+    "target_rule": "1 iff >= 1 Lung Opacity box in the Calculated group; 0 requires no box",
+    "source_class_key": "Calculated global label",
+    "patient_link": "img_id -> Image Index -> Patient ID",
+    "age_filter": "> 18 years",
+    "age_column": "Patient Age (integer years in v2020)",
+    "sex_column": "Patient Sex",
+    "view_key": "View Position (NIH) cross-checked with DICOM tag",
+    "box_convention": {"frame": "1024x1024 native", "input": "xywh float (annotation.data)", "output": "xyxy pixel-edge", "rounding_policy": "record at M2"},
+    "dicom_bits_stored": 8,
+    "dicom_frame": "Rows = Columns = 1024 for all 30000 images, equal to the 1024 x 1024 annotation frame and to the CheXmask mask size",
+    "subset_group_meaning": "undocumented; not used"
+  },
+  "landmark_cases_for_geometry": []
+}

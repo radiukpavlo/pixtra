@@ -1,0 +1,120 @@
+{
+  "backend": {
+    "app": "cxr-train",
+    "client_version": "1.6.1",
+    "cloud_provider": "CLOUD_PROVIDER_AWS",
+    "environment": "cxr",
+    "gpu_type": "L40S",
+    "image_id": "REDACTED-MODAL-ID",
+    "name": "modal",
+    "region": "us-east",
+    "task_id": "REDACTED-MODAL-ID",
+    "uv_pip_freeze_sha256": "8b39acf1442cc683644331b40b978cc6edf941429960309808ec99a2a1c2b629"
+  },
+  "canvas": 512,
+  "cells": {
+    "cnxt_gap": {
+      "deterministic": true,
+      "latent_sha256": [
+        "9b6761355d24f3deb3598f37a701e59a8ce929460567e44e2f633242f6a7f195",
+        "9b6761355d24f3deb3598f37a701e59a8ce929460567e44e2f633242f6a7f195"
+      ],
+      "state_sha256": [
+        "04969d61a1ffa6e7d30b23062524f7296a365366fd4ba47e2684cd4b40e66d9e",
+        "04969d61a1ffa6e7d30b23062524f7296a365366fd4ba47e2684cd4b40e66d9e"
+      ],
+      "throughput": {
+        "batch": 16,
+        "images_per_second": 53.44917603978713,
+        "peak_memory_bytes": 9626568192,
+        "seconds": 5.986995941,
+        "steps": 20
+      }
+    },
+    "cnxt_grid": {
+      "deterministic": true,
+      "latent_sha256": [
+        "fe23756b06935cbafe10429cce4064d552457c62c170e924416dc7ee2b8d9920",
+        "fe23756b06935cbafe10429cce4064d552457c62c170e924416dc7ee2b8d9920"
+      ],
+      "state_sha256": [
+        "439340479fa398f4875505ad831e073be58504c6088c0e6bf1b434a3d56b7312",
+        "439340479fa398f4875505ad831e073be58504c6088c0e6bf1b434a3d56b7312"
+      ],
+      "throughput": {
+        "batch": 16,
+        "images_per_second": 53.50465605350395,
+        "peak_memory_bytes": 9626909696,
+        "seconds": 5.980787908999998,
+        "steps": 20
+      }
+    },
+    "rn50_gap": {
+      "deterministic": true,
+      "latent_sha256": [
+        "df8dcaaafa6c2dbed983a58235f338f1643373defff5787959eb57dbc5e92de9",
+        "df8dcaaafa6c2dbed983a58235f338f1643373defff5787959eb57dbc5e92de9"
+      ],
+      "state_sha256": [
+        "259050bcd8718b05adf387e48b10b95876faf41c554aa524ac6178b791e1621f",
+        "259050bcd8718b05adf387e48b10b95876faf41c554aa524ac6178b791e1621f"
+      ],
+      "throughput": {
+        "batch": 16,
+        "images_per_second": 82.24607198215438,
+        "peak_memory_bytes": 7601631232,
+        "seconds": 3.8907633190000013,
+        "steps": 20
+      }
+    },
+    "rn50_grid": {
+      "deterministic": true,
+      "latent_sha256": [
+        "5ee36a59964a39c7d8436a31a709f2b7d84f27238ec938b4f146ee19e75fca55",
+        "5ee36a59964a39c7d8436a31a709f2b7d84f27238ec938b4f146ee19e75fca55"
+      ],
+      "state_sha256": [
+        "3b737c4986cc46b25eb1bcaddfc25b16917eaacfc95b2c9728f8e164b5e0dbdf",
+        "3b737c4986cc46b25eb1bcaddfc25b16917eaacfc95b2c9728f8e164b5e0dbdf"
+      ],
+      "throughput": {
+        "batch": 16,
+        "images_per_second": 82.11865354223623,
+        "peak_memory_bytes": 7602488832,
+        "seconds": 3.8968003760000016,
+        "steps": 20
+      }
+    }
+  },
+  "device": "cuda",
+  "ieee_fp32": true,
+  "numeric_environment": {
+    "cudnn": 91002,
+    "device": "cuda",
+    "flags": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda_matmul_allow_tf32": false,
+      "cuda_matmul_fp32_precision": "ieee",
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "cudnn_fp32_precision": "none",
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "float32_matmul_precision": "highest",
+      "fp32_precision": "none"
+    },
+    "gpu_capability": "8.9",
+    "gpu_name": "NVIDIA L40S",
+    "gpu_total_memory_bytes": 47695921152,
+    "gpu_uuid": "c43fdff2-85dc-9e13-c3fc-00e8be0f0fb2",
+    "num_threads": 4,
+    "nvidia_driver": "610.57.04",
+    "torch": "2.14.0+cu126",
+    "torch_cuda": "12.6",
+    "torchvision": "0.29.0+cu126"
+  },
+  "passed": true,
+  "seed": 17,
+  "stage": "S04"
+}

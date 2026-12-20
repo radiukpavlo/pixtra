@@ -1,0 +1,52 @@
+{
+  "cached_vs_on_the_fly": {
+    "bitwise_equal": 20,
+    "checked": 20,
+    "seed": 20261017
+  },
+  "canvas": 384,
+  "crc32_checked_on_read": true,
+  "created_utc": "2026-10-17T17:48:09Z",
+  "dataset": "chexpert",
+  "dtype": "float32",
+  "eligibility": {
+    "confirmed": true,
+    "eligible": {
+      "train": 191009,
+      "valid": 202
+    },
+    "excluded": {
+      "train": 1,
+      "valid": 0
+    },
+    "policy": "confirmed_existing_input_qc_failures_excluded",
+    "reasons": {
+      "zero_percentile_span": 1
+    },
+    "sha256": "b47bde49d1b1dea0341ab7dbbd7468c594b545c330270e0017565fe9e225a058"
+  },
+  "git": {
+    "branch": "v4/restructure",
+    "commit": "0a701a4416ac431f66c9fb4ca73fc6114631e04b",
+    "dirty": false
+  },
+  "index_sha256": "eb15ef5e927c2fa0f815fd780589323793296b52d1228eef936214f428da1f7e",
+  "input_qc_failures": 1,
+  "manifest_sha256": "2bacccc47f3cc5c20878466f95060eb90fb8bc956dc1e766d469f93bef5de3c0",
+  "raw_counts": {
+    "train": 191010,
+    "train_patients": 64534,
+    "valid": 202
+  },
+  "rows_csv_sha256": "eb2f83bcacef034a63e929826858be896d93f33107259056cd886958326c64e0",
+  "schema": "cxr_audit.chexpert_canvas_manifest/1",
+  "scope": "S02 CheXpert only; aggregate evidence; private rows and images stay on the workstation",
+  "shard_count": 375,
+  "stage": "S02",
+  "versions": {
+    "libjpeg_turbo": "3.1.4.1",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "python": "3.12.14"
+  }
+}

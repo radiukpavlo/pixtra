@@ -1,0 +1,38 @@
+# HAM10000 external evaluation of the frozen ISIC 2017 seed 1 full-train models (PI FINAL 20261121-2011 decision 2 and
+# PI FINAL 20261121-2038; plan 20261121-181816Z with addendum 1 183055Z). Exploratory, post hoc; not a registered test.
+# A separate file so that isic2017.yaml (bound by the freeze receipt) stays byte-identical.
+# Data: Harvard Dataverse doi:10.7910/DVN/DBW86T version 4, CC BY-NC 4.0 (analysis only, never in a figure; cite the
+# dataset and Sci Data 5:180161). The pins are the addendum 20261120-181334Z / copy 20261120-184819Z values.
+schema: isic2017.ham10000_config/1
+label: exploratory, post hoc; not a registered test
+dir: ham10000                       # <paths.root>/ham10000/{raw,extracted,cache,records}
+results_dir: external_ham10000      # <paths.results>/external_ham10000 (the pipeline's ham10000 point)
+expected_images: 10015
+raw:
+  images_part_1:
+    name: HAM10000_images_part_1.zip
+    bytes: 1366522108
+    sha256: 6202a599129c2efe81c25aea8586d422eeda8a4fae5df49dd7b7bbf956d419db
+  images_part_2:
+    name: HAM10000_images_part_2.zip
+    bytes: 1403566547
+    sha256: 9677f30118c21ecc667a147de369d89acb25efab046fd32f6b13ad677ce2d6d0
+  masks:
+    name: HAM10000_segmentations_lesion_tschandl.zip
+    bytes: 10808743
+    sha256: 6d88d7df8cc806c938932939d50c17fb9ad206c143343e4702c81cf3453c1e7a
+  metadata:                         # the label file: opened ONLY by J2, after its admission (ham_external.py)
+    name: HAM10000_metadata
+    bytes: 690218
+    sha256: de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3
+mask_suffix: _segmentation          # <image_id>_segmentation.png in the mask archive
+ignored_members: ["__MACOSX/"]      # archive entries skipped by name prefix (3 in the mask archive)
+metadata_columns: [lesion_id, image_id, dx, dx_type, age, sex, localization, dataset]
+melanoma_dx: mel                    # PI FINAL 2010 / ruling (ii) 151557Z: mel against all other dx classes
+cells: [cnxt_grid, cnxt_gap, rn50_grid, rn50_gap]    # seed 1 only (PI FINAL 2038 decision 3)
+variant: full                       # the AUROC variant (record: pipeline build.py ISIC_PRIMARY_VARIANT; CM 183841Z (a))
+subsets:
+  primary: non_linked               # PI FINAL 2038 decision 1
+  sensitivity: full
+audit_chunk: 512                    # HAM rows per d4_distance block (memory bound only; no effect on the result)
+cache_workers: 16

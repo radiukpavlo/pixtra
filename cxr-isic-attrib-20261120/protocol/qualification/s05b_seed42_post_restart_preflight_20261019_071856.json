@@ -1,0 +1,69 @@
+{
+  "schema": "cxr_audit.s05b_host_readiness/1",
+  "checked_at_utc": "2026-10-19T07:18:56.4766933Z",
+  "status": "ready_for_authorized_resume_and_fresh_gpu_isolation",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "seed": 42,
+  "last_boot_utc": "2026-10-19T07:14:39.5000000Z",
+  "pending_rename_nonempty": 0,
+  "windows_update_reboot_pending": false,
+  "servicing_reboot_pending": false,
+  "pause_expiry": "2026-10-25T19:46:21Z",
+  "quality_pause_expiry": "2026-10-25T19:46:21Z",
+  "feature_pause_expiry": "2026-10-25T19:46:21Z",
+  "running_containers": [],
+  "free_bytes": [
+    {
+      "Name": "C",
+      "Free": 320037851136
+    },
+    {
+      "Name": "E",
+      "Free": 60024643584
+    },
+    {
+      "Name": "F",
+      "Free": 180642131968
+    }
+  ],
+  "protected_checkouts": 5,
+  "protected_paths_per_checkout": 23,
+  "protected_mismatches": 0,
+  "seed23_completion_evidence_sha256": "b9211506d5e8ce7dac44db7d3f3eb1d08c890be8a9095d1f2a1f31cbe1d59b73",
+  "seed23_backup_files_verified": [
+    {
+      "file": "trunk.pt",
+      "bytes": 111335319,
+      "sha256": "6e5b06b5f8a6cde0b0ae0e1f81a4066897906307ec03de29e6a3cd5b2708eae2"
+    },
+    {
+      "file": "fit_record.json",
+      "bytes": 6871,
+      "sha256": "b74528d05567021f0ba1a96ccb47f6e5e754fd9ecb1fa78c04b0171e3efb2a28"
+    },
+    {
+      "file": "ckpt-0008955.pt",
+      "bytes": 334207371,
+      "sha256": "9208a289b1dd2d255d2e09078b9a5390451732e28b3eeaca3180aafd0bdd2c05"
+    },
+    {
+      "file": "ckpt-0008955.pt.sha256",
+      "bytes": 82,
+      "sha256": "e50c97a10bacbe22c3d0eba7e3fddc4dc389cbd86e2c5170cb6f6ba9a5fe2d64"
+    },
+    {
+      "file": "trunk.pt.sha256",
+      "bytes": 75,
+      "sha256": "2d83643a9c48964458eb4287c5ce253dd132ec1018f109c1983224e8c87fbccc"
+    }
+  ],
+  "seed23_backup_completion_evidence_matches": true,
+  "seed23_original_final_checkpoint_hash_verified": true,
+  "run_clone_commit": "a10441fc6744f31b52fe74bf27f8289b1a6bd2dd",
+  "run_clone_clean": true,
+  "image_id": "sha256:5734d71c34450556292213df1394977cf13bdefa31c8bc89afec5557c2455062",
+  "gpu_isolation": "not_yet_attempted; authorized resume script must pass a fresh check",
+  "earlier_failed_preflight": "protocol/qualification/s05b_seed42_preflight_20261019.json preserved",
+  "uploads": "blocked_HG-9",
+  "source_freeze": "preserved_until_both_S05b_fits_pass"
+}

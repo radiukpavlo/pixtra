@@ -1,0 +1,54 @@
+[
+  {
+    "name": "CXR Git Bundles Daily",
+    "enabled": true,
+    "state": "Ready",
+    "actions": [
+      {
+        "Execute": "powershell.exe",
+        "Arguments": "-NoProfile -ExecutionPolicy Bypass -File \"__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\transition-matrix-x-ray\\scripts\\host\\backup_git_bundles.ps1\"",
+        "WorkingDirectory": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\transition-matrix-x-ray"
+      }
+    ],
+    "triggers": [
+      {
+        "StartBoundary": "2026-10-18T23:30:00+03:00",
+        "DaysInterval": 1,
+        "DaysOfWeek": null,
+        "WeeksInterval": null
+      }
+    ],
+    "start_when_available": true,
+    "execution_time_limit": "PT30M",
+    "multiple_instances": "IgnoreNew",
+    "logon_type": "Interactive",
+    "account": "radiuk",
+    "definition_file": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\task-definitions\\CXR Git Bundles Daily.xml"
+  },
+  {
+    "name": "CXR Artifacts Weekly",
+    "enabled": false,
+    "state": "Disabled",
+    "actions": [
+      {
+        "Execute": "powershell.exe",
+        "Arguments": "-NoProfile -ExecutionPolicy Bypass -File \"__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\transition-matrix-x-ray\\scripts\\host\\backup_artifacts_volume.ps1\"",
+        "WorkingDirectory": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\transition-matrix-x-ray"
+      }
+    ],
+    "triggers": [
+      {
+        "StartBoundary": "2026-10-18T23:45:00+03:00",
+        "DaysInterval": null,
+        "DaysOfWeek": 1,
+        "WeeksInterval": 1
+      }
+    ],
+    "start_when_available": true,
+    "execution_time_limit": "PT30M",
+    "multiple_instances": "IgnoreNew",
+    "logon_type": "Interactive",
+    "account": "radiuk",
+    "definition_file": "__PIXTRA_DRIVE_ROOT_D7FE3EFA590F__\\cxr-backup\\task-definitions\\CXR Artifacts Weekly.xml"
+  }
+]

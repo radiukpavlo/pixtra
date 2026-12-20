@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+
+# Project data and run artifacts (SPECIFICATION.md Section 14.1)
+/data/
+/artifacts/
+
+# Conference-paper build scratch (intermediate ODTs, page renders, logs)
+/manuscript/conference/build/
+
+# Journal-manuscript LaTeX build tree and submission bundles (manuscript/journal/scripts/build_article.ps1 and
+# make_submission_bundle.py write there), plus stray LaTeX auxiliary files. The canonical PDF
+# manuscript/journal/dist/main.pdf (written by build_article.ps1 -Install for a final build) is tracked.
+/manuscript/journal/build/
+/manuscript/journal/**/*.aux
+/manuscript/journal/**/*.bbl
+/manuscript/journal/**/*.blg
+/manuscript/journal/**/*.log
+/manuscript/journal/**/*.out
+/manuscript/journal/**/*.synctex.gz
+
+# Colab sandbox bundle (notebooks/colab_sandbox.ipynb): the `uv build` wheel, the `uv export` requirements
+# and the configs archive go to dist/colab/ (inside the bind mount, unlike the artifacts/ volume of the container).
+/dist/
+
+# Cloud ledgers (cloud/modal_ledger.csv, cloud/colab_ledger.csv), S04 qualification reports (cloud/qualification/)
+# and wave summaries (cloud/waves/) are tracked evidence: hashes and costs only, never restricted data.
+# Modal and Colab credentials live outside the repository (__PIXTRA_USER_PROFILE_VARIABLE_649FF648DD2E__\.modal.toml, Google account).

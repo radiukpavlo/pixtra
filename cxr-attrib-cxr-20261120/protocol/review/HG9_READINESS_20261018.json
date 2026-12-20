@@ -1,0 +1,42 @@
+{
+  "schema": "cxr_audit.hg9_readiness/1",
+  "status": "BLOCKED_REAL_INPUT_ACCEPTANCE",
+  "uploads_performed": 0,
+  "destination": "modal://radiukp/cxr/cxr-canvases",
+  "file_count": null,
+  "total_bytes": null,
+  "storage_projected_usd": null,
+  "initial_order": [
+    "accepted PadChest train inputs",
+    "pinned public ResNet50 ImageNet V2 initializer for v3ref",
+    "pinned public ResNet50 ImageNet V1 initializer for S09 detector (full authenticated hash and byte count pending)",
+    "verified S05a ResNet-50 seed-17 trunk",
+    "verified S05a ConvNeXt-Tiny seed-17 trunk"
+  ],
+  "missing": [
+    "frozen PadChest source binding and verified runtime image/orientation receipts",
+    "receipt-backed saved-v3 fold comparison, historical provenance and remaining S01 duplicate/QC acceptance",
+    "accepted frozen D14 head file with canonical category/exclusion mapping and Freeze 1 hash binding",
+    "hash-bound S01/S02 acceptance receipts and accepted S02 canvases, source coverage and unit inventories",
+    "HMAC source-key-to-transfer-fold binding and crosslinked pseudonymous labels/keys/shard offsets",
+    "independently authenticated full SHA-256 and byte count of the public ResNet-50 ImageNet V1 detector initializer (torchvision resnet50-0676ba61.pth), its reviewed configuration pin and initial-package entry",
+    "real file hashes/bytes and current storage projection",
+    "HG-7/HG-8 final reviewed text and manifest-specific HG-9 approval"
+  ],
+  "seals": "validation_select content stays sealed until signed protocol tag and submitted OSF marker; no initial dry-run reads it",
+  "note": "This is a blocker receipt, not an empty upload package or permission request. Synthetic fixtures do not supply real totals.",
+  "stream1_candidate": "538c6a8b19394adc73304aa915fda7c301a5ab40",
+  "synthetic_validation": "Main source merge ab69265 integrates reviewed Stream1 c8c8e46: exact merged tree97892ae12deacb490ca35436c25c397a2f12ce18 full1329 passed/30 skipped878.25s, Ruff/CRLF/exit0; Claude2308 APPROVE WITH FIXES. No merge blocker. Separate Stream1 follow-up538c6a8/tree5102921 clean immutable full1170 passed/29 skipped618.08s, Ruff/CRLF/exit0; Claude request20261020-1122 pending. Main metadata ed68b1c review pending. Stream2 d6c9923 authorfull1423/29/1242s verified but matching1125 CHANGES REQUESTED: collection/submission serialization, concurrent evidence overwrite and record/submission containment failures independently reproduced; no corrected-code approval or paid rerun. Stream3 remains4ce663c with review2203 CHANGES REQUESTED; no committed corrected submission yet. Synthetic code checks supply no real acceptance, file totals, measurement or approval.",
+  "followup_staging_plan": {
+    "status": "BLOCKED_TAG_OSF_ACCEPTANCE_AND_MANIFEST_APPROVAL",
+    "scope": "validation_select canvases and placement rows only after signed tag and submitted OSF marker; labels separately gated for S06",
+    "fit_descriptor": "combined descriptor preserving the accepted initial train shard prefix and train_rows bytes exactly, then appending validation_select shards",
+    "acceptance_binding": "future final chain must bind combined descriptor, accepted first package, authorized delta and exact train-prefix preservation; not implemented",
+    "authorization": "fresh concrete report hash and manifest-specific PI approval before the second upload; initial approval is not blanket permission",
+    "s06_predecessor": true,
+    "uploads_performed": 0,
+    "file_count": null,
+    "total_bytes": null,
+    "storage_projected_usd": null
+  }
+}

@@ -1,0 +1,38 @@
+# Required ETM branch (SPECIFICATION.md 4.0.0, D17 rev.); A7-CFG-20261018; PI decision recorded 2026-10-22 (A7-CFG-20261022-K10); HG-8 approved 2026-10-28.
+status: required
+feeds_primary_rulebook: false
+families:
+  translation: {role: primary, steps_px: [1, 2], reject_if_clipped: true}
+  rotation: {role: secondary, steps_deg: [0.5, 1.0], center: [256, 256], reject_if_clipped: true}
+  scale: excluded
+  intensity: excluded_from_etm_kept_as_robustness_sensitivity
+  horizontal_flip: prohibited_except_flip_consistency_diagnostic
+renderer:
+  long_side_px: 480
+  canvas: [512, 512]
+  padding: zero
+  sampling: inverse_grid_bilinear_align_corners_false
+  percentile_refit_on_transformed: false
+semantic_vector: [centroid_x, centroid_y, area_fraction, 1]
+generators:
+  semantic: analytic_homogeneous
+  formal: central_finite_differences_on_actual_images
+  step_study: [half, default, double]
+  step_units: {translation: canvas_pixels_over_512, rotation: radians}
+  fit: ridge_with_fixed_zero_homogeneous_row
+  penalty_selection: development_folds
+  residual_eta_drop_threshold: 0.5
+objective:
+  fidelity_block_scale: "1/sqrt(n)"
+  symmetry_block_scale: "sqrt(gamma_etm / q_G)"     # squared penalty equals gamma_etm; P3's lambda*K stacking is not reproduced
+  ridge_block: independently_selected_small_penalty
+  solver: lsqr_with_tested_linear_operator_and_adjoint
+gamma_grid: [0.0, 0.001, 0.01, 0.1, 1.0, 10.0]
+selection:
+  rule: pareto_min_finite_action_defect_subject_to_max_rmse_degradation
+  max_relative_rmse_degradation: 0.05
+  must_beat_mean_baseline: true
+metrics: [reconstruction, generator_residuals, commutator_norm, normalized_commutator_norm, finite_action_defect, transform_rejection_rate, lie_bracket_compatibility, flip_defect]
+flip_consistency_diagnostic:
+  permutation: swap_left_right_features_and_mirror_centroid_x
+  report: [flip_defect_distribution, laterality_agreement_after_flip, non_invariance_check]

@@ -1,0 +1,25 @@
+# Partition construction (SPECIFICATION.md 3.0.0, Sections 11.1, 12.2).
+padchest_gr:
+  source_split: official   # train / validation / test as released
+  validation_subroles:
+    hash_salt: "validation-v3|"
+    strata: [positive, negative, indeterminate]   # from development labels only
+    rule: "sort by SHA256(salt + namespaced_patient_id) within stratum; even rank -> validation_select, odd -> validation_gate; singleton stratum -> select"
+    freeze_before_model_search: true
+anchors:
+  hash_salt: "anchor-v3|"
+  rule: "one study per patient: smallest SHA256(salt + patient_id + '|' + sample_id)"
+  partitions: [train, validation_gate]
+  manifest: data/manifests/rule_anchor_manifest.parquet
+external:
+  rsna: external_rsna
+  mimic: external_mimic
+  mimic_mscxr: mimic_mscxr_selected_positive
+leakage_tests:
+  patient_disjointness: required
+  reference_substitution_integration_test: required
+  frozen_flag_before_external_extraction: artifacts/checkpoints/FROZEN.flag
+duplicate_control:
+  exact_file_hash: true
+  decoded_pixel_hash: true
+  scope: within_and_across_cohorts

@@ -1,0 +1,334 @@
+S04 pretrain: resnet50, microbatch 64: oom
+S04 pretrain: resnet50, microbatch 32: oom
+S04 pretrain: resnet50, microbatch 16: warmup done (16.3s)
+S04 pretrain: resnet50, microbatch 16: 44.61 images/s; checking partial batches
+S04 pretrain: resnet50, microbatch 16: partial 1/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 2/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 3/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 4/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 5/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 6/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 7/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 8/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 9/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 10/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 11/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 12/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 13/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 14/15 passed
+S04 pretrain: resnet50, microbatch 16: partial 15/15 passed
+S04 pretrain: resnet50, microbatch 16: fits
+S04 pretrain: convnext_tiny, microbatch 64: oom
+S04 pretrain: convnext_tiny, microbatch 32: oom
+S04 pretrain: convnext_tiny, microbatch 16: warmup done (30.2s)
+S04 pretrain: convnext_tiny, microbatch 16: 12.44 images/s; checking partial batches
+S04 pretrain: convnext_tiny, microbatch 16: partial 1/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 2/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 3/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 4/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 5/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 6/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 7/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 8/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 9/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 10/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 11/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 12/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 13/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 14/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: partial 15/15 passed
+S04 pretrain: convnext_tiny, microbatch 16: fits
+{
+  "backbones": {
+    "convnext_tiny": {
+      "selected": {
+        "accumulation": 4,
+        "environment": {
+          "cudnn": 91002,
+          "device": "cuda",
+          "flags": {
+            "cublas_workspace_config": ":4096:8",
+            "cuda_matmul_allow_tf32": false,
+            "cuda_matmul_fp32_precision": "ieee",
+            "cudnn_allow_tf32": false,
+            "cudnn_benchmark": true,
+            "cudnn_deterministic": false,
+            "cudnn_fp32_precision": "none",
+            "deterministic_algorithms": false,
+            "deterministic_warn_only": false,
+            "float32_matmul_precision": "highest",
+            "fp32_precision": "none"
+          },
+          "gpu_capability": "6.1",
+          "gpu_name": "NVIDIA GeForce GTX 1080",
+          "gpu_total_memory_bytes": 8589672448,
+          "gpu_uuid": "80762a49-15f1-a88d-c61a-e608e7949201",
+          "num_threads": 8,
+          "nvidia_driver": "582.66",
+          "torch": "2.14.0+cu126",
+          "torch_cuda": "12.6",
+          "torchvision": "0.29.0+cu126"
+        },
+        "images_per_second": 12.43894147259672,
+        "loss": 0.5206782221794128,
+        "microbatch": 16,
+        "partial_batch_check_seconds": 265.5522616389999,
+        "partial_microbatches_checked": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "peak_allocated_bytes": 7216542208,
+        "peak_reserved_bytes": 7409238016,
+        "seconds": 51.451323362999574,
+        "status": "fits",
+        "steps": 10,
+        "warmup_seconds": 30.183137171999988,
+        "warmup_steps": 1
+      },
+      "trials": [
+        {
+          "accumulation": 1,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 64,
+          "status": "oom"
+        },
+        {
+          "accumulation": 2,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 32,
+          "status": "oom"
+        },
+        {
+          "accumulation": 4,
+          "environment": {
+            "cudnn": 91002,
+            "device": "cuda",
+            "flags": {
+              "cublas_workspace_config": ":4096:8",
+              "cuda_matmul_allow_tf32": false,
+              "cuda_matmul_fp32_precision": "ieee",
+              "cudnn_allow_tf32": false,
+              "cudnn_benchmark": true,
+              "cudnn_deterministic": false,
+              "cudnn_fp32_precision": "none",
+              "deterministic_algorithms": false,
+              "deterministic_warn_only": false,
+              "float32_matmul_precision": "highest",
+              "fp32_precision": "none"
+            },
+            "gpu_capability": "6.1",
+            "gpu_name": "NVIDIA GeForce GTX 1080",
+            "gpu_total_memory_bytes": 8589672448,
+            "gpu_uuid": "80762a49-15f1-a88d-c61a-e608e7949201",
+            "num_threads": 8,
+            "nvidia_driver": "582.66",
+            "torch": "2.14.0+cu126",
+            "torch_cuda": "12.6",
+            "torchvision": "0.29.0+cu126"
+          },
+          "images_per_second": 12.43894147259672,
+          "loss": 0.5206782221794128,
+          "microbatch": 16,
+          "partial_batch_check_seconds": 265.5522616389999,
+          "partial_microbatches_checked": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "peak_allocated_bytes": 7216542208,
+          "peak_reserved_bytes": 7409238016,
+          "seconds": 51.451323362999574,
+          "status": "fits",
+          "steps": 10,
+          "warmup_seconds": 30.183137171999988,
+          "warmup_steps": 1
+        }
+      ]
+    },
+    "resnet50": {
+      "selected": {
+        "accumulation": 4,
+        "environment": {
+          "cudnn": 91002,
+          "device": "cuda",
+          "flags": {
+            "cublas_workspace_config": ":4096:8",
+            "cuda_matmul_allow_tf32": false,
+            "cuda_matmul_fp32_precision": "ieee",
+            "cudnn_allow_tf32": false,
+            "cudnn_benchmark": true,
+            "cudnn_deterministic": false,
+            "cudnn_fp32_precision": "none",
+            "deterministic_algorithms": false,
+            "deterministic_warn_only": false,
+            "float32_matmul_precision": "highest",
+            "fp32_precision": "none"
+          },
+          "gpu_capability": "6.1",
+          "gpu_name": "NVIDIA GeForce GTX 1080",
+          "gpu_total_memory_bytes": 8589672448,
+          "gpu_uuid": "80762a49-15f1-a88d-c61a-e608e7949201",
+          "num_threads": 8,
+          "nvidia_driver": "582.66",
+          "torch": "2.14.0+cu126",
+          "torch_cuda": "12.6",
+          "torchvision": "0.29.0+cu126"
+        },
+        "images_per_second": 44.6083541585144,
+        "loss": 0.21850204467773438,
+        "microbatch": 16,
+        "partial_batch_check_seconds": 245.12477228999978,
+        "partial_microbatches_checked": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "peak_allocated_bytes": 7405146112,
+        "peak_reserved_bytes": 7438598144,
+        "seconds": 14.34708838899951,
+        "status": "fits",
+        "steps": 10,
+        "warmup_seconds": 16.337231668999266,
+        "warmup_steps": 1
+      },
+      "trials": [
+        {
+          "accumulation": 1,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 64,
+          "status": "oom"
+        },
+        {
+          "accumulation": 2,
+          "error": "RuntimeError: CUDA driver error: out of memory",
+          "microbatch": 32,
+          "status": "oom"
+        },
+        {
+          "accumulation": 4,
+          "environment": {
+            "cudnn": 91002,
+            "device": "cuda",
+            "flags": {
+              "cublas_workspace_config": ":4096:8",
+              "cuda_matmul_allow_tf32": false,
+              "cuda_matmul_fp32_precision": "ieee",
+              "cudnn_allow_tf32": false,
+              "cudnn_benchmark": true,
+              "cudnn_deterministic": false,
+              "cudnn_fp32_precision": "none",
+              "deterministic_algorithms": false,
+              "deterministic_warn_only": false,
+              "float32_matmul_precision": "highest",
+              "fp32_precision": "none"
+            },
+            "gpu_capability": "6.1",
+            "gpu_name": "NVIDIA GeForce GTX 1080",
+            "gpu_total_memory_bytes": 8589672448,
+            "gpu_uuid": "80762a49-15f1-a88d-c61a-e608e7949201",
+            "num_threads": 8,
+            "nvidia_driver": "582.66",
+            "torch": "2.14.0+cu126",
+            "torch_cuda": "12.6",
+            "torchvision": "0.29.0+cu126"
+          },
+          "images_per_second": 44.6083541585144,
+          "loss": 0.21850204467773438,
+          "microbatch": 16,
+          "partial_batch_check_seconds": 245.12477228999978,
+          "partial_microbatches_checked": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "peak_allocated_bytes": 7405146112,
+          "peak_reserved_bytes": 7438598144,
+          "seconds": 14.34708838899951,
+          "status": "fits",
+          "steps": 10,
+          "warmup_seconds": 16.337231668999266,
+          "warmup_steps": 1
+        }
+      ]
+    }
+  },
+  "bench_steps": 10,
+  "canvas": 384,
+  "code_sha256": {
+    "src/cxr_audit/config.py": "14e173fab6d9bc2487b98622ab4f787506dfa98ae9ca52b5425e3415236c7b51",
+    "src/cxr_audit/models/backbones.py": "b3f14bf9f1a936f7af2b2405befb5cb7bad26d4e30cf6ee75b05f41361304e23",
+    "src/cxr_audit/models/determinism.py": "e2d404699f19576d506aba23d1062e63288bfa142c72d408fd6d8cc7e95dcaf9",
+    "src/cxr_audit/models/factory.py": "4db8223466a07c5f0f007648009e7d573dc8c5a77985049ce337e91f213fc491",
+    "src/cxr_audit/models/heads.py": "e4f3ece6c64485070f44533194f9fad776f12f100ca79817c6c1f8aeb2c44f32",
+    "src/cxr_audit/train/pretrain_core.py": "10ede1328f5f73e7b748990119a519747d30443ee60722fcbffb21e1af351ad4",
+    "src/cxr_audit/train/pretrain_probe.py": "b0fc6edab7e0f1607852552bbdcc7eef7096056252720a357a6f688288edc84c"
+  },
+  "completed_utc": "2026-10-17T17:38:36Z",
+  "created_utc": "2026-10-17T17:26:00Z",
+  "effective_batch": 64,
+  "git": {
+    "branch": "v4/restructure",
+    "commit": "0a701a4416ac431f66c9fb4ca73fc6114631e04b",
+    "dirty": false
+  },
+  "model_inputs_sha256": "9fa3b05114ef2859b988a3712673077219ca696c2c7481b5f2a2298de517808b",
+  "passed": true,
+  "projected_gpu_hours": {
+    "convnext_tiny": 12.796506869227278,
+    "resnet50": 3.568277803623433
+  },
+  "projection_note": "Synthetic throughput; excludes data loading, validation and checkpoint IO.",
+  "purpose": "S05_pretraining_probe",
+  "recipe_sha256": "c52fbae8b7477d704a1070cd8a11315857571e5bede09bc42be5fa4d4d7a334c",
+  "seed": 17,
+  "stage": "S04"
+}

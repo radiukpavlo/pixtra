@@ -1,0 +1,81 @@
+# Backbones, weights and their hashes, bottlenecks and heads (ADR-0004 decisions 3-5; annex).
+# Implemented by src/cxr_audit/models/ (backbones.py, heads.py, factory.py). Weights are read only from these local,
+# hash-verified files; nothing is downloaded at run time.
+backbones:
+  resnet50:
+    torchvision_builder: resnet50
+    init_weights_enum: ResNet50_Weights.IMAGENET1K_V2
+    file: resnet50-11ad3fa6.pth
+    url: https://download.pytorch.org/models/resnet50-11ad3fa6.pth
+    cache_path: /cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+    sha256: "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca"   # from configs/base_model/classifier.yaml init_weights_sha256
+    bytes: 102540417                         # measured in the container cache on 2026-10-14
+    last_stage: layer4
+    out_channels: 2048
+    map_at_512: [16, 16]
+    execution_form: subsample_then_conv1x1_stride1   # v3 §8.1; scripts/stress/deterministic_ops.py form 1 (same map)
+  convnext_tiny:
+    torchvision_builder: convnext_tiny
+    init_weights_enum: ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+    file: convnext_tiny-983f1562.pth
+    url: https://download.pytorch.org/models/convnext_tiny-983f1562.pth
+    cache_path: /cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+    sha256: "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"   # downloaded into the cache volume and hashed on 2026-10-14
+    bytes: 114419221
+    last_stage: features
+    out_channels: 768
+    map_at_512: [16, 16]
+    pre_head_norm: classifier.0              # pretrained LayerNorm2d (eps 1e-6), used by the GAP bottleneck only
+    stochastic_depth_prob: 0.1               # torchvision default for convnext_tiny (PI-confirmed 2026-10-14); inactive in eval mode
+bottlenecks:
+  gap:
+    resnet50: global_mean_of_post_relu_layer4_map            # A = 2048
+    convnext_tiny: global_mean_then_pretrained_layernorm2d   # A = 768
+    pooling_op: tensor_mean_over_hw                          # deterministic backward; adaptive pooling not used
+  grid:                                      # decision 4 (D24)
+    projection: {op: Conv2d, out_channels: 32, kernel_size: 1, bias: false}
+    norm: BatchNorm2d(32)
+    activation: ReLU
+    pool: {op: avg_pool2d, kernel_size: 4, stride: 4}        # exact 4 x 4 grid on the 16 x 16 map
+    adaptive_avg_pool2d: forbidden
+    required_map: [16, 16]                   # 512-pixel canvas
+    flatten_order: [channel, row, column]
+    a_dim: 512
+    cell_frame: letterboxed_512_canvas       # the image frame of the box-geometry targets
+    masks_as_input: forbidden
+head:
+  type: linear
+  bias: true
+  bypass_skip_or_second_path: forbidden
+  exact_grid_attribution: "logit_h = bias_h + sum over (row, column) of sum over k of W[h, k*16 + row*4 + column] * A[k, row, column]"
+new_layer_init: torch_default_under_the_fit_seed
+cells:
+  cnxt_grid: {backbone: convnext_tiny, bottleneck: grid, a_dim: 512}
+  cnxt_gap: {backbone: convnext_tiny, bottleneck: gap, a_dim: 768}
+  rn50_grid: {backbone: resnet50, bottleneck: grid, a_dim: 512}
+  rn50_gap: {backbone: resnet50, bottleneck: gap, a_dim: 2048}
+reference_cells:                             # outside the factorial (ADR-0004 decision 22, D40)
+  rn50_gap_v3ref: {backbone: resnet50, bottleneck: gap, a_dim: 2048, init: imagenet_only}   # the literal 3.0.0 encoder
+input:
+  canvas_finetune: 512
+  canvas_pretrain: 384
+  channels: replicate_gray_to_3
+  normalization: imagenet_mean_std
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+chexpert_pretrained_init:                    # hashed input artifacts of S05; fine-tuning starts from these
+  # trunk.pt of S05 run v4-S05-20261017-f08bd92d: SHA-256 and bytes from each fit's completion record, equal to its
+  # backup receipt (protocol/qualification/s05a_*_completion_20261018.json + s05a_backup_20261018.json; s05b_* +
+  # s05b_completion_backup_20261020.json). Not in the S05 recipe lock (train/recipe_lock.py model_inputs_sha256)
+  resnet50_seed17: {sha256: "9b704964cc8bfa1f470939b26af2684b63558a5b033497fd4e8a70b36829bfa9", bytes: 94339587, fit_id: resnet50_seed17}
+  convnext_tiny_seed17: {sha256: "18f4e6c15645d3f557b0a951c4dd98392f7dfc32d674ace26e42cc394ec30fcf", bytes: 111335319, fit_id: convnext_tiny_seed17}
+  convnext_tiny_seed23: {sha256: "6e5b06b5f8a6cde0b0ae0e1f81a4066897906307ec03de29e6a3cd5b2708eae2", bytes: 111335319, fit_id: convnext_tiny_seed23}   # pretraining-variance sensitivity
+  convnext_tiny_seed42: {sha256: "7048457699970897b352dcdbb6d0ffdb25778039d4089178f8f24ccb6f0c7e9b", bytes: 111335319, fit_id: convnext_tiny_seed42}   # pretraining-variance sensitivity
+detector_initializers:                       # never under backbones (S05 recipe lock); train/detector.py require_v1_initializer
+  resnet50_v1:                               # SPEC §8.4 S09 weights_backbone=ResNet50_Weights.IMAGENET1K_V1 (configs/base_model/detector.yaml)
+    init_weights_enum: ResNet50_Weights.IMAGENET1K_V1
+    file: resnet50-0676ba61.pth
+    url: https://download.pytorch.org/models/resnet50-0676ba61.pth
+    sha256: "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"   # two sources, equal: host download 2026-11-17 and the torchvision cache copy (cxr_cache, 2026-09-25) hashed in image 5734
+    bytes: 102530333
+undocumented_provenance_weights: forbidden

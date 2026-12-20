@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-10-20T07:57:54.465409+00:00",
+  "run_id": "v4-S05-20261017-f08bd92d",
+  "seed": 42,
+  "resume_step": 5718,
+  "resume_utc": "2026-10-20T07:40:47Z",
+  "first_new_periodic_checkpoint": {
+    "checkpoint": "ckpt-0005899.pt",
+    "sha256": "704e73d42b84b0910b05ef499e2e0354bfa2e1603888ceb790840fdd570afef3",
+    "global_step": 5899,
+    "total_steps": 8955,
+    "identity_matches": true,
+    "cpu_deserialization": true,
+    "all_tensors_cpu": true,
+    "finite_fp32": true,
+    "strict_model_load": true,
+    "optimizer_load": true,
+    "optimizer_step": 5899,
+    "scheduler_load": true,
+    "scheduler_last_epoch": 5899,
+    "rng_present": true,
+    "retained": [
+      {
+        "checkpoint": "ckpt-0005899.pt",
+        "sha256": "704e73d42b84b0910b05ef499e2e0354bfa2e1603888ceb790840fdd570afef3"
+      },
+      {
+        "checkpoint": "ckpt-0005718.pt",
+        "sha256": "a05b34dec9ae7a241d1a83e60ca6c777022ba587a13d37a24133f4f29fdc0a14"
+      }
+    ],
+    "post_recovery_periodic_verified": true
+  },
+  "verifier_exit_code": 0,
+  "verifier_log": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__\\GitHub\\cxr-coordination\\evidence\\20261020_s05_seed42_cpu_post_recovery_5899.log",
+  "verifier_log_sha256": "d4701abe05e9dc6ed8f3b034ec3124a8988ddb8df2f7c4a7028dacced3210760",
+  "fit_completion": "pending",
+  "source_recipe_lock_image_changes": false,
+  "main_protocol_receipt": "deferred until the already-tested main merge tree is committed; this external evidence is durable"
+}

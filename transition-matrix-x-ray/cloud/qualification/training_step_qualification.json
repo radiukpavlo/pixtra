@@ -1,0 +1,66 @@
+{
+  "authorization": "PI 2026-10-20 (request 20261020-1025): 'I authorize up to two more S04 qualification runs on Modal, after Codex approves the corrected code, up to $5 of credit in total, credits only.' Codex APPROVE review 20261020-1805 on c69aea0.",
+  "evidence": [
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T151228Z/report.json",
+      "role": "report",
+      "sha256": "d0498b8242ffe251575d75661286176d6a0c3b0a110c316b4a1ca5d42a46511a"
+    },
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T151228Z/submission.json",
+      "role": "submission",
+      "sha256": "9e58f54399ef09f27a2689f0122138f70b2c607ce82de5079bc4eed7297c88f0"
+    },
+    {
+      "path": "cloud/qualification/S04-train-qualify-20261020T151228Z/collection.json",
+      "role": "collection",
+      "sha256": "6cc2344c315f7a3f975411aaf042a7d2da6daae122dbf4b09c69fd3ae29399ce"
+    }
+  ],
+  "max_worst_case_fit_usd": 17.25,
+  "measured": {
+    "call_id": "REDACTED-MODAL-ID",
+    "collection_app_id": "REDACTED-MODAL-ID",
+    "cross_app_collect_verified": true,
+    "detached_survival_verified": true,
+    "fit_wall_seconds_by_backbone": {
+      "convnext_tiny": 2737.4857079721587,
+      "detector": 2572.1834761708606,
+      "resnet50": 1841.5898616723464
+    },
+    "fit_wall_seconds_max": 2737.4857079721587,
+    "gpu": "L40S",
+    "gpu_name": "NVIDIA L40S",
+    "microbatch_by_backbone": {
+      "convnext_tiny": 16,
+      "detector": 8,
+      "resnet50": 16
+    },
+    "plan": {
+      "classifier": {
+        "max_epochs": 40,
+        "train_rows": 3185,
+        "validation_select_rows": 455
+      },
+      "detector": {
+        "max_epochs": 30,
+        "train_rows": 3185,
+        "validation_select_rows": 455
+      }
+    },
+    "proposed_timeout_s": 6844,
+    "strict_fp32_verified": true,
+    "submission_app_id": "REDACTED-MODAL-ID"
+  },
+  "proposal": {
+    "configured_timeout_s": 7200.0,
+    "hourly_usd": 2.2672,
+    "retries": 3,
+    "rule": "modal.timeout_s = ceil(2.5 x fit_wall_seconds_max); (retries + 1) x timeout x hourly rate is the worst case of one fit",
+    "timeout_s": 6844,
+    "worst_case_fit_usd": 17.240796444444445
+  },
+  "review": "Codex independent review reviews/20261020-1816_v4-stream2-training_a43742d_S04_established.md (cxr-coordination; 9812 B, SHA-256 e18f4f638ddef0a0f7afb33258760014f7090c32d0565841ff2c72b6bef32687): APPROVE, exact re-derivation of this record from its evidence under c69aea0. Accepted under PI FINAL requests/20261117-1854_PI_W1_W4_fast_lane_decisions_Q1_Q8_trigger_20Nov_2200_Kyiv_FINAL.md (SHA-256 dfe8a0e9b26bdad459eec5e6b0360abe7d42b3b25f9eccab8942f9f2fd7cc45b), Q-7 'Accept 20 Oct record'; bound USD 17.25 PI-confirmed 22 Oct 2026 (A7 interview Topic 2 item 2; rows A7-BG-20261022-K20 and A7-CFG-20261023-S04). Not a launch, spend or HG approval.",
+  "schema": "cxr_audit.training_step_qualification/1",
+  "status": "accepted"
+}

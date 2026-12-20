@@ -1,0 +1,847 @@
+{
+  "per_fold": [
+    {
+      "fold": 0,
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.9992053401144311,
+      "heldout": 0.8087695133149678
+    },
+    {
+      "fold": 0,
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.7164566876671821,
+      "heldout": 0.1703357324785294
+    },
+    {
+      "fold": 0,
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 1.0,
+      "heldout": 0.9102870813397129
+    },
+    {
+      "fold": 0,
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.7307057551992051,
+      "heldout": 0.3315996587133412
+    },
+    {
+      "fold": 0,
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9997988433492583,
+      "heldout": 0.9346624323688544
+    },
+    {
+      "fold": 0,
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6160891755050107,
+      "heldout": 0.2170517133368005
+    },
+    {
+      "fold": 0,
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9999350290744892,
+      "heldout": 0.9632959905660378
+    },
+    {
+      "fold": 0,
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5096581450019776,
+      "heldout": 0.2046421787810706
+    },
+    {
+      "fold": 0,
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.9802303014620262,
+      "heldout": 0.9851674641148326
+    },
+    {
+      "fold": 0,
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": 0.13841509602895463,
+      "heldout": -0.06534749202502987
+    },
+    {
+      "fold": 0,
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.67734375,
+      "heldout": 0.5390625
+    },
+    {
+      "fold": 0,
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": 0.06155143711155142,
+      "heldout": 0.1936453869204976
+    },
+    {
+      "fold": 0,
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.6709090909090909,
+      "heldout": 0.5
+    },
+    {
+      "fold": 0,
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.09683583283563357,
+      "heldout": -0.12993678194489822
+    },
+    {
+      "fold": 0,
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.2378037072837479,
+      "heldout": -0.09940311753797837
+    },
+    {
+      "fold": 0,
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.16888184500200087,
+      "heldout": -0.1262657506825362
+    },
+    {
+      "fold": 0,
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": 0.05350143678539876,
+      "heldout": -0.13736370323373048
+    },
+    {
+      "fold": 0,
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": -0.011830517553176101,
+      "heldout": 0.020374933637036574
+    },
+    {
+      "fold": 0,
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.0706871521401008,
+      "heldout": -0.13097062019998185
+    },
+    {
+      "fold": 0,
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.024401805091841866,
+      "heldout": -0.2852173380922649
+    },
+    {
+      "fold": 1,
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.9995433739509569,
+      "heldout": 0.6948979591836735
+    },
+    {
+      "fold": 1,
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.7243623639248269,
+      "heldout": 0.15636934273145775
+    },
+    {
+      "fold": 1,
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 1.0,
+      "heldout": 0.8227949599083619
+    },
+    {
+      "fold": 1,
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.7174356172447582,
+      "heldout": 0.32288602723605186
+    },
+    {
+      "fold": 1,
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9998583464722113,
+      "heldout": 0.9081699346405229
+    },
+    {
+      "fold": 1,
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5551688148343653,
+      "heldout": 0.18550876004454542
+    },
+    {
+      "fold": 1,
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9999352037840991,
+      "heldout": 0.9414210128495842
+    },
+    {
+      "fold": 1,
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5411359250107038,
+      "heldout": 0.1818836731941308
+    },
+    {
+      "fold": 1,
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.9906150494385788,
+      "heldout": 0.9567583046964491
+    },
+    {
+      "fold": 1,
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": -0.11092887141823149,
+      "heldout": 0.10852250006760877
+    },
+    {
+      "fold": 1,
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.4198717948717949,
+      "heldout": 0.7444444444444445
+    },
+    {
+      "fold": 1,
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": -0.07565123122417083,
+      "heldout": -0.05359480730995658
+    },
+    {
+      "fold": 1,
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.423859649122807,
+      "heldout": 0.3
+    },
+    {
+      "fold": 1,
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.16764968844289319,
+      "heldout": -0.05129533502256356
+    },
+    {
+      "fold": 1,
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.3117188816676322,
+      "heldout": -0.0017286768700210953
+    },
+    {
+      "fold": 1,
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.256261436328884,
+      "heldout": 0.022694200522993646
+    },
+    {
+      "fold": 1,
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": -0.0779332492963638,
+      "heldout": 0.05279109289656614
+    },
+    {
+      "fold": 1,
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": 0.039997619405916285,
+      "heldout": 0.1172640066967644
+    },
+    {
+      "fold": 1,
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1608020714335624,
+      "heldout": -0.01333397177421336
+    },
+    {
+      "fold": 1,
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.00896141513194404,
+      "heldout": -0.1668981099011566
+    },
+    {
+      "fold": 2,
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.9966671155399947,
+      "heldout": 0.7795135095768698
+    },
+    {
+      "fold": 2,
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6815103072543602,
+      "heldout": 0.14992852001443135
+    },
+    {
+      "fold": 2,
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 1.0,
+      "heldout": 0.8761814744801513
+    },
+    {
+      "fold": 2,
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6861103377570961,
+      "heldout": 0.2667010997793461
+    },
+    {
+      "fold": 2,
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9991895935499958,
+      "heldout": 0.8840833585019632
+    },
+    {
+      "fold": 2,
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5344522069471204,
+      "heldout": 0.07838740982650594
+    },
+    {
+      "fold": 2,
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9988101106597086,
+      "heldout": 0.9447077409162717
+    },
+    {
+      "fold": 2,
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5201716462684898,
+      "heldout": 0.20603539181688924
+    },
+    {
+      "fold": 2,
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.986228813559322,
+      "heldout": 0.9897148200093502
+    },
+    {
+      "fold": 2,
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": 0.029167259071959384,
+      "heldout": 0.18979809708182138
+    },
+    {
+      "fold": 2,
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.5764790764790765,
+      "heldout": 0.88
+    },
+    {
+      "fold": 2,
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": -0.029589602920341962,
+      "heldout": 0.03626765543202304
+    },
+    {
+      "fold": 2,
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.5582706766917294,
+      "heldout": 0.6349206349206349
+    },
+    {
+      "fold": 2,
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.217862835386337,
+      "heldout": 0.0983953686350556
+    },
+    {
+      "fold": 2,
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.27346002275648185,
+      "heldout": 0.03307927902691399
+    },
+    {
+      "fold": 2,
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.26162746846135476,
+      "heldout": 0.06617638668650694
+    },
+    {
+      "fold": 2,
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": -0.018295597203341174,
+      "heldout": -0.042736309359676206
+    },
+    {
+      "fold": 2,
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": 0.07567636233306352,
+      "heldout": -0.06989709048227777
+    },
+    {
+      "fold": 2,
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.21045038147410455,
+      "heldout": 0.09448672210637821
+    },
+    {
+      "fold": 2,
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.04479348134866168,
+      "heldout": -0.13031607555818558
+    },
+    {
+      "fold": 3,
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.9926408637105854,
+      "heldout": 0.7975660319410319
+    },
+    {
+      "fold": 3,
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6845278465149329,
+      "heldout": 0.13894778869544455
+    },
+    {
+      "fold": 3,
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 1.0,
+      "heldout": 0.91428916827853
+    },
+    {
+      "fold": 3,
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6567509128870455,
+      "heldout": 0.3152806832948981
+    },
+    {
+      "fold": 3,
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9987770026581473,
+      "heldout": 0.9341340869838279
+    },
+    {
+      "fold": 3,
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5094398233277465,
+      "heldout": 0.1334114659097897
+    },
+    {
+      "fold": 3,
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9989888776541962,
+      "heldout": 0.9920634920634921
+    },
+    {
+      "fold": 3,
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5277809492668634,
+      "heldout": 0.2617903851997587
+    },
+    {
+      "fold": 3,
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.9926717091956889,
+      "heldout": 0.9718326885880078
+    },
+    {
+      "fold": 3,
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1147435243720345,
+      "heldout": 0.19654077797415148
+    },
+    {
+      "fold": 3,
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.6733870967741935,
+      "heldout": 0.7794871794871795
+    },
+    {
+      "fold": 3,
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": 0.020747967449328386,
+      "heldout": 0.023819614991566374
+    },
+    {
+      "fold": 3,
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.565359477124183,
+      "heldout": 0.5672514619883041
+    },
+    {
+      "fold": 3,
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.09462885082699468,
+      "heldout": -0.06204172620923809
+    },
+    {
+      "fold": 3,
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.23721118627083815,
+      "heldout": -0.014089609272337489
+    },
+    {
+      "fold": 3,
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1744861247414451,
+      "heldout": -0.033220610739173484
+    },
+    {
+      "fold": 3,
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": 0.020519027205023632,
+      "heldout": 0.097383381986482
+    },
+    {
+      "fold": 3,
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": 0.04027285034632422,
+      "heldout": -0.0301603739336469
+    },
+    {
+      "fold": 3,
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.11317904051563021,
+      "heldout": -0.044755815186060977
+    },
+    {
+      "fold": 3,
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": -0.02419066030713557,
+      "heldout": -0.1440297411508762
+    },
+    {
+      "fold": 4,
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.975815418828762,
+      "heldout": 0.7671186440677966
+    },
+    {
+      "fold": 4,
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6106035869104669,
+      "heldout": 0.062128997670851116
+    },
+    {
+      "fold": 4,
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 0.9999680381837165,
+      "heldout": 0.8537283950617284
+    },
+    {
+      "fold": 4,
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6339340934603566,
+      "heldout": 0.28586049062783125
+    },
+    {
+      "fold": 4,
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9961935536873238,
+      "heldout": 0.9228900255754475
+    },
+    {
+      "fold": 4,
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5014231836492626,
+      "heldout": 0.06225262620731287
+    },
+    {
+      "fold": 4,
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9987909271170866,
+      "heldout": 0.9577357339029601
+    },
+    {
+      "fold": 4,
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5715520044696962,
+      "heldout": 0.3064325912238909
+    },
+    {
+      "fold": 4,
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.985574231360263,
+      "heldout": 0.9792592592592593
+    },
+    {
+      "fold": 4,
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": 0.2276971793155138,
+      "heldout": -0.10490298158399591
+    },
+    {
+      "fold": 4,
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.8126721763085399,
+      "heldout": 0.45
+    },
+    {
+      "fold": 4,
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": 0.11721468302517413,
+      "heldout": 0.025433962226726448
+    },
+    {
+      "fold": 4,
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.7517006802721088,
+      "heldout": 0.5294117647058824
+    },
+    {
+      "fold": 4,
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.13654199005219236,
+      "heldout": 0.008092621119557775
+    },
+    {
+      "fold": 4,
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1680639966027937,
+      "heldout": 0.006501639411260252
+    },
+    {
+      "fold": 4,
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.16897333698454398,
+      "heldout": 0.009161766474801714
+    },
+    {
+      "fold": 4,
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": 0.0436090673559153,
+      "heldout": -0.02607326643677821
+    },
+    {
+      "fold": 4,
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": 0.0893589095005991,
+      "heldout": -0.13557480700483615
+    },
+    {
+      "fold": 4,
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.13018309222262048,
+      "heldout": -0.0061860324738165495
+    },
+    {
+      "fold": 4,
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": -0.06736030850223695,
+      "heldout": -0.14502238761592778
+    }
+  ],
+  "median_over_folds": [
+    {
+      "target": "box_band_middle_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.13018309222262048,
+      "heldout": -0.01333397177421336,
+      "gap": 0.14351706399683384
+    },
+    {
+      "target": "box_centroid_x",
+      "metric": "rho_MAE",
+      "fit_rows": 0.020519027205023632,
+      "heldout": -0.02607326643677821,
+      "gap": 0.04659229364180184
+    },
+    {
+      "target": "box_centroid_y",
+      "metric": "rho_MAE",
+      "fit_rows": 0.04027285034632422,
+      "heldout": -0.0301603739336469,
+      "gap": 0.07043322427997112
+    },
+    {
+      "target": "box_n",
+      "metric": "rho_MAE",
+      "fit_rows": 0.2378037072837479,
+      "heldout": -0.0017286768700210953,
+      "gap": 0.23953238415376898
+    },
+    {
+      "target": "box_span_width",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1744861247414451,
+      "heldout": 0.009161766474801714,
+      "gap": 0.16532435826664338
+    },
+    {
+      "target": "box_union_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.13654199005219236,
+      "heldout": -0.05129533502256356,
+      "gap": 0.18783732507475592
+    },
+    {
+      "target": "cardiomegaly",
+      "metric": "AUROC",
+      "fit_rows": 0.9991895935499958,
+      "heldout": 0.9228900255754475,
+      "gap": 0.07629956797454829
+    },
+    {
+      "target": "cardiomegaly",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6861103377570961,
+      "heldout": 0.3152806832948981,
+      "gap": 0.37082965446219796
+    },
+    {
+      "target": "classifier_core_head",
+      "metric": "AUROC",
+      "fit_rows": 0.9966671155399947,
+      "heldout": 0.7795135095768698,
+      "gap": 0.21715360596312483
+    },
+    {
+      "target": "core_left",
+      "metric": "AUROC",
+      "fit_rows": 0.6733870967741935,
+      "heldout": 0.7444444444444445,
+      "gap": -0.07105734767025096
+    },
+    {
+      "target": "core_left",
+      "metric": "rho_MAE",
+      "fit_rows": 0.1147435243720345,
+      "heldout": 0.10852250006760877,
+      "gap": 0.006221024304425726
+    },
+    {
+      "target": "core_right",
+      "metric": "AUROC",
+      "fit_rows": 0.565359477124183,
+      "heldout": 0.5294117647058824,
+      "gap": 0.03594771241830064
+    },
+    {
+      "target": "core_right",
+      "metric": "rho_MAE",
+      "fit_rows": 0.020747967449328386,
+      "heldout": 0.025433962226726448,
+      "gap": -0.0046859947773980615
+    },
+    {
+      "target": "mask_opacity_lung_fraction",
+      "metric": "rho_MAE",
+      "fit_rows": 0.00896141513194404,
+      "heldout": -0.14502238761592778,
+      "gap": 0.15398380274787182
+    },
+    {
+      "target": "opacity_core",
+      "metric": "AUROC",
+      "fit_rows": 1.0,
+      "heldout": 0.8761814744801513,
+      "gap": 0.12381852551984873
+    },
+    {
+      "target": "opacity_core",
+      "metric": "rho_MAE",
+      "fit_rows": 0.6845278465149329,
+      "heldout": 0.14992852001443135,
+      "gap": 0.5345993265005016
+    },
+    {
+      "target": "pleural_effusion",
+      "metric": "AUROC",
+      "fit_rows": 0.9989888776541962,
+      "heldout": 0.9577357339029601,
+      "gap": 0.04125314375123612
+    },
+    {
+      "target": "pleural_effusion",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5344522069471204,
+      "heldout": 0.1334114659097897,
+      "gap": 0.4010407410373307
+    },
+    {
+      "target": "support_devices_any",
+      "metric": "AUROC",
+      "fit_rows": 0.986228813559322,
+      "heldout": 0.9792592592592593,
+      "gap": 0.006969554300062741
+    },
+    {
+      "target": "support_devices_any",
+      "metric": "rho_MAE",
+      "fit_rows": 0.5277809492668634,
+      "heldout": 0.20603539181688924,
+      "gap": 0.32174555744997413
+    }
+  ],
+  "note": "post hoc; fit rows trained the fold's classifier"
+}

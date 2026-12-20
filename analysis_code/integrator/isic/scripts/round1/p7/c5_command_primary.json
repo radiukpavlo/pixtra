@@ -1,0 +1,44 @@
+{
+  "schema": "prelim01.g3_c5_command/1",
+  "code_commit": "b66615f806a92befda7aeda12d77c60c60b261dd",
+  "ensemble": false,
+  "cells": [
+    "cnxt_gap",
+    "cnxt_grid",
+    "rn50_gap",
+    "rn50_grid"
+  ],
+  "frozen_rules": {
+    "cnxt_gap": {
+      "path": "/artifacts/prelim01/cnxt_gap/g3/PRELIM_FROZEN_RULES_cnxt_gap.json",
+      "sha256": "2262325b167bc45bc32888ef56892a92976d66f5ed30018b7692efba01879f98"
+    },
+    "cnxt_grid": {
+      "path": "/artifacts/prelim01/cnxt_grid/g3/PRELIM_FROZEN_RULES_cnxt_grid.json",
+      "sha256": "301edf6b79228fcdb75e40cc3429370a84682a5ca5a824239b94e192e30019ac"
+    },
+    "rn50_gap": {
+      "path": "/artifacts/prelim01/rn50_gap/g3/PRELIM_FROZEN_RULES_rn50_gap.json",
+      "sha256": "4c7514abad8eeca7001a0500869a0c22540bcfac1368995a9b6e22db06b10701"
+    },
+    "rn50_grid": {
+      "path": "/artifacts/prelim01/rn50_grid/g3/PRELIM_FROZEN_RULES_rn50_grid.json",
+      "sha256": "e1c59024d8dc3b952b049212acbd3a811eed4f8b6d5489b554cf9952e9f3faf5"
+    }
+  },
+  "allocation_receipt": {
+    "path": "/artifacts/prelim01/vsel/allocation_receipt.json",
+    "sha256": "6c1bf11136f8097fd9318631afbb5c81bb787a8cf8a7ba59dc48d991627ccf6f"
+  },
+  "s03_config": {
+    "path": "/workspace/pilot/configs/prelim01.yaml",
+    "sha256": "063a2b7243a02987107ff298cc75f8824e7672e2a67a25ade664da39475d1aed"
+  },
+  "primary_inference_receipt": null,
+  "paths": {
+    "vsel": "/artifacts/prelim01/vsel",
+    "inference": "/artifacts/prelim01/vsel/inference",
+    "results": "/artifacts/prelim01/results/g3",
+    "ckpt": "/ckpt/prelim01"
+  }
+}

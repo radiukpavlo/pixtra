@@ -1,0 +1,216 @@
+{
+  "schema": "cxr_audit.public_taxonomy_memberships/1",
+  "normative_version": "arXiv:2411.05085v1 Table A.1",
+  "source_html_sha256": "75d43fbfc040b729a65672ece850f7eb51a916e21a113165141857b1adb2246c",
+  "source_extraction_sha256": "66585eb5a2bc9f23267e82deaffff272b96b8a0dfd2c57b6ce80143490ddc958",
+  "positive_categories": [
+    {
+      "source_category": "Aortic elongation",
+      "finding_labels": [
+        "aortic elongation",
+        "aortic button enlargement",
+        "descendent aortic elongation",
+        "supra aortic elongation",
+        "ascendent aortic elongation"
+      ]
+    },
+    {
+      "source_category": "Cardiomegaly",
+      "finding_labels": [
+        "cardiomegaly",
+        "pericardial effusion"
+      ]
+    },
+    {
+      "source_category": "Nodule",
+      "finding_labels": [
+        "pseudonodule",
+        "calcified granuloma",
+        "nodule",
+        "nipple shadow",
+        "pulmonary mass",
+        "granuloma",
+        "multiple nodules",
+        "end on vessel",
+        "mass",
+        "soft tissue mass",
+        "miliary opacities",
+        "pleural mass"
+      ]
+    },
+    {
+      "source_category": "Pleural effusion",
+      "finding_labels": [
+        "pleural effusion",
+        "costophrenic angle blunting",
+        "minor fissure thickening",
+        "loculated pleural effusion",
+        "loculated fissural effusion",
+        "fissure thickening",
+        "major fissure thickening"
+      ]
+    },
+    {
+      "source_category": "Scoliosis",
+      "finding_labels": [
+        "scoliosis"
+      ]
+    },
+    {
+      "source_category": "Vertebral degenerative changes",
+      "finding_labels": [
+        "vertebral degenerative changes",
+        "vertebral anterior compression",
+        "vertebral compression"
+      ]
+    },
+    {
+      "source_category": "Hyperinflated lung",
+      "finding_labels": [
+        "air trapping",
+        "flattened diaphragm",
+        "hyperinflated lung"
+      ]
+    },
+    {
+      "source_category": "Vascular hilar enlargement",
+      "finding_labels": [
+        "vascular hilar enlargement",
+        "hilar congestion",
+        "pulmonary artery enlargement"
+      ]
+    },
+    {
+      "source_category": "Atelectasis",
+      "finding_labels": [
+        "laminar atelectasis",
+        "atelectasis",
+        "lobar atelectasis",
+        "atelectasis basal",
+        "segmental atelectasis",
+        "total atelectasis"
+      ]
+    },
+    {
+      "source_category": "Aortic atheromatosis",
+      "finding_labels": [
+        "aortic atheromatosis"
+      ]
+    },
+    {
+      "source_category": "Pleural thickening",
+      "finding_labels": [
+        "apical pleural thickening",
+        "pleural thickening",
+        "calcified pleural thickening",
+        "calcified pleural plaques"
+      ]
+    },
+    {
+      "source_category": "Interstitial pattern",
+      "finding_labels": [
+        "interstitial pattern",
+        "ground glass pattern",
+        "reticular interstitial pattern",
+        "reticulonodular interstitial pattern"
+      ]
+    },
+    {
+      "source_category": "Alveolar pattern",
+      "finding_labels": [
+        "alveolar pattern",
+        "consolidation",
+        "cavitation",
+        "air bronchogram",
+        "abscess"
+      ]
+    },
+    {
+      "source_category": "Electrical device",
+      "finding_labels": [
+        "pacemaker",
+        "dual chamber device",
+        "single chamber device",
+        "DAI (implantable cardioverter-defibrillator)",
+        "electrical device"
+      ]
+    },
+    {
+      "source_category": "Hemidiaphragm elevation",
+      "finding_labels": [
+        "diaphragmatic eventration",
+        "hemidiaphragm elevation"
+      ]
+    },
+    {
+      "source_category": "Fracture",
+      "finding_labels": [
+        "callus rib fracture",
+        "rib fracture",
+        "humeral fracture",
+        "clavicle fracture",
+        "vertebral fracture",
+        "fracture"
+      ]
+    },
+    {
+      "source_category": "Hypoexpansion",
+      "finding_labels": [
+        "volume loss",
+        "hypoexpansion"
+      ]
+    },
+    {
+      "source_category": "Central venous catheter",
+      "finding_labels": [
+        "central venous catheter via jugular vein",
+        "central venous catheter via subclavian vein",
+        "central venous catheter",
+        "reservoir central venous catheter"
+      ]
+    },
+    {
+      "source_category": "Hiatal hernia",
+      "finding_labels": [
+        "hiatal hernia"
+      ]
+    },
+    {
+      "source_category": "Endotracheal tube",
+      "finding_labels": [
+        "endotracheal tube",
+        "tracheostomy tube"
+      ]
+    },
+    {
+      "source_category": "NSG tube",
+      "finding_labels": [
+        "NSG tube"
+      ]
+    },
+    {
+      "source_category": "Bronchiectasis",
+      "finding_labels": [
+        "bronchiectasis"
+      ]
+    },
+    {
+      "source_category": "Goiter",
+      "finding_labels": [
+        "goiter"
+      ]
+    },
+    {
+      "source_category": "Osteopenia",
+      "finding_labels": [
+        "osteopenia",
+        "osteoporosis"
+      ]
+    }
+  ],
+  "normal_category": {
+    "source_category": "Negative",
+    "finding_labels": null,
+    "not_applicable_literal": "N/A"
+  }
+}

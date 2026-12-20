@@ -1,0 +1,881 @@
+# CXR-TRANS-AUDIT semantic registry, version 4.0.0 (SPECIFICATION.md 4.0.0, 2026-10-14; adds display_name, display_unit
+# and display_levels for antecedent-eligible features, ADR-0004 D39; v3.0.0 values otherwise unchanged).
+# Machine-readable contract for the three reference tables B (PadChest-GR, RSNA, MIMIC).
+# Every feature is materialised as <name>__value, <name>__state, <name>__evidence.
+# Values are null unless state == OBSERVED. No numeric sentinel is permitted.
+# Tokens listed under `pcgr_tokens` are the PadChest-GR finding or location labels published in the
+# dataset paper (arXiv 2411.05085v2, Tables A.1, B.1, E.1); they are `verify_on_mount` until the
+# release files are inspected and bound in configs/source_bindings/padchest_gr.json.
+
+registry_version: "4.0.0"
+specification_version: "4.0.0"
+frozen_by: "git tag protocol-v3.0.0 (pending at milestone M0)"
+fleischner_glossary_ref: "Bankier AA et al. Radiology 2024;310(2):e232558 (page references to be filled at M0)"
+
+evidence_tiers:
+  E1_EXISTING_READER: "Radiologist-drawn or radiologist-reviewed box, or radiologist-adjudicated image-level target"
+  E2_REPORT_REVIEWED: "PadChest-GR positive finding sentence label, location label or descriptor that passed radiologist review"
+  E2L_REPORT_LLM: "PadChest-GR negative sentence label extracted by GPT-4 without radiologist review"
+  E2N_NORMAL_STUDY: "Negative inferred for a registered finding from the study's normal category (release label_group Normal; the paper's Table A.1 calls it Negative)"
+  E2C_REPORT_NLP: "MIMIC CheXpert or NegBio report-labeler state"
+  E2A_SCENEGRAPH_GOLD: "Manually corrected Chest ImaGenome attribute"
+  E2B_SCENEGRAPH_SILVER: "Automatically generated Chest ImaGenome attribute"
+  E3_BOX_GEOMETRY: "Deterministic computation from complete reference rectangles in the native image frame"
+  E3M_MASK_GEOMETRY: "Deterministic computation from reference rectangles and quality-gated CheXmask masks"
+  E4_METADATA: "Verified image or acquisition metadata"
+  E5_UNSUPPORTED: "Prerequisites absent"
+
+states: [OBSERVED, UNCERTAIN, NOT_MENTIONED, UNSUPPORTED, NOT_LOCALIZABLE, NOT_APPLICABLE, QC_BLOCKED, CONFLICT]
+
+reconstructed_states: [ESTIMATED, INPUT_QC_BLOCKED, TARGET_INELIGIBLE, NUMERIC_DOMAIN_BLOCKED, UNSTABLE_ESTIMATE]
+
+negative_policies:
+  primary:
+    name: tiered_negatives_v3
+    negative_tiers: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY]
+    note: "Decision D8. Inventory absence alone never yields a Boolean 0."
+  sensitivity:
+    name: whitelist_only
+    negative_tiers: [E2_REPORT_REVIEWED, E2L_REPORT_LLM]
+    restriction: "Only exact sentences listed in configs/source_bindings/padchest_gr.json#negative_sentence_whitelist"
+  mimic_primary:
+    name: report_state_only
+    note: "MIMIC No Finding never backfills individual negatives in the primary contract; named sensitivity mimic_nofinding_negatives exists."
+
+target_transforms:
+  identity: {applies_to: [bool, fraction], inverse: identity, standardize: "bool: mu=0,s=1; fraction: observed-training mean and SD"}
+  identity_count: {applies_to: [count], inverse: identity_with_zero_floor, standardize: observed_training}
+  log1p: {applies_to: [count], inverse: expm1_floor0, standardize: observed_training, role: sensitivity}
+  logit_clipped: {applies_to: [fraction], clip: [0.001, 0.999], inverse: sigmoid, standardize: observed_training, role: sensitivity}
+
+discretization_profiles:
+  development_calibrated_binary: "Youden threshold on validation_select calibrated probabilities; uncertain band = central 20% of validation_select scores"
+  native_binary: "Measured Boolean states"
+  native_ordinal: "Registry-defined ordinal levels"
+  registry_cuts_zone_count: {levels: ["0", "1", "2-3", ">=4"]}
+  registry_cuts_zone_fraction_fallback: {cuts: [0.0, 0.10], note: "used only if WEDD fails the stability gate"}
+  wedd_gaussian_mm_v1: {kernel: gaussian, bandwidth: "0.9*min(sd, IQR/1.349)*n^(-1/5)", entropy_base: 2, weight_entropy: 0.65, weight_density: 0.35, normalization: candidate_wise_minmax, max_depth: 2, max_bins: 3, min_leaf: "max(10, ceil(0.02*N_anchor_train))", min_gain_bits: 0.001, stability: {replicates: 500, recurrence_min: 0.60, match_tolerance_iqr: 0.10}}
+  wedd_uniform_mm_v1: {inherits: wedd_gaussian_mm_v1, kernel: uniform_counting, role: sensitivity}
+  entropy_only_v1: {inherits: wedd_gaussian_mm_v1, weight_entropy: 1.0, weight_density: 0.0, role: comparator}
+  three_quantile_v1: {cuts: quantiles_at_1_3_and_2_3, role: comparator}
+  not_discretized: "Context or reserved column"
+
+primary_target_set: [box_union_fraction, box_centroid_x, box_centroid_y, box_band_top_fraction, box_band_middle_fraction, box_band_bottom_fraction]
+primary_families:
+  union_area: [box_union_fraction]
+  centroid: [box_centroid_x, box_centroid_y]
+  bands: [box_band_top_fraction, box_band_middle_fraction, box_band_bottom_fraction]
+key_secondary_targets: [core_left, core_right, core_bilateral]
+primary_rulebook_antecedent_candidates: [box_n, box_union_fraction, box_span_width, box_span_height, box_band_top_fraction, box_band_middle_fraction, box_band_bottom_fraction, box_band_count]
+primary_rulebook_antecedent_exclusion_rule: "never box_union_fraction together with all three band fractions"
+
+counts:
+  features: 75
+  metadata_context_columns: 23
+  total_typed_B_columns: 248
+
+metadata_columns:
+  sample_id: {dtype: string, required: true}
+  dataset: {dtype: string, enum: [padchest_gr, rsna, mimic]}
+  dataset_version: {dtype: string, required: true}
+  patient_id: {dtype: string, required: true, note: "namespaced pseudonymous identifier; RSNA through the official NIH mapping"}
+  study_id: {dtype: string, required: true}
+  image_id: {dtype: string, required: true}
+  split: {dtype: string, enum: [train, validation_select, validation_gate, test, external_rsna, external_mimic, mimic_mscxr_selected_positive]}
+  projection: {dtype: string, enum: [PA, AP, AP_HORIZONTAL, UNKNOWN]}
+  image_width: {dtype: int32}
+  image_height: {dtype: int32}
+  stored_bit_depth: {dtype: int32, nullable: true}
+  qc_decode_ok: {dtype: bool}
+  qc_finite: {dtype: bool}
+  qc_nonconstant: {dtype: bool}
+  qc_orientation_verified: {dtype: bool}
+  mask_available: {dtype: bool}
+  mask_dice_rca_mean: {dtype: float64, nullable: true}
+  mask_qc_pass: {dtype: bool, rule: "mask_available and mask_dice_rca_mean >= 0.70"}
+  mask_ctr_proxy: {dtype: float64, nullable: true, note: "max heart-mask width / max lung-union width; algorithmic proxy, not a cardiothoracic ratio"}
+  age_years: {dtype: float64, nullable: true}
+  sex: {dtype: string, nullable: true}
+  acquisition_year: {dtype: int32, nullable: true}
+  source_class: {dtype: string, nullable: true, note: "RSNA three-class string; PadChest-GR normal-category flag (label_group Normal); MIMIC null"}
+
+_defaults:
+  block_a: &block_a
+    family: finding_assertion
+    mental_model_tier: associated_findings
+    dtype: bool
+    unit: none
+    domain: [0, 1]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    algorithm_id: assertion_and_membership_v3
+    source_requirement: "Exact PadChest-GR finding tokens bound in configs/source_bindings/padchest_gr.json (verify_on_mount)"
+    target_transform: identity
+    discretization: development_calibrated_binary
+    transition_role: candidate
+    rule_role: candidate_internal
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    dependencies: [finding_assertions, source_binding]
+    standard_ref: []
+    notes: ""
+  block_b: &block_b
+    family: anatomy_location
+    mental_model_tier: laterality_zone_lobe_distribution
+    dtype: bool
+    unit: none
+    domain: [0, 1]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    algorithm_id: location_membership_v3
+    source_requirement: "Location labels of positive core findings; observed only when every positive core finding carries the relevant location information"
+    target_transform: identity
+    discretization: development_calibrated_binary
+    transition_role: candidate
+    rule_role: candidate_internal
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    dependencies: [core_finding_assertions, location_labels, source_binding]
+    standard_ref: [S2]
+    notes: ""
+  block_c: &block_c
+    family: box_geometry
+    mental_model_tier: geometric_extent
+    dtype: float64
+    unit: fraction
+    domain: [0.0, 1.0]
+    evidence_sources: {padchest_gr: [E3_BOX_GEOMETRY], rsna: [E3_BOX_GEOMETRY], mimic: UNSUPPORTED}
+    upstream_reader_tier: E1_EXISTING_READER
+    algorithm_id: rectangle_union_moments_v3
+    source_requirement: "Complete official localization of every positive core finding, or a complete empty core inventory; native image frame"
+    target_transform: identity
+    discretization: wedd_gaussian_mm_v1
+    transition_role: candidate
+    rule_role: candidate_shared_geometry
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: HARMONIZABLE_SAME_ARITHMETIC, mimic: UNSUPPORTED}
+    dependencies: [official_boxes, native_dimensions]
+    standard_ref: [S1]
+    notes: "Rectangle geometry in the image frame; not diseased tissue, not anatomy"
+  block_d: &block_d
+    family: mask_geometry
+    mental_model_tier: geometric_extent_anatomical_proxy
+    dtype: float64
+    unit: fraction
+    domain: [0.0, 1.0]
+    evidence_sources: {padchest_gr: [E3M_MASK_GEOMETRY], rsna: [E3M_MASK_GEOMETRY], mimic: UNSUPPORTED}
+    upstream_reader_tier: E1_EXISTING_READER
+    algorithm_id: mask_zone_geometry_v3
+    source_requirement: "Block C prerequisites plus mask_qc_pass; CheXmask masks resampled to the native grid with verified patient side"
+    target_transform: identity
+    discretization: wedd_gaussian_mm_v1
+    transition_role: candidate_secondary
+    rule_role: candidate_internal
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: HARMONIZABLE_SAME_ALGORITHM, mimic: UNSUPPORTED}
+    dependencies: [official_boxes, chexmask_masks, mask_qc_pass, orientation_contract]
+    standard_ref: [S1, S2]
+    notes: "Algorithmic tier (Decision D7); masks are HybridGNet outputs with a published quality index, not radiologist segmentation"
+
+features:
+
+  # ---------------- Block A: finding assertions (31) ----------------
+  - <<: *block_a
+    name: opacity_core
+    display_name: "core opacity (alveolar pattern, consolidation or infiltrates)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: opacity_phenotype
+    meaning: "Presence of the registered union {alveolar pattern, consolidation, infiltrates}; 1 if any component positive and none conflicting; 0 only if every component explicitly negative; CONFLICT if any component conflicts"
+    pcgr_tokens: ["alveolar pattern", "consolidation", "infiltrates"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: [E1_EXISTING_READER], mimic: [E2C_REPORT_NLP]}
+    external_contracts: {rsna: "Target (possible-pneumonia opacity)", mimic: "CheXpert Lung Opacity state"}
+    harmonization: {rsna: HARMONIZABLE_NOT_EXACT, mimic: HARMONIZABLE_NOT_EXACT}
+    tautology_for: [Y_pcgr_core]
+    notes: "Crosswalk slot; excluded from reference-label rulebook antecedents"
+  - <<: *block_a
+    name: alveolar_pattern
+    display_name: "alveolar pattern"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: opacity_phenotype
+    meaning: "Alveolar (air-space) pattern asserted; excludes the grouped tokens cavitation, abscess and air bronchogram"
+    pcgr_tokens: ["alveolar pattern"]
+    expected_padchest_gr_images: 146
+    tautology_for: [Y_pcgr_core]
+  - <<: *block_a
+    name: consolidation
+    display_name: "consolidation"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: opacity_phenotype
+    meaning: "Homogeneous opacity obscuring vessels and airway walls"
+    pcgr_tokens: ["consolidation"]
+    expected_padchest_gr_images: 42
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+    tautology_for: [Y_pcgr_core]
+    standard_ref: [S1]
+    notes: "Expected to fail the binary support gate as a standalone target (42 images); the union carries the endpoint"
+  - <<: *block_a
+    name: infiltrates
+    display_name: "infiltrates (dataset term)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: opacity_phenotype
+    meaning: "Legacy dataset token mapped to non-consolidative opacity; not a Fleischner-recommended term"
+    pcgr_tokens: ["infiltrates"]
+    expected_padchest_gr_images: 154
+    tautology_for: [Y_pcgr_core]
+    legacy_term: true
+  - <<: *block_a
+    name: interstitial_pattern
+    display_name: "interstitial pattern"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: opacity_phenotype
+    meaning: "Interstitial pattern asserted; subtypes retained in provenance"
+    pcgr_tokens: ["interstitial pattern", "ground glass pattern", "reticular interstitial pattern", "reticulonodular interstitial pattern"]
+    notes: "Not a CT ground-glass measurement"
+  - <<: *block_a
+    name: pleural_effusion
+    display_name: "pleural effusion"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Pleural effusion asserted"
+    pcgr_tokens: ["pleural effusion", "loculated pleural effusion", "loculated fissural effusion"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP, E2A_SCENEGRAPH_GOLD, E2B_SCENEGRAPH_SILVER]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+    notes: "Costophrenic angle blunting or fissural thickening is not an effusion reference"
+  - <<: *block_a
+    name: atelectasis
+    display_name: "atelectasis"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Atelectasis asserted (laminar, lobar, basal, segmental, total subtypes)"
+    pcgr_tokens: ["atelectasis", "laminar atelectasis", "lobar atelectasis", "atelectasis basal", "segmental atelectasis", "total atelectasis"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+  - <<: *block_a
+    name: cardiomegaly
+    display_name: "cardiomegaly (as reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Source-reported cardiac enlargement; not a measured ratio"
+    pcgr_tokens: ["cardiomegaly"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+    notes: "View-stratified; pericardial effusion is not merged"
+  - <<: *block_a
+    name: pneumothorax
+    display_name: "pneumothorax"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Pneumothorax asserted"
+    pcgr_tokens: ["pneumothorax"]
+    expected_padchest_gr_images: 10
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+    notes: "Rare; expected ineligible"
+  - <<: *block_a
+    name: cavitation
+    display_name: "cavitation"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Cavitation asserted"
+    pcgr_tokens: ["cavitation"]
+    expected_padchest_gr_images: 14
+    notes: "Rare; expected ineligible"
+  - <<: *block_a
+    name: edema
+    display_name: "pulmonary edema"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Pulmonary edema asserted"
+    pcgr_tokens: []
+    evidence_sources: {padchest_gr: UNSUPPORTED, rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: COMPARATOR_ONLY}
+    transition_role: excluded_padchest_unsupported
+    notes: "No edema token in the PadChest-GR vocabulary; crosswalk slot for MIMIC only"
+  - <<: *block_a
+    name: nodule
+    display_name: "nodule or mass"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Pulmonary nodule or mass asserted"
+    pcgr_tokens: ["nodule", "multiple nodules", "pulmonary mass", "mass", "granuloma", "calcified granuloma", "miliary opacities"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_WEAK}
+    notes: "Narrower than the PadChest 'Nodule' stratification category (which also contains pseudonodule, nipple shadow, end on vessel); the auxiliary head uses the full category"
+  - <<: *block_a
+    name: pleural_thickening
+    display_name: "pleural thickening"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Pleural thickening asserted"
+    pcgr_tokens: ["apical pleural thickening", "pleural thickening", "calcified pleural thickening", "calcified pleural plaques"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_WEAK}
+  - <<: *block_a
+    name: fracture
+    display_name: "fracture"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Fracture asserted (any bone)"
+    pcgr_tokens: ["callus rib fracture", "rib fracture", "humeral fracture", "clavicle fracture", "vertebral fracture", "fracture"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2L_REPORT_LLM, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+  - <<: *block_a
+    name: support_devices_any
+    display_name: "any support device"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Any device or tube category asserted (union of the four device columns)"
+    pcgr_tokens: []
+    algorithm_id: derived_union_v3
+    dependencies: [device_electrical, device_central_venous_catheter, device_endotracheal_tube, device_nsg_tube]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: [E2C_REPORT_NLP]}
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_COMPARATOR}
+    rule_role: never_antecedent_for_opacity
+    notes: "Confounder audit feature"
+  - <<: *block_a
+    name: device_electrical
+    meaning: "Electrical device asserted (pacemaker, chamber device, defibrillator)"
+    pcgr_tokens: ["pacemaker", "dual chamber device", "single chamber device", "DAI (implantable cardioverter-defibrillator)", "electrical device"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    rule_role: descriptive
+  - <<: *block_a
+    name: device_central_venous_catheter
+    meaning: "Central venous catheter asserted"
+    pcgr_tokens: ["central venous catheter via jugular vein", "central venous catheter via subclavian vein", "central venous catheter", "reservoir central venous catheter"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    rule_role: descriptive
+  - <<: *block_a
+    name: device_endotracheal_tube
+    meaning: "Endotracheal or tracheostomy tube asserted"
+    pcgr_tokens: ["endotracheal tube", "tracheostomy tube"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    rule_role: descriptive
+  - <<: *block_a
+    name: device_nsg_tube
+    meaning: "Nasogastric tube asserted"
+    pcgr_tokens: ["NSG tube"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    rule_role: descriptive
+  - <<: *block_a
+    name: aux_aortic_elongation
+    display_name: "aortic elongation"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "PadChest-GR stratification category Aortic elongation asserted"
+    pcgr_tokens: ["aortic elongation", "aortic button enlargement", "descendent aortic elongation", "supra aortic elongation", "ascendent aortic elongation"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_scoliosis
+    display_name: "scoliosis"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Scoliosis asserted"
+    pcgr_tokens: ["scoliosis"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_vertebral_degenerative_changes
+    display_name: "vertebral degenerative changes"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Vertebral degenerative changes asserted"
+    pcgr_tokens: ["vertebral degenerative changes", "vertebral anterior compression", "vertebral compression"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_hyperinflated_lung
+    display_name: "hyperinflated lung"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Hyperinflated lung category asserted"
+    pcgr_tokens: ["air trapping", "flattened diaphragm", "hyperinflated lung"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_vascular_hilar_enlargement
+    display_name: "vascular hilar enlargement"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Vascular hilar enlargement category asserted"
+    pcgr_tokens: ["vascular hilar enlargement", "hilar congestion", "pulmonary artery enlargement"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_aortic_atheromatosis
+    display_name: "aortic atheromatosis"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Aortic atheromatosis asserted"
+    pcgr_tokens: ["aortic atheromatosis"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_hemidiaphragm_elevation
+    display_name: "hemidiaphragm elevation"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Hemidiaphragm elevation category asserted"
+    pcgr_tokens: ["diaphragmatic eventration", "hemidiaphragm elevation"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_hypoexpansion
+    display_name: "hypoexpansion"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Hypoexpansion category asserted"
+    pcgr_tokens: ["volume loss", "hypoexpansion"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_hiatal_hernia
+    display_name: "hiatal hernia"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Hiatal hernia asserted"
+    pcgr_tokens: ["hiatal hernia"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_bronchiectasis
+    display_name: "bronchiectasis"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Bronchiectasis asserted"
+    pcgr_tokens: ["bronchiectasis"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_goiter
+    display_name: "goiter"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Goiter asserted"
+    pcgr_tokens: ["goiter"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+  - <<: *block_a
+    name: aux_osteopenia
+    display_name: "osteopenia or osteoporosis"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    mental_model_tier: auxiliary_category
+    meaning: "Osteopenia or osteoporosis asserted"
+    pcgr_tokens: ["osteopenia", "osteoporosis"]
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED, E2N_NORMAL_STUDY], rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+
+  # ---------------- Block B: anatomy from reviewed location labels (18) ----------------
+  - <<: *block_b
+    name: core_left
+    display_name: "core opacity on the patient-left side"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Patient-left involvement of positive core findings"
+    pcgr_location_tokens: ["left", "bilateral", "left upper lobe", "left lower lobe", "lingula", "basal bilateral", "diffuse bilateral", "hilar bilateral"]
+    key_secondary: true
+    notes: "Side-bearing tokens: exact side, left-lobe (lingula included) and bilateral compounds, which imply both sides (pre-freeze revision 2026-09-29). Side is derived; cell provenance keeps the source token; lobe tokens never populate zone columns."
+    harmonization: {rsna: HARMONIZABLE_VIA_mask_box_side_left, mimic: HARMONIZABLE_VIA_IMAGENOME_LEFT_LUNG}
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED], rsna: UNSUPPORTED, mimic: [E2A_SCENEGRAPH_GOLD, E2B_SCENEGRAPH_SILVER]}
+  - <<: *block_b
+    name: core_right
+    display_name: "core opacity on the patient-right side"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Patient-right involvement of positive core findings"
+    pcgr_location_tokens: ["right", "bilateral", "right upper lobe", "right lower lobe", "middle lobe", "basal bilateral", "diffuse bilateral", "hilar bilateral"]
+    key_secondary: true
+    notes: "Side-bearing tokens: exact side, right-lobe (middle lobe included) and bilateral compounds, which imply both sides (pre-freeze revision 2026-09-29). Side is derived; cell provenance keeps the source token; lobe tokens never populate zone columns."
+    harmonization: {rsna: HARMONIZABLE_VIA_mask_box_side_right, mimic: HARMONIZABLE_VIA_IMAGENOME_RIGHT_LUNG}
+    evidence_sources: {padchest_gr: [E2_REPORT_REVIEWED], rsna: UNSUPPORTED, mimic: [E2A_SCENEGRAPH_GOLD, E2B_SCENEGRAPH_SILVER]}
+  - <<: *block_b
+    name: core_bilateral
+    display_name: "bilateral core opacity"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Both patient sides involved"
+    algorithm_id: derived_and_v3
+    dependencies: [core_left, core_right]
+    key_secondary: true
+    harmonization: {rsna: HARMONIZABLE_VIA_mask_box_bilateral, mimic: HARMONIZABLE_VIA_IMAGENOME}
+  - <<: *block_b
+    name: core_zone_upper
+    display_name: "core opacity in the upper zone (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Upper lung-field zone membership as reported (apical maps to upper)"
+    pcgr_location_tokens: ["upper lung field", "apical"]
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_VIA_IMAGENOME_UPPER_ZONES}
+  - <<: *block_b
+    name: core_zone_middle
+    display_name: "core opacity in the middle zone (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Middle lung-field zone membership as reported"
+    pcgr_location_tokens: ["middle lung field"]
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_VIA_IMAGENOME_MID_ZONES}
+  - <<: *block_b
+    name: core_zone_lower
+    display_name: "core opacity in the lower zone (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Lower lung-field zone membership as reported (basal maps to lower)"
+    pcgr_location_tokens: ["lower lung field", "basal", "basal bilateral"]
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_VIA_IMAGENOME_LOWER_ZONES}
+  - <<: *block_b
+    name: core_zone_hilar
+    display_name: "core opacity in the hilar region (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Hilar, perihilar, suprahilar or infrahilar membership"
+    pcgr_location_tokens: ["hilar", "perihilar", "suprahilar", "infrahilar", "hilar bilateral"]
+    harmonization: {rsna: UNSUPPORTED, mimic: HARMONIZABLE_VIA_IMAGENOME_HILAR}
+  - <<: *block_b
+    name: core_zone_count
+    display_name: "reported lung zones with core opacity"
+    display_unit: zones
+    display_levels: ["0", "1", "2", "3"]
+    meaning: "Number of reported lung-field zones among upper, middle, lower"
+    dtype: int32
+    unit: count
+    domain: [0, 3]
+    algorithm_id: derived_count_v3
+    dependencies: [core_zone_upper, core_zone_middle, core_zone_lower]
+    discretization: native_ordinal
+  - <<: *block_b
+    name: core_lobe_rul
+    display_name: "core opacity in the right upper lobe (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Right upper lobe membership as reported"
+    pcgr_location_tokens: ["right upper lobe"]
+  - <<: *block_b
+    name: core_lobe_rml
+    display_name: "core opacity in the right middle lobe (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Right middle lobe membership as reported"
+    pcgr_location_tokens: ["middle lobe"]
+  - <<: *block_b
+    name: core_lobe_rll
+    display_name: "core opacity in the right lower lobe (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Right lower lobe membership as reported"
+    pcgr_location_tokens: ["right lower lobe"]
+  - <<: *block_b
+    name: core_lobe_lul
+    display_name: "core opacity in the left upper lobe or lingula (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Left upper lobe membership as reported (lingula recorded here with provenance)"
+    pcgr_location_tokens: ["left upper lobe", "lingula"]
+  - <<: *block_b
+    name: core_lobe_lll
+    display_name: "core opacity in the left lower lobe (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Left lower lobe membership as reported"
+    pcgr_location_tokens: ["left lower lobe"]
+  - <<: *block_b
+    name: core_focal
+    display_name: "focal core opacity (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Explicit focal distribution descriptor of core findings"
+    pcgr_location_tokens: []
+    source_requirement: "Exact descriptor binding scoped to the same finding sentence; UNSUPPORTED if no released field or exact phrase mapping exists"
+    notes: "Never inferred from box count"
+  - <<: *block_b
+    name: core_multifocal
+    display_name: "multifocal core opacity (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Explicit multifocal distribution descriptor"
+    pcgr_location_tokens: []
+    source_requirement: "Exact descriptor binding scoped to the same finding sentence; UNSUPPORTED otherwise"
+    notes: "Never inferred from box count"
+  - <<: *block_b
+    name: core_diffuse
+    display_name: "diffuse core opacity (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Explicit diffuse distribution descriptor"
+    pcgr_location_tokens: ["diffuse bilateral"]
+    notes: "Never inferred from missing boxes"
+  - <<: *block_b
+    name: core_central
+    display_name: "central core opacity (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Explicit central distribution descriptor"
+    pcgr_location_tokens: ["central"]
+  - <<: *block_b
+    name: core_peripheral
+    display_name: "peripheral core opacity (reported)"
+    display_unit: none
+    display_levels: [absent, uncertain, present]
+    meaning: "Explicit peripheral distribution descriptor"
+    pcgr_location_tokens: []
+    source_requirement: "UNSUPPORTED unless an exact source field or phrase exists (no peripheral token appears in the published location vocabulary)"
+
+  # ---------------- Block C: image-frame box geometry (10) ----------------
+  - <<: *block_c
+    name: box_n
+    display_name: "reference box count"
+    display_unit: boxes
+    display_levels: []
+    meaning: "Number of unique reference rectangles; not a lesion count"
+    dtype: int32
+    unit: count
+    domain: [0, null]
+    target_transform: identity_count
+    notes: "log1p is a named sensitivity"
+  - <<: *block_c
+    name: box_union_fraction
+    display_name: "box union area"
+    display_unit: "% of image area"
+    display_levels: []
+    meaning: "area(U_box)/(W*H); not fraction of diseased lung"
+    primary_family: union_area
+  - <<: *block_c
+    name: box_centroid_x
+    meaning: "Area-weighted union centroid x, normalized by W; undefined for empty union"
+    primary_family: centroid
+    rule_role: reconstruction_and_etm_only
+    notes: "Screen coordinate; never patient laterality"
+  - <<: *block_c
+    name: box_centroid_y
+    meaning: "Area-weighted union centroid y, normalized by H; undefined for empty union"
+    primary_family: centroid
+    rule_role: reconstruction_and_etm_only
+  - <<: *block_c
+    name: box_span_width
+    display_name: "box span width"
+    display_unit: "% of image width"
+    display_levels: []
+    meaning: "Width of the union's enclosing rectangle divided by W; 0 for a complete empty inventory"
+  - <<: *block_c
+    name: box_span_height
+    display_name: "box span height"
+    display_unit: "% of image height"
+    display_levels: []
+    meaning: "Height of the union's enclosing rectangle divided by H; 0 for a complete empty inventory"
+  - <<: *block_c
+    name: box_band_top_fraction
+    display_name: "box area in the top image third"
+    display_unit: "% of image area"
+    display_levels: []
+    meaning: "Union area within the top image-frame third divided by W*H"
+    primary_family: bands
+  - <<: *block_c
+    name: box_band_middle_fraction
+    display_name: "box area in the middle image third"
+    display_unit: "% of image area"
+    display_levels: []
+    meaning: "Union area within the middle image-frame third divided by W*H"
+    primary_family: bands
+  - <<: *block_c
+    name: box_band_bottom_fraction
+    display_name: "box area in the bottom image third"
+    display_unit: "% of image area"
+    display_levels: []
+    meaning: "Union area within the bottom image-frame third divided by W*H; the three bands sum to box_union_fraction"
+    primary_family: bands
+  - <<: *block_c
+    name: box_band_count
+    display_name: "image thirds containing box area"
+    display_unit: thirds
+    display_levels: ["0", "1", "2", "3"]
+    meaning: "Number of image-frame thirds with positive union area (tolerance 1e-10)"
+    dtype: int32
+    unit: count
+    domain: [0, 3]
+    discretization: native_ordinal
+
+  # ---------------- Block D: mask-normalized geometry (14) ----------------
+  - <<: *block_d
+    name: mask_lung_area_fraction
+    meaning: "area(L)/(W*H) with L the union of both CheXmask lung masks"
+    evidence_sources: {padchest_gr: [E3M_MASK_GEOMETRY], rsna: [E3M_MASK_GEOMETRY], mimic: [E3M_MASK_GEOMETRY]}
+    dependencies: [chexmask_masks, mask_qc_pass]
+    discretization: not_discretized
+    rule_role: never
+    harmonization: {rsna: HARMONIZABLE_SAME_ALGORITHM, mimic: HARMONIZABLE_SAME_ALGORITHM}
+    notes: "Mask-only quantity; context and secondary target"
+  - <<: *block_d
+    name: mask_opacity_lung_fraction
+    display_name: "box-covered lung (upper-bound proxy)"
+    display_unit: "% of lung area"
+    display_levels: []
+    meaning: "area(U_box ∩ L)/area(L); box-based upper-bound proxy of lung involvement"
+  - <<: *block_d
+    name: mask_opacity_lung_fraction_left
+    display_name: "box-covered patient-left lung"
+    display_unit: "% of left lung area"
+    display_levels: []
+    meaning: "area(U_box ∩ L_left)/area(L_left)"
+  - <<: *block_d
+    name: mask_opacity_lung_fraction_right
+    display_name: "box-covered patient-right lung"
+    display_unit: "% of right lung area"
+    display_levels: []
+    meaning: "area(U_box ∩ L_right)/area(L_right)"
+  - <<: *block_d
+    name: mask_zone_frac_ru
+    display_name: "box-covered right upper mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the right-upper mask zone (upper third of the right lung mask's vertical extent) covered by U_box"
+    discretization: wedd_gaussian_mm_v1
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_frac_rm
+    display_name: "box-covered right middle mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the right-middle mask zone covered by U_box"
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_frac_rl
+    display_name: "box-covered right lower mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the right-lower mask zone covered by U_box"
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_frac_lu
+    display_name: "box-covered left upper mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the left-upper mask zone covered by U_box"
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_frac_lm
+    display_name: "box-covered left middle mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the left-middle mask zone covered by U_box"
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_frac_ll
+    display_name: "box-covered left lower mask zone"
+    display_unit: "% of zone area"
+    display_levels: []
+    meaning: "Fraction of the left-lower mask zone covered by U_box"
+    fallback_discretization: registry_cuts_zone_fraction_fallback
+  - <<: *block_d
+    name: mask_zone_count
+    display_name: "mask zones at least 10 % box-covered"
+    display_unit: zones
+    display_levels: ["0", "1", "2–3", "≥4"]
+    meaning: "Number of mask zones with fraction >= 0.10 (sensitivity 0.05, 0.20)"
+    dtype: int32
+    unit: count
+    domain: [0, 6]
+    algorithm_id: derived_count_v3
+    dependencies: [mask_zone_frac_ru, mask_zone_frac_rm, mask_zone_frac_rl, mask_zone_frac_lu, mask_zone_frac_lm, mask_zone_frac_ll]
+    discretization: registry_cuts_zone_count
+    zone_threshold: 0.10
+  - <<: *block_d
+    name: mask_box_side_left
+    display_name: "box on the patient-left lung"
+    display_unit: none
+    display_levels: [absent, present]
+    meaning: "U_box covers >= 1% of the patient-left lung mask"
+    dtype: bool
+    unit: none
+    domain: [0, 1]
+    discretization: native_binary
+    side_threshold: 0.01
+    harmonization: {rsna: REFERENCE_FOR_core_left, mimic: UNSUPPORTED}
+    notes: "RSNA laterality reference and PadChest cross-check (Decision D16)"
+  - <<: *block_d
+    name: mask_box_side_right
+    display_name: "box on the patient-right lung"
+    display_unit: none
+    display_levels: [absent, present]
+    meaning: "U_box covers >= 1% of the patient-right lung mask"
+    dtype: bool
+    unit: none
+    domain: [0, 1]
+    discretization: native_binary
+    side_threshold: 0.01
+    harmonization: {rsna: REFERENCE_FOR_core_right, mimic: UNSUPPORTED}
+  - <<: *block_d
+    name: mask_box_bilateral
+    display_name: "boxes on both lungs"
+    display_unit: none
+    display_levels: [absent, present]
+    meaning: "Both mask side flags true"
+    dtype: bool
+    unit: none
+    domain: [0, 1]
+    algorithm_id: derived_and_v3
+    dependencies: [mask_box_side_left, mask_box_side_right]
+    discretization: native_binary
+    harmonization: {rsna: REFERENCE_FOR_core_bilateral, mimic: UNSUPPORTED}
+
+  # ---------------- Block E: reserved unsupported (2) ----------------
+  - name: clinical_severity
+    family: reserved_unsupported
+    mental_model_tier: none
+    meaning: "Reserved; no cohort supplies a validated clinical severity reference"
+    dtype: float64
+    unit: not_applicable
+    domain: null_only
+    evidence_sources: {padchest_gr: UNSUPPORTED, rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    algorithm_id: unsupported_v1
+    source_requirement: "Absent by design"
+    target_transform: none
+    discretization: not_discretized
+    transition_role: excluded
+    rule_role: excluded
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    dependencies: []
+    standard_ref: []
+    notes: "Adapters must not populate this column"
+  - name: etiology_pneumonia
+    family: reserved_unsupported
+    mental_model_tier: none
+    meaning: "Reserved; clinical pneumonia diagnosis or etiology is never a radiographic feature"
+    dtype: float64
+    unit: not_applicable
+    domain: null_only
+    evidence_sources: {padchest_gr: UNSUPPORTED, rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    algorithm_id: unsupported_v1
+    source_requirement: "Absent by design"
+    target_transform: none
+    discretization: not_discretized
+    transition_role: excluded
+    rule_role: excluded
+    primary_family: null
+    key_secondary: false
+    harmonization: {rsna: UNSUPPORTED, mimic: UNSUPPORTED}
+    dependencies: []
+    standard_ref: [S4]
+    notes: "Adapters must not populate this column"
+
+label_tables:
+  Y_padchest_gr:
+    endpoint: Y_pcgr_core
+    definition: "1 if any positive finding has an exact label in {alveolar pattern, consolidation, infiltrates}; 0 if the inventory is complete and no core finding is positive, uncertain or conflicting; missing otherwise"
+    sensitivity_endpoint: "Y_pcgr_core_narrow with {alveolar pattern, consolidation}"
+    auxiliary_heads: "Y_aux_<slug> for every stratification category except the normal category (label_group Normal); heads frozen at cohort build with >= 100 positive training studies (configs/base_model/heads.frozen.yaml)"
+  Y_rsna:
+    endpoint: Y_rsna_possible_opacity
+    definition: "RSNA Target (possible-pneumonia opacity); source three-class label retained as source_class"
+  Y_mimic:
+    endpoint: Y_mimic_report_opacity
+    definition: "CheXpert Lung Opacity state: 1 positive, 0 explicit negative, -1 uncertain (masked), blank unmentioned (masked)"
+    second_label_source: "Y_mimic_radiologist_opacity from mimic-cxr-2.1.0-test-set-labeled.csv where the study is in the official test split"

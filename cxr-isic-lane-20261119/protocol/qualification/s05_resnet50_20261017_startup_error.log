@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/src/cxr_audit/cli.py", line 155, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/src/cxr_audit/cli.py", line 143, in main
+    result = _dispatch(stage, args)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/cli.py", line 89, in _dispatch
+    return func(**options)
+           ^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/train/pretrain.py", line 165, in pretrain_chexpert
+    outcome = fit_epochs(model=model, cfg=cfg, loader_factory=training_loader,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/train/pretrain_loop.py", line 49, in fit_epochs
+    scheduler = make_scheduler(optimizer, total, cfg)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/train/pretrain_core.py", line 74, in make_scheduler
+    return torch.optim.lr_scheduler.LambdaLR(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 395, in __init__
+    super().__init__(optimizer, last_epoch)
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 174, in __init__
+    self._initial_step()
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 180, in _initial_step
+    self.step()
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 282, in step
+    self._update_lr(epoch)
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 288, in _update_lr
+    values = self.get_lr()
+             ^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 464, in get_lr
+    base_lr * lmbda(self.last_epoch)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/cxr_audit/train/pretrain_core.py", line 75, in <lambda>
+    optimizer, lambda step: lr_factor(step, total, float(cfg["schedule"]["warmup_fraction"])))
+                                                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'warmup_fraction'

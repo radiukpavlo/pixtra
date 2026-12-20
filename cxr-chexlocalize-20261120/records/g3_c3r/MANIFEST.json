@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "bytes": 6738,
+      "path": "records/g3_c3r/osf_registration.md",
+      "role": "osf_registration",
+      "sha256": "81acfc696c28a2057e0d77387cd993762117332b0e89c42cbaa991d2ed778cf0",
+      "source": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/requests/20261118-2044_PI_OSF_ACT_DONE_aydj7_embargoed_2027_05_20_files_and_answers_verified_run_id_loss_record_only_FINAL.md",
+      "why": "PI FINAL record of the OSF registration aydj7 (embargoed to 2027-05-20): files and answers verified"
+    },
+    {
+      "bytes": 205,
+      "path": "records/g3_c3r/freeze1_record.txt",
+      "role": "freeze1_record",
+      "sha256": "c40df14751aaaf9bbee3cdfba84bed716ebd2989f00239270f54647bdc6e3b6f",
+      "source": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/evidence/standin_integrator_20261118T081500Z_F8_TAG_RECORD_protocol_v4_0_0/tag_record.txt",
+      "why": "Freeze 1 tag record: protocol-v4.0.0 -> commit 9be43b01, tag object e8138d96 (checked by Claude main 081457Z)"
+    },
+    {
+      "bytes": 4890,
+      "path": "records/g3_c3r/pi_final_1409.md",
+      "role": "pi_final_1409",
+      "sha256": "0acf31c6c04df5caa16eaea3329cdf29158bda1ac676b50297356a182bbd41df",
+      "source": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/requests/20261118-1409_PI_QG3_7_A_reuse_partition_QG3_8_A_A_A_A_ids_within_O1a_image_receipts_authority_FINAL.md",
+      "why": "PI FINAL 1409 (QG3-7 A, QG3-8 A/A/A/A): the C4 pi_answer_final, pinned in the launcher as PI_FINAL_1409_SHA256"
+    },
+    {
+      "bytes": 3326,
+      "path": "records/g3_c3r/amendment_review_018cd61a.md",
+      "role": "amendment_review",
+      "sha256": "9b9952b038787854efee9df619aec1644767c8dad595a5496aead066ee126284",
+      "source": "__PIXTRA_DRIVE_ROOT_EA2A06B54E7E__/GitHub/cxr-coordination/reviews/20261120-024500Z_second_reviewer_G3_AMENDMENT_ROW_ENTERED_018CD61A_CONFIRMATION.md",
+      "why": "Second reviewer APPROVE: the row entered at main 018cd61a87ac791d0582d22e6164741bdb82ab7c equals approved V3 26f9173f"
+    }
+  ],
+  "purpose": "C3r and C4 hashed inputs inside the source tree (option A, Claude main 023825Z); byte-exact copies",
+  "schema": "records.g3_c3r_manifest/1"
+}

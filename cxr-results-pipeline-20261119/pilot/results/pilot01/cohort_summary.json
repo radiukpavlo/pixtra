@@ -1,0 +1,1412 @@
+{
+  "n_train_studies": 3185,
+  "n_train_patients": 3123,
+  "sealed_split_study_counts": {
+    "test": 915,
+    "validation": 455
+  },
+  "core_positive": 224,
+  "core_components": {
+    "Y_comp_alveolar_pattern": 96,
+    "Y_comp_consolidation": 32,
+    "Y_comp_infiltrates": 106
+  },
+  "normal_studies": 1023,
+  "aux_heads": {
+    "Other Entities": 993,
+    "aortic elongation": 374,
+    "cardiomegaly": 349,
+    "scoliosis": 286,
+    "pleural effusion": 270,
+    "nodule": 250,
+    "vertebral degenerative changes": 213,
+    "vascular hilar enlargement": 192,
+    "hyperinflated lung": 184,
+    "atelectasis": 181,
+    "aortic atheromatosis": 169,
+    "pleural thickening": 167,
+    "interstitial pattern": 151,
+    "alveolar pattern": 137,
+    "hemidiaphragm elevation": 114,
+    "fracture": 104
+  },
+  "projection": {
+    "PA": 2973,
+    "AP_HORIZONTAL": 161,
+    "AP": 38,
+    "UNKNOWN": 13
+  },
+  "sex": {
+    "F": 1671,
+    "M": 1514
+  },
+  "age_median": 64.0,
+  "age_iqr": [
+    51.0,
+    74.0
+  ],
+  "mask": {
+    "available": 3023,
+    "qc_pass": 3022,
+    "orientation_verified": 3015,
+    "block_reasons": {
+      "NaN": 3015,
+      "MASK_MISSING": 162,
+      "ORIENTATION_UNVERIFIED": 7,
+      "MASK_QC_FAIL": 1
+    }
+  },
+  "fold_counts": [
+    {
+      "fold": 0,
+      "role": "fit",
+      "studies": 2035,
+      "patients": 1996,
+      "core_positive_studies": 143
+    },
+    {
+      "fold": 0,
+      "role": "select",
+      "studies": 256,
+      "patients": 251,
+      "core_positive_studies": 19
+    },
+    {
+      "fold": 0,
+      "role": "gate",
+      "studies": 256,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 0,
+      "role": "heldout",
+      "studies": 638,
+      "patients": 625,
+      "core_positive_studies": 44
+    },
+    {
+      "fold": 1,
+      "role": "fit",
+      "studies": 2042,
+      "patients": 1996,
+      "core_positive_studies": 143
+    },
+    {
+      "fold": 1,
+      "role": "select",
+      "studies": 257,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 1,
+      "role": "gate",
+      "studies": 253,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 1,
+      "role": "heldout",
+      "studies": 633,
+      "patients": 625,
+      "core_positive_studies": 45
+    },
+    {
+      "fold": 2,
+      "role": "fit",
+      "studies": 2037,
+      "patients": 1996,
+      "core_positive_studies": 141
+    },
+    {
+      "fold": 2,
+      "role": "select",
+      "studies": 252,
+      "patients": 251,
+      "core_positive_studies": 19
+    },
+    {
+      "fold": 2,
+      "role": "gate",
+      "studies": 253,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 2,
+      "role": "heldout",
+      "studies": 643,
+      "patients": 625,
+      "core_positive_studies": 46
+    },
+    {
+      "fold": 3,
+      "role": "fit",
+      "studies": 2031,
+      "patients": 1997,
+      "core_positive_studies": 142
+    },
+    {
+      "fold": 3,
+      "role": "select",
+      "studies": 262,
+      "patients": 251,
+      "core_positive_studies": 20
+    },
+    {
+      "fold": 3,
+      "role": "gate",
+      "studies": 256,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 3,
+      "role": "heldout",
+      "studies": 636,
+      "patients": 624,
+      "core_positive_studies": 44
+    },
+    {
+      "fold": 4,
+      "role": "fit",
+      "studies": 2042,
+      "patients": 1997,
+      "core_positive_studies": 142
+    },
+    {
+      "fold": 4,
+      "role": "select",
+      "studies": 256,
+      "patients": 251,
+      "core_positive_studies": 19
+    },
+    {
+      "fold": 4,
+      "role": "gate",
+      "studies": 252,
+      "patients": 251,
+      "core_positive_studies": 18
+    },
+    {
+      "fold": 4,
+      "role": "heldout",
+      "studies": 635,
+      "patients": 624,
+      "core_positive_studies": 45
+    }
+  ],
+  "features": [
+    {
+      "feature": "opacity_core",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1938,
+        "OBSERVED": 1247
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 939,
+        "E2_REPORT_REVIEWED": 224,
+        "E2L_REPORT_LLM": 84
+      },
+      "n_observed": 1247,
+      "n_positive": 224,
+      "mean": 0.17963111467522053,
+      "sd": 0.3840339136065464
+    },
+    {
+      "feature": "alveolar_pattern",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2066,
+        "OBSERVED": 1119
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 96
+      },
+      "n_observed": 1119,
+      "n_positive": 96,
+      "mean": 0.08579088471849866,
+      "sd": 0.2801802305631351
+    },
+    {
+      "feature": "consolidation",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2039,
+        "OBSERVED": 1146
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 943,
+        "E2L_REPORT_LLM": 171,
+        "E2_REPORT_REVIEWED": 32
+      },
+      "n_observed": 1146,
+      "n_positive": 32,
+      "mean": 0.027923211169284468,
+      "sd": 0.16482479050669105
+    },
+    {
+      "feature": "infiltrates",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1984,
+        "OBSERVED": 1201
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 980,
+        "E2L_REPORT_LLM": 115,
+        "E2_REPORT_REVIEWED": 106
+      },
+      "n_observed": 1201,
+      "n_positive": 106,
+      "mean": 0.08825978351373855,
+      "sd": 0.2837905080447308
+    },
+    {
+      "feature": "interstitial_pattern",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2011,
+        "OBSERVED": 1174
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 151
+      },
+      "n_observed": 1174,
+      "n_positive": 151,
+      "mean": 0.12862010221465076,
+      "sd": 0.33492166070775825
+    },
+    {
+      "feature": "pleural_effusion",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2007,
+        "OBSERVED": 1178
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 996,
+        "E2_REPORT_REVIEWED": 144,
+        "E2L_REPORT_LLM": 38
+      },
+      "n_observed": 1178,
+      "n_positive": 144,
+      "mean": 0.12224108658743633,
+      "sd": 0.32770316719112375
+    },
+    {
+      "feature": "atelectasis",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1981,
+        "OBSERVED": 1204
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 181
+      },
+      "n_observed": 1204,
+      "n_positive": 181,
+      "mean": 0.15033222591362128,
+      "sd": 0.3575452782883538
+    },
+    {
+      "feature": "cardiomegaly",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1776,
+        "OBSERVED": 1409
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1010,
+        "E2_REPORT_REVIEWED": 349,
+        "E2L_REPORT_LLM": 50
+      },
+      "n_observed": 1409,
+      "n_positive": 349,
+      "mean": 0.24769339957416608,
+      "sd": 0.4318260345454324
+    },
+    {
+      "feature": "pneumothorax",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2146,
+        "OBSERVED": 1039
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1022,
+        "E2L_REPORT_LLM": 12,
+        "E2_REPORT_REVIEWED": 5
+      },
+      "n_observed": 1039,
+      "n_positive": 5,
+      "mean": 0.004812319538017324,
+      "sd": 0.06923709232814297
+    },
+    {
+      "feature": "cavitation",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2150,
+        "OBSERVED": 1035
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 12
+      },
+      "n_observed": 1035,
+      "n_positive": 12,
+      "mean": 0.011594202898550725,
+      "sd": 0.1071021022880671
+    },
+    {
+      "feature": "edema",
+      "family": "finding_assertion",
+      "states": {
+        "UNSUPPORTED": 3185
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 3185
+      },
+      "n_observed": 0,
+      "n_positive": 0,
+      "mean": null,
+      "sd": null
+    },
+    {
+      "feature": "nodule",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1988,
+        "OBSERVED": 1197
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 988,
+        "E2_REPORT_REVIEWED": 169,
+        "E2L_REPORT_LLM": 40
+      },
+      "n_observed": 1197,
+      "n_positive": 169,
+      "mean": 0.14118629908103592,
+      "sd": 0.3483591679753273
+    },
+    {
+      "feature": "pleural_thickening",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1994,
+        "OBSERVED": 1191
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1017,
+        "E2_REPORT_REVIEWED": 167,
+        "E2L_REPORT_LLM": 7
+      },
+      "n_observed": 1191,
+      "n_positive": 167,
+      "mean": 0.14021830394626364,
+      "sd": 0.3473592372433723
+    },
+    {
+      "feature": "fracture",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2058,
+        "OBSERVED": 1127
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 104
+      },
+      "n_observed": 1127,
+      "n_positive": 104,
+      "mean": 0.09228039041703638,
+      "sd": 0.2895498426258918
+    },
+    {
+      "feature": "support_devices_any",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1975,
+        "OBSERVED": 1210
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 187
+      },
+      "n_observed": 1210,
+      "n_positive": 187,
+      "mean": 0.15454545454545454,
+      "sd": 0.36162028533978946
+    },
+    {
+      "feature": "device_electrical",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2079,
+        "OBSERVED": 1106
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 83
+      },
+      "n_observed": 1106,
+      "n_positive": 83,
+      "mean": 0.07504520795660036,
+      "sd": 0.2635834636282832
+    },
+    {
+      "feature": "device_central_venous_catheter",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2096,
+        "OBSERVED": 1089
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 66
+      },
+      "n_observed": 1089,
+      "n_positive": 66,
+      "mean": 0.06060606060606061,
+      "sd": 0.23871592765805774
+    },
+    {
+      "feature": "device_endotracheal_tube",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2117,
+        "OBSERVED": 1068
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 45
+      },
+      "n_observed": 1068,
+      "n_positive": 45,
+      "mean": 0.042134831460674156,
+      "sd": 0.20099082724729897
+    },
+    {
+      "feature": "device_nsg_tube",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2126,
+        "OBSERVED": 1059
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 36
+      },
+      "n_observed": 1059,
+      "n_positive": 36,
+      "mean": 0.0339943342776204,
+      "sd": 0.1813001875396044
+    },
+    {
+      "feature": "aux_aortic_elongation",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1788,
+        "OBSERVED": 1397
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 374
+      },
+      "n_observed": 1397,
+      "n_positive": 374,
+      "mean": 0.2677165354330709,
+      "sd": 0.4429275618364774
+    },
+    {
+      "feature": "aux_scoliosis",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1876,
+        "OBSERVED": 1309
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 286
+      },
+      "n_observed": 1309,
+      "n_positive": 286,
+      "mean": 0.2184873949579832,
+      "sd": 0.4133777890928628
+    },
+    {
+      "feature": "aux_vertebral_degenerative_changes",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1949,
+        "OBSERVED": 1236
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 213
+      },
+      "n_observed": 1236,
+      "n_positive": 213,
+      "mean": 0.17233009708737865,
+      "sd": 0.3778199658239533
+    },
+    {
+      "feature": "aux_hyperinflated_lung",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1978,
+        "OBSERVED": 1207
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 184
+      },
+      "n_observed": 1207,
+      "n_positive": 184,
+      "mean": 0.15244407622203812,
+      "sd": 0.35959979825462035
+    },
+    {
+      "feature": "aux_vascular_hilar_enlargement",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1970,
+        "OBSERVED": 1215
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 192
+      },
+      "n_observed": 1215,
+      "n_positive": 192,
+      "mean": 0.1580246913580247,
+      "sd": 0.36491435575212194
+    },
+    {
+      "feature": "aux_aortic_atheromatosis",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 1993,
+        "OBSERVED": 1192
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 169
+      },
+      "n_observed": 1192,
+      "n_positive": 169,
+      "mean": 0.1417785234899329,
+      "sd": 0.34896925052034783
+    },
+    {
+      "feature": "aux_hemidiaphragm_elevation",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2048,
+        "OBSERVED": 1137
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 114
+      },
+      "n_observed": 1137,
+      "n_positive": 114,
+      "mean": 0.10026385224274406,
+      "sd": 0.3004836489369381
+    },
+    {
+      "feature": "aux_hypoexpansion",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2091,
+        "OBSERVED": 1094
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 71
+      },
+      "n_observed": 1094,
+      "n_positive": 71,
+      "mean": 0.06489945155393052,
+      "sd": 0.24646102438585998
+    },
+    {
+      "feature": "aux_hiatal_hernia",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2101,
+        "OBSERVED": 1084
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 61
+      },
+      "n_observed": 1084,
+      "n_positive": 61,
+      "mean": 0.05627306273062731,
+      "sd": 0.23055463891822786
+    },
+    {
+      "feature": "aux_bronchiectasis",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2126,
+        "OBSERVED": 1059
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 36
+      },
+      "n_observed": 1059,
+      "n_positive": 36,
+      "mean": 0.0339943342776204,
+      "sd": 0.1813001875396044
+    },
+    {
+      "feature": "aux_goiter",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2133,
+        "OBSERVED": 1052
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 29
+      },
+      "n_observed": 1052,
+      "n_positive": 29,
+      "mean": 0.027566539923954372,
+      "sd": 0.16380516362166422
+    },
+    {
+      "feature": "aux_osteopenia",
+      "family": "finding_assertion",
+      "states": {
+        "NOT_MENTIONED": 2147,
+        "OBSERVED": 1038
+      },
+      "evidence": {
+        "E2N_NORMAL_STUDY": 1023,
+        "E2_REPORT_REVIEWED": 15
+      },
+      "n_observed": 1038,
+      "n_positive": 15,
+      "mean": 0.014450867052023121,
+      "sd": 0.11939754343867229
+    },
+    {
+      "feature": "core_left",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 120,
+        "NOT_MENTIONED": 104
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 120
+      },
+      "n_observed": 120,
+      "n_positive": 70,
+      "mean": 0.5833333333333334,
+      "sd": 0.49507377148833714
+    },
+    {
+      "feature": "core_right",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 120,
+        "NOT_MENTIONED": 104
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 120
+      },
+      "n_observed": 120,
+      "n_positive": 87,
+      "mean": 0.725,
+      "sd": 0.44838646296255114
+    },
+    {
+      "feature": "core_bilateral",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 120,
+        "NOT_MENTIONED": 104
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 120
+      },
+      "n_observed": 120,
+      "n_positive": 37,
+      "mean": 0.30833333333333335,
+      "sd": 0.4637413313572164
+    },
+    {
+      "feature": "core_zone_upper",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 157,
+        "OBSERVED": 67
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 67
+      },
+      "n_observed": 67,
+      "n_positive": 4,
+      "mean": 0.05970149253731343,
+      "sd": 0.23872115183006287
+    },
+    {
+      "feature": "core_zone_middle",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 157,
+        "OBSERVED": 67
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 67
+      },
+      "n_observed": 67,
+      "n_positive": 11,
+      "mean": 0.16417910447761194,
+      "sd": 0.3732338175823095
+    },
+    {
+      "feature": "core_zone_lower",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 157,
+        "OBSERVED": 67
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 67
+      },
+      "n_observed": 67,
+      "n_positive": 58,
+      "mean": 0.8656716417910447,
+      "sd": 0.34357842332065336
+    },
+    {
+      "feature": "core_zone_hilar",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 157,
+        "NOT_MENTIONED": 67
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 157
+      },
+      "n_observed": 157,
+      "n_positive": 38,
+      "mean": 0.24203821656050956,
+      "sd": 0.429687929175175
+    },
+    {
+      "feature": "core_zone_count",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 157,
+        "OBSERVED": 67
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 67
+      },
+      "n_observed": 67,
+      "n_positive": null,
+      "mean": 1.0895522388059702,
+      "sd": 0.2876942444512339
+    },
+    {
+      "feature": "core_lobe_rul",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 161,
+        "OBSERVED": 63
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 63
+      },
+      "n_observed": 63,
+      "n_positive": 13,
+      "mean": 0.20634920634920634,
+      "sd": 0.40793461520397856
+    },
+    {
+      "feature": "core_lobe_rml",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 161,
+        "OBSERVED": 63
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 63
+      },
+      "n_observed": 63,
+      "n_positive": 12,
+      "mean": 0.19047619047619047,
+      "sd": 0.3958308068477864
+    },
+    {
+      "feature": "core_lobe_rll",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 161,
+        "OBSERVED": 63
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 63
+      },
+      "n_observed": 63,
+      "n_positive": 15,
+      "mean": 0.23809523809523808,
+      "sd": 0.4293387907410918
+    },
+    {
+      "feature": "core_lobe_lul",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 161,
+        "OBSERVED": 63
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 63
+      },
+      "n_observed": 63,
+      "n_positive": 13,
+      "mean": 0.20634920634920634,
+      "sd": 0.4079346152039785
+    },
+    {
+      "feature": "core_lobe_lll",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 161,
+        "OBSERVED": 63
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 63
+      },
+      "n_observed": 63,
+      "n_positive": 19,
+      "mean": 0.30158730158730157,
+      "sd": 0.4626334379405207
+    },
+    {
+      "feature": "core_focal",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "UNSUPPORTED": 224
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 224
+      },
+      "n_observed": 0,
+      "n_positive": 0,
+      "mean": null,
+      "sd": null
+    },
+    {
+      "feature": "core_multifocal",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "UNSUPPORTED": 224
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 224
+      },
+      "n_observed": 0,
+      "n_positive": 0,
+      "mean": null,
+      "sd": null
+    },
+    {
+      "feature": "core_diffuse",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 218,
+        "OBSERVED": 6
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 6
+      },
+      "n_observed": 6,
+      "n_positive": 6,
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "core_central",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "NOT_MENTIONED": 221,
+        "OBSERVED": 3
+      },
+      "evidence": {
+        "E2_REPORT_REVIEWED": 3
+      },
+      "n_observed": 3,
+      "n_positive": 3,
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "core_peripheral",
+      "family": "anatomy_location",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "UNSUPPORTED": 224
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 224
+      },
+      "n_observed": 0,
+      "n_positive": 0,
+      "mean": null,
+      "sd": null
+    },
+    {
+      "feature": "box_n",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.09159584513692162,
+      "sd": 0.36895659651058715
+    },
+    {
+      "feature": "box_union_fraction",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.005905025706242872,
+      "sd": 0.032052179261067695
+    },
+    {
+      "feature": "box_centroid_x",
+      "family": "box_geometry",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 216,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 216
+      },
+      "n_observed": 216,
+      "n_positive": null,
+      "mean": 0.5003055751426149,
+      "sd": 0.18995459975940135
+    },
+    {
+      "feature": "box_centroid_y",
+      "family": "box_geometry",
+      "states": {
+        "NOT_APPLICABLE": 2961,
+        "OBSERVED": 216,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 216
+      },
+      "n_observed": 216,
+      "n_positive": null,
+      "mean": 0.5765353522972348,
+      "sd": 0.11135260145401718
+    },
+    {
+      "feature": "box_span_width",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.022338632634796348,
+      "sd": 0.09989620951227826
+    },
+    {
+      "feature": "box_span_height",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.01943855576941769,
+      "sd": 0.08244309285025858
+    },
+    {
+      "feature": "box_band_top_fraction",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.000588285267969332,
+      "sd": 0.00673031255998005
+    },
+    {
+      "feature": "box_band_middle_fraction",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.003730474940999752,
+      "sd": 0.01953905244751238
+    },
+    {
+      "feature": "box_band_bottom_fraction",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.0015862654972737865,
+      "sd": 0.01024235648555496
+    },
+    {
+      "feature": "box_band_count",
+      "family": "box_geometry",
+      "states": {
+        "OBSERVED": 3177,
+        "NOT_LOCALIZABLE": 8
+      },
+      "evidence": {
+        "E3_BOX_GEOMETRY": 3177
+      },
+      "n_observed": 3177,
+      "n_positive": null,
+      "mean": 0.13251495121183507,
+      "sd": 0.5146503562126589
+    },
+    {
+      "feature": "mask_lung_area_fraction",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3022,
+        "QC_BLOCKED": 163
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3022
+      },
+      "n_observed": 3022,
+      "n_positive": null,
+      "mean": 0.2581049208097094,
+      "sd": 0.04793816151503535
+    },
+    {
+      "feature": "mask_opacity_lung_fraction",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.007388919071759448,
+      "sd": 0.04475874731653605
+    },
+    {
+      "feature": "mask_opacity_lung_fraction_left",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.006640519542078822,
+      "sd": 0.050610126567814266
+    },
+    {
+      "feature": "mask_opacity_lung_fraction_right",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.008211850272065082,
+      "sd": 0.05483965242099428
+    },
+    {
+      "feature": "mask_zone_frac_ru",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.003608453590955399,
+      "sd": 0.04772993106465898
+    },
+    {
+      "feature": "mask_zone_frac_rm",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.008319118824246465,
+      "sd": 0.06570163438659456
+    },
+    {
+      "feature": "mask_zone_frac_rl",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.013764697012072896,
+      "sd": 0.09495625959195977
+    },
+    {
+      "feature": "mask_zone_frac_lu",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.0014159502516333362,
+      "sd": 0.02497196102707895
+    },
+    {
+      "feature": "mask_zone_frac_lm",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.008578017518347386,
+      "sd": 0.07552132143438492
+    },
+    {
+      "feature": "mask_zone_frac_ll",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.013051598748139139,
+      "sd": 0.09589823134480804
+    },
+    {
+      "feature": "mask_zone_count",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": null,
+      "mean": 0.0954122340425532,
+      "sd": 0.49325907905019145
+    },
+    {
+      "feature": "mask_box_side_left",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": 81,
+      "mean": 0.0269281914893617,
+      "sd": 0.16190051888249232
+    },
+    {
+      "feature": "mask_box_side_right",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": 91,
+      "mean": 0.030252659574468085,
+      "sd": 0.17131022311479052
+    },
+    {
+      "feature": "mask_box_bilateral",
+      "family": "mask_geometry",
+      "states": {
+        "OBSERVED": 3008,
+        "QC_BLOCKED": 170,
+        "NOT_LOCALIZABLE": 7
+      },
+      "evidence": {
+        "E3M_MASK_GEOMETRY": 3008
+      },
+      "n_observed": 3008,
+      "n_positive": 26,
+      "mean": 0.008643617021276596,
+      "sd": 0.09258377049198421
+    },
+    {
+      "feature": "clinical_severity",
+      "family": "reserved_unsupported",
+      "states": {
+        "UNSUPPORTED": 3185
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 3185
+      },
+      "n_observed": 0,
+      "n_positive": null,
+      "mean": null,
+      "sd": null
+    },
+    {
+      "feature": "etiology_pneumonia",
+      "family": "reserved_unsupported",
+      "states": {
+        "UNSUPPORTED": 3185
+      },
+      "evidence": {
+        "E5_UNSUPPORTED": 3185
+      },
+      "n_observed": 0,
+      "n_positive": null,
+      "mean": null,
+      "sd": null
+    }
+  ],
+  "ordered_id_sha256": "a408008c2048d40af65a8873faf13ee06d48cefe2a9733263a676c820148e7c1",
+  "heads": [
+    "Y_aux_other_entities",
+    "Y_aux_aortic_elongation",
+    "Y_aux_cardiomegaly",
+    "Y_aux_scoliosis",
+    "Y_aux_pleural_effusion",
+    "Y_aux_nodule",
+    "Y_aux_vertebral_degenerative_changes",
+    "Y_aux_vascular_hilar_enlargement",
+    "Y_aux_hyperinflated_lung",
+    "Y_aux_atelectasis",
+    "Y_aux_aortic_atheromatosis",
+    "Y_aux_pleural_thickening",
+    "Y_aux_interstitial_pattern",
+    "Y_aux_alveolar_pattern",
+    "Y_aux_hemidiaphragm_elevation",
+    "Y_aux_fracture"
+  ]
+}
